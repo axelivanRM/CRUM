@@ -1,0 +1,24 @@
+.container {
+  width: 100%;
+
+  border-radius: var(--radius-sm);
+  padding: calc(var(--padding-md) / 2);
+
+  font-size: var(--text-base);
+  font-weight: var(--font-regular);
+}
+
+.primary {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+.secondary {
+  background: var(--color-secondary);
+  color: var(--color-secondary-foreground);
+}
+
+.terciary {
+  background: var(--terciary);
+  color: var(--terciary-foreground);
+}

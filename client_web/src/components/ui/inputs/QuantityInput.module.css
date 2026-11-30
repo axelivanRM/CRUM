@@ -1,0 +1,32 @@
+.container {
+  display: flex;
+  
+  align-items: center;
+  font-size: var(--text-base);
+  font-weight: var(--font-regular);
+}
+
+.text {
+  padding: 0 var(--text-padding-x);
+  width: 100%;
+}
+
+.quantityContainer {
+  display: flex;
+  align-items: center;
+  background: var(--color-terciary);
+  color: var(--color-terciary-foreground);
+  padding: var(--padding-sm);
+  border-radius: var(--radius-sm);
+  gap: var(--padding-sm);
+}
+
+.quantityButton{
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.quantity{
+    padding: 0 var(--text-padding-x);
+}

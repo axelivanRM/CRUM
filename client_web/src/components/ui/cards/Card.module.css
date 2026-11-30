@@ -1,0 +1,24 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-sm);
+  width: 100%;
+
+  background: var(--background-card);
+  border-radius: var(--radius-md);
+  padding: var(--padding-sm);
+
+  color: var(--background-card-foreground);
+  font-size: var(--text-title);
+  font-weight: var(--font-bold);
+
+  box-shadow: var(--shadow);
+}
+
+.isClickable {
+  cursor: pointer;
+}
+
+.isSelected {
+  border: var(--border-size) solid var(--color-primary);
+}

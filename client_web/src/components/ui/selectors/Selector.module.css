@@ -1,0 +1,36 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-sm);
+  list-style-type: none;
+}
+
+.optionContainer {
+  display: flex;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  padding: var(--padding-sm);
+  background: var(--color-terciary);
+  color: var(--color-terciary-foreground);
+
+  font-size: var(--text-base);
+  font-weight: var(--font-regular);
+}
+
+.optionText {
+  width: 100%;
+  display: flex;
+  padding: 0 var(--text-padding-x);
+}
+
+.selected {
+  transition: var(--transition);
+  background: var(--color-secondary);
+  color: var(--color-secondary-foreground);
+  font-weight: var(--font-bold);
+}
+
+.icon {
+  padding-right: var(--text-padding-x);
+}

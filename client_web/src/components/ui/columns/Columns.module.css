@@ -1,0 +1,115 @@
+.columns {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+
+  flex: 0 1 auto;
+  max-width: 100%;
+
+  background: var(--background);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  box-shadow: var(--shadow-right);
+  padding: var(--padding-md);
+  gap: calc(1.25 * var(--padding-md));
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(-1 * var(--radius-lg));
+  right: 100%;
+  background: inherit;
+}
+
+.header {
+  --title-height: calc(1lh + 2 * var(--pading-sm) + 2 * var(--text-padding-y));
+
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  width: 100%;
+  gap: var(--padding-md);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  white-space: normal;
+}
+
+.text {
+  padding: var(--text-padding-y) var(--text-padding-x);
+}
+
+.closeButton {
+  font-size: var(--text-title);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  aspect-ratio: 1/1;
+  flex: 0 0 var(--title-height);
+  max-height: var(--title-height);
+
+  border: none;
+  border-radius: var(--radius-full);
+
+  background: #ffffff;
+  color: #171717;
+
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+
+  cursor: pointer;
+  transition:
+    background 150ms ease,
+    transform 150ms ease;
+}
+
+.closeButton:hover {
+  background: #f0f0f0;
+}
+
+.closeButton:active {
+  transform: scale(0.95);
+}
+
+.closeButton svg {
+  display: block;
+}
+.closeButton svg {
+  width: 50%;
+  height: 50%;
+}
+
+.resizeHandle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: calc(2 * var(--padding-md) / 3);
+  height: 100%;
+  cursor: ew-resize;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.resizeBar {
+  width: calc(var(--padding-md) / 3);
+  height: calc(2.5 * var(--padding-md));
+  border-radius: var(--radius-full);
+}
