@@ -2,7 +2,7 @@ import { io } from "socket.io-client";
 import { latLngToCell } from "h3-js";
 
 // Configuración
-const TOTAL_CLIENTES = 300;
+const TOTAL_CLIENTES = 700;
 const INTERVALO_MIN = 3000;
 const INTERVALO_MAX = 3000;
 
@@ -134,6 +134,24 @@ for (let i = 0; i < TOTAL_CLIENTES; i++) {
 
     // Iniciar envíos aleatorios
     programarEnvio();
+  });
+
+  // notificacion
+  socket.on("notificationAssignment", (emergencyData) => {
+    // Respuesta aleatoria true/false
+    const response = Math.random() < 0.5;
+    
+    const payload = {
+      id: i + 1, // tu id de ambulancia (el mismo que usas en auth)
+      response, // boolean
+    };
+
+    console.log(
+      `📥 [Ambulancia ${i + 1}] Asignación recibida. Responde: ${response}`,
+    );
+
+    // Emitir de vuelta al backend
+    socket.emit("ambulance:response", payload);
   });
 
   // Desconexión

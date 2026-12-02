@@ -2,9 +2,19 @@ import handler from "../handlers/ambulance.handler.js";
 
 // Events for ambulance socket connections
 function events(socket) {
+
   socket.on("ambulance:data.update", (data) => {
     handler.dataUpdate(socket, data);
   });
+
+  socket.on("ambulance:response",(data) =>{
+    handler.receiveResponse(socket, data);
+  });
+
+  socket.on("operator:response", (data) =>{
+    console.log("llego el mensaje:operator:response");
+    handler.receiveResponse(socket,data);
+  })
 
   socket.on("disconnect", () => {
     handler.disconnect(socket);

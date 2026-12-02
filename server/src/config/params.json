@@ -1,4 +1,5 @@
 {
   "emergencyDuplicateRadius": 500,
-  "timeMaxSeconds": 1800
+  "timeMaxSeconds": 1800,
+  "timeOutAmbulanceResponse": 30000
 }

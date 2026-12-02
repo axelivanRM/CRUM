@@ -6,7 +6,7 @@ import cors from "cors";
 
 import { query } from "./config/database.config.js";
 import params, { initParams } from "./config/params.config.js";
-import { algorithm } from "./services/algorithm.service.js";
+import  service  from "./services/algorithm.service.js";
 
 import notFound from "./middlewares/not-found.middleware.js";
 import errorHandler from "./middlewares/error-handler.middleware.js";
@@ -38,7 +38,7 @@ app.use("/auth", authRoutes);
 app.use("/emergencies", emergenciesRoutes);
 
 app.use("/algorithmTest", async (req, res) => {
-  res.send(await algorithm(req.body));
+  res.send(await service.manager(req.body));
 });
 
 // Manejo de errores

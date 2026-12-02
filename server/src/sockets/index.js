@@ -23,3 +23,8 @@ export function initializeSockets(httpServer) {
 
   return io;
 }
+
+export function getIO() {
+  if (!io) return;
+  return io;
+}
