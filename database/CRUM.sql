@@ -99,21 +99,16 @@ CREATE TABLE IF NOT EXISTS assignments (
         ON DELETE RESTRICT
 );
 
-CREATE TABLE IF NOT EXISTS messages (
-    message_id SERIAL PRIMARY KEY,
+CREATE TABLE IF NOT EXISTS tracking (
+    tracking_id SERIAL PRIMARY KEY,
     assignment_id INT NOT NULL,
-    sender_id INT NOT NULL,
-    content TEXT NOT NULL,
-    sent_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
-    delivered_at TIMESTAMP WITH TIME ZONE,
-    CONSTRAINT fk_message_assignment
+    timestamp TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    event TEXT NOT NULL,
+    content JSONB,
+    CONSTRAINT fk_trackng_assignment
         FOREIGN KEY (assignment_id)
         REFERENCES assignments(assignment_id)
-        ON DELETE CASCADE,
-    CONSTRAINT fk_message_sender
-        FOREIGN KEY (sender_id)
-        REFERENCES users(user_id)
-        ON DELETE RESTRICT
+        ON DELETE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS hospital_transfers (

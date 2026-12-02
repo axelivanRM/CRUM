@@ -1,3 +1,4 @@
+import SocketProvider from "@/lib/SocketProvider";
 import styles from "./OperatorLayout.module.css";
 
 interface OperatorLayoutProps {
@@ -5,5 +6,9 @@ interface OperatorLayoutProps {
 }
 
 export default function OperatorLayout({ children }: OperatorLayoutProps) {
-  return <main className={styles.container}>{children}</main>;
+  return (
+    <SocketProvider>
+      <main className={styles.container}>{children}</main>
+    </SocketProvider>
+  );
 }

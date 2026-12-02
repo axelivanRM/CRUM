@@ -8,7 +8,7 @@ let io;
 export function initializeSockets(httpServer) {
   io = new Server(httpServer, {
     cors: {
-      origin: "*",
+      origin: process.env.CLIENT_URL,
       methods: ["GET", "POST"],
     },
   });

@@ -1,9 +1,7 @@
 .columns {
-  display: flex;
+  display: inline-flex;
   width: 100%;
   height: 100%;
-  overflow: hidden;
-  min-width: 0;
 }
 
 .panel {
@@ -99,7 +97,7 @@
   position: absolute;
   top: 0;
   right: 0;
-  width: calc(2 * var(--padding-md) / 3);
+  width: calc(4 * var(--padding-md) / 7);
   height: 100%;
   cursor: ew-resize;
 
@@ -109,7 +107,7 @@
 }
 
 .resizeBar {
-  width: calc(var(--padding-md) / 3);
+  width: calc(var(--padding-md) / 4);
   height: calc(2.5 * var(--padding-md));
   border-radius: var(--radius-full);
 }
