@@ -4,7 +4,7 @@ import { resolveResponse } from "../../utils/ambulanceResponseExchange.js";
 // On data update, update the ambulance map
 function dataUpdate(socket, data) {
   ambulances.set(socket.user.id, data);
-  //console.log(getAmbulances());
+  console.log(ambulances.get(1));
 }
 
 function receiveResponse(socket, data){

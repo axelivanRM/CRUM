@@ -2,7 +2,7 @@ import { io } from "socket.io-client";
 import { latLngToCell } from "h3-js";
 
 // Configuración
-const TOTAL_CLIENTES = 700;
+const TOTAL_CLIENTES = 300;
 const INTERVALO_MIN = 3000;
 const INTERVALO_MAX = 3000;
 
