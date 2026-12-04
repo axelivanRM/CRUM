@@ -1,4 +1,5 @@
 import SocketProvider from "@/lib/SocketProvider";
+import { DashboardContextProvider } from "@/contexts/operator/DashboardContext";
 import styles from "./OperatorLayout.module.css";
 
 interface OperatorLayoutProps {
@@ -8,7 +9,9 @@ interface OperatorLayoutProps {
 export default function OperatorLayout({ children }: OperatorLayoutProps) {
   return (
     <SocketProvider>
-      <main className={styles.container}>{children}</main>
+      <DashboardContextProvider>
+        <main className={styles.container}>{children}</main>
+      </DashboardContextProvider>
     </SocketProvider>
   );
 }
