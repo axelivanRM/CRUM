@@ -8,5 +8,5 @@ interface ColumnsProps {
 }
 
 export default function Columns({ children }: ColumnsProps) {
-  return <div className={styles.columns}>{children}</div>;
+  return <div className={styles.container}>{children}</div>;
 }

@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import type { ReactNode, MouseEvent } from "react";
-import styles from "./Columns.module.css";
+import styles from "./Panel.module.css";
 import Card from "../cards/Card";
 
 interface PanelProps {
@@ -47,7 +47,7 @@ export default function Panel({
   return (
     <section
       ref={panelRef}
-      className={styles.panel}
+      className={styles.container}
       style={{
         zIndex: 100 - position,
         width,

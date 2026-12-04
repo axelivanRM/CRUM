@@ -1,9 +1,11 @@
 "use client";
+
 import { useState, useEffect } from "react";
 import { Message } from "@/types";
 import { socket } from "@/lib/socket";
-import TextInput from "../ui/inputs/TextInput";
-import Button from "../ui/buttons/Button";
+import TextInput from "@/components/ui/inputs/TextInput";
+import Button from "@/components/ui/buttons/Button";
+import Card from "@/components/ui/cards/Card";
 
 interface ChatProps {
   id: number;
@@ -38,9 +40,9 @@ export default function Chat({ id }: ChatProps) {
   };
 
   return (
-    <div>
+    <Card>
       <TextInput onChange={(e) => setMessage(e.target.value)} />
       <Button onClick={handleSendMessage}>Enviar</Button>
-    </div>
+    </Card>
   );
 }
