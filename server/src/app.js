@@ -20,7 +20,7 @@ const app = express();
 const PORT = process.env.PORT || 8080;
 
 // Middlewares globales
-app.use(helmet());
+//app.use(helmet());
 app.use(
   cors({
     origin: process.env.CLIENT_URL,
@@ -30,9 +30,6 @@ app.use(
 app.use(express.json());
 
 // API Routes
-app.get("/", (req, res) => {
-  res.send("¡Hola Mundo!");
-});
 app.use("/users", userRoutes);
 app.use("/auth", authRoutes);
 app.use("/emergencies", emergenciesRoutes);

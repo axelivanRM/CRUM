@@ -1,14 +1,14 @@
 import service from "../services/auth.service.js";
 
 export async function loginController(req, res) {
-  const { user, password } = req.body;
+  const { username, password } = req.body;
 
-  const result = await service.login({ user, password });
+  const result = await service.login({ username, password });
 
   if (!result) {
     return res.status(500).json({
       success: false,
-      message: "Verify your credentials or ask your administrator to register you.",
+      message: "Credenciales incorrectas.",
       error: {
         code: "Error in login service",
         details: [
@@ -22,7 +22,7 @@ export async function loginController(req, res) {
 
   return res.status(201).json({
     success: true,
-    message: "User successfully authenticated",
+    message: "Usuario autenticado exitosamente",
     data: {
       result,
     },

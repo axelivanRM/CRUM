@@ -1,0 +1,3 @@
+.container {
+  padding: var(--text-padding-y) var(--text-padding-x);
+}

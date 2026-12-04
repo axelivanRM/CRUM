@@ -1,4 +1,4 @@
-import handler from "../handlers/ambulance.handler.js";
+import handler from "../handlers/ambulances.handler.js";
 
 // Events for ambulance socket connections
 function events(socket) {

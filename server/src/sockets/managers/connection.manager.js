@@ -1,8 +1,8 @@
 import ambulancesEvents from "../events/ambulances.events.js";
+import operatorsEvents from "../events/operators.events.js";
 
 // Register a new socket connection and join the appropriate rooms based on user role
 function register(socket) {
-
   const { id, role } = socket.user;
 
   //console.log(`User connected: ${id} with role: ${role}`);
@@ -17,6 +17,7 @@ function register(socket) {
 
   // Set up event listeners for events
   ambulancesEvents(socket);
+  operatorsEvents(socket);
 }
 
 const manager = {

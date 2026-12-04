@@ -95,7 +95,7 @@ console.log(`🚀 Iniciando simulación de ${TOTAL_CLIENTES} ambulancias...\n`);
 for (let i = 0; i < TOTAL_CLIENTES; i++) {
   await new Promise((resolve) => setTimeout(resolve, aleatorioEntero(0, 500)));
 
-  const socket = io("http://localhost:3000", {
+  const socket = io("http://localhost:3001", {
     auth: {
       id: i + 1,
       role: "AMBULANCE",

@@ -2,12 +2,11 @@ import { query } from "../config/database.config.js";
 import crypto from "crypto";
 import { verifyHash } from "../utils/hash.js";
 
-async function login({ user, password }) {
-
+async function login({ username, password }) {
   //validate user and password in the database
-  const textQueryUsers = `SELECT user_id, username, password, totp_enabled, totp_secret_encrypted FROM users
+  const textQueryUsers = `SELECT user_id, username, password, role FROM users
                             WHERE username = $1`;
-  const paramsQueryUsers = [user];
+  const paramsQueryUsers = [username];
   const resultQueryUsers = await query(textQueryUsers, paramsQueryUsers);
 
   // If the user is not found or the password is invalid, throw an error
@@ -16,31 +15,29 @@ async function login({ user, password }) {
   }
 
   //verify the password using the verify function from hash.js
-  const isPasswordValid = await verifyHash(
+  const isValidPassword = await verifyHash(
     resultQueryUsers.rows[0].password,
     password,
   );
 
-  if (!isPasswordValid) {
+  if (!isValidPassword) {
     return false;
   }
 
   //if the user is found, generate a token and store it in the sessions table
   const token = crypto.randomBytes(32).toString("hex");
   const hashedToken = crypto.createHash("sha256").update(token).digest("hex");
-  const expiresAt = new Date(Date.now() + 2 * 60 * 60 * 1000); // 2 hours in milliseconds to prove it
+  const expiresAt = new Date(Date.now() + 8 * 60 * 60 * 1000); // 8 hours from now
 
-  const textQuerySesiones = `INSERT INTO sessions (user_id, token, expires_at)
-                                   VALUES ($1, $2,$3) RETURNING session_id, token as hashedToken, expires_at`;
-  const paramsQuerySesiones = [
+  const textQuerySessions = `INSERT INTO sessions (user_id, token, expires_at)
+                                   VALUES ($1, $2, $3)`;
+  const paramsQuerySessions = [
     resultQueryUsers.rows[0].user_id,
     hashedToken,
     expiresAt,
   ];
-  const resultQuerySesiones = await query(
-    textQuerySesiones,
-    paramsQuerySesiones,
-  );
+
+  await query(textQuerySessions, paramsQuerySessions);
 
   return {
     user: {
@@ -48,13 +45,11 @@ async function login({ user, password }) {
       username: resultQueryUsers.rows[0].username,
       role: resultQueryUsers.rows[0].role,
     },
-    token: { token: token, expiresAt: resultQuerySesiones.rows[0].expires_at },
+    session: { token, expiresAt },
   };
 }
 
 async function validateToken(token) {
-
-  console.log("validate token" + token);
   //hash the token
   const hashedToken = crypto.createHash("sha256").update(token).digest("hex");
 
