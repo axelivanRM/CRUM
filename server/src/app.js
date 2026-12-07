@@ -1,12 +1,11 @@
 import "dotenv/config";
 import express from "express";
 import http from "http";
-import helmet from "helmet";
 import cors from "cors";
 
 import { query } from "./config/database.config.js";
 import params, { initParams } from "./config/params.config.js";
-import  service  from "./services/algorithm.service.js";
+import service from "./services/algorithm.service.js";
 
 import notFound from "./middlewares/not-found.middleware.js";
 import errorHandler from "./middlewares/error-handler.middleware.js";
@@ -20,7 +19,6 @@ const app = express();
 const PORT = process.env.PORT || 8080;
 
 // Middlewares globales
-//app.use(helmet());
 app.use(
   cors({
     origin: process.env.CLIENT_URL,

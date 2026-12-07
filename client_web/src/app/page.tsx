@@ -1,12 +1,16 @@
-import OperatorLayout from "@/layouts/operator/OperatorLayout";
-import Sidebar from "@/components/operator/sidebar/Sidebar";
-import Dashboard from "@/components/operator/dashboard/Dashboard";
+import { verifySession } from "@/lib/auth/session";
+import { AuthContextProvider } from "@/contexts/auth/AuthContext";
+import AuthView from "@/views/AuthView";
 
-export default function Home() {
+// Wait for the session verification before rendering the page
+export const instant = false;
+
+export default async function Home() {
+  const user = await verifySession();
+
   return (
-    <OperatorLayout>
-      <Sidebar />
-      <Dashboard />
-    </OperatorLayout>
+    <AuthContextProvider initialUser={user}>
+      <AuthView />
+    </AuthContextProvider>
   );
 }

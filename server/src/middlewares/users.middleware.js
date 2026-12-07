@@ -4,7 +4,7 @@ import { ambulanceSchema } from "../schemas/ambulance.schema.js";
 
 import service from "../services/users.service.js";
 
-async function validateRegistration(req, res, next) {
+async function validateRegistrationRequest(req, res, next) {
   let schema;
 
   // Identify role
@@ -30,7 +30,7 @@ async function validateRegistration(req, res, next) {
   if (!result.success) {
     return res.status(400).json({
       success: false,
-      message: "Invalid user data.",
+      message: "Datos del usuario inválidos.",
       error: {
         code: "Error in middleware users",
         details: result.error.issues.map(({ path, message }) => ({
@@ -45,13 +45,15 @@ async function validateRegistration(req, res, next) {
   if (await service.userExists(req.body.username)) {
     return res.status(409).json({
       success: false,
-      message: "The user already exists in data base",
+      message: "El usuario ya existe en la base de datos",
       error: {
         code: "Error in middleware users",
-        details: [{
-          field: result.data
-        }]
-      }
+        details: [
+          {
+            field: result.data,
+          },
+        ],
+      },
     });
   }
 
@@ -60,7 +62,7 @@ async function validateRegistration(req, res, next) {
     if (req.body.accessPassword !== process.env.ADMIN_ACCESS_PASSWORD) {
       return res.status(403).json({
         success: false,
-        message: "Incorrect access password",
+        message: "Contraseña de acceso incorrecta",
         error: {
           code: "Error in middleware users",
           details: [
@@ -78,6 +80,6 @@ async function validateRegistration(req, res, next) {
   next();
 }
 
-const middleware = { validateRegistration };
+const middleware = { validateRegistrationRequest };
 
 export default middleware;

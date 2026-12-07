@@ -54,13 +54,11 @@ async function validateToken(token) {
   const hashedToken = crypto.createHash("sha256").update(token).digest("hex");
 
   //recover the token of the database
-  const textQuery = `SELECT users.user_id, expires_at, role FROM sessions 
+  const textQuery = `SELECT users.user_id, users.username, users.role, sessions.expires_at FROM sessions 
                              JOIN users ON users.user_id = sessions.user_id
                              WHERE token = $1 AND expires_at > NOW()`;
   const paramsQuery = [hashedToken];
   const resultQuery = await query(textQuery, paramsQuery);
-
-  console.log("pepe" + resultQuery.rows.length);
 
   //check if the token is valid
   if (resultQuery.rows.length === 0) {
@@ -68,9 +66,15 @@ async function validateToken(token) {
   }
 
   return {
-    id: resultQuery.rows[0].user_id,
-    role: resultQuery.rows[0].role,
-    expiresAt: resultQuerySesiones.rows[0].expires_at,
+    user: {
+      id: resultQuery.rows[0].user_id,
+      username: resultQuery.rows[0].username,
+      role: resultQuery.rows[0].role,
+    },
+    session: {
+      token,
+      expiresAt: resultQuery.rows[0].expires_at,
+    },
   };
 }
 

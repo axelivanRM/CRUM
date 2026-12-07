@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { Message } from "@/types";
-import { socket } from "@/lib/socket";
+import { socket } from "@/lib/sockets/socket";
 import TextInput from "@/components/ui/inputs/TextInput";
 import Button from "@/components/ui/buttons/Button";
 import Card from "@/components/ui/cards/Card";

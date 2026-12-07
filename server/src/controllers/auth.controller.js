@@ -1,6 +1,6 @@
 import service from "../services/auth.service.js";
 
-export async function loginController(req, res) {
+export async function login(req, res) {
   const { username, password } = req.body;
 
   const result = await service.login({ username, password });
@@ -20,14 +20,42 @@ export async function loginController(req, res) {
     });
   }
 
+  res.cookie("token", result.session.token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    maxAge: 8 * 60 * 60 * 1000,
+  });
+
   return res.status(201).json({
     success: true,
     message: "Usuario autenticado exitosamente",
     data: {
-      result,
+      ...result,
     },
   });
 }
 
-const controller = { loginController };
+export async function verifyToken(req, res) {
+  const token = req.headers.authorization?.split(" ")[1];
+  const result = await service.validateToken(token);
+
+  if (!result) {
+    return res.status(401).json({
+      success: false,
+      message: "Token inválido o expirado.",
+    });
+  }
+
+  return res.status(200).json({
+    success: true,
+    message: "Token válido.",
+    data: {
+      ...result,
+    },
+  });
+}
+
+const controller = { login, verifyToken };
 export default controller;

@@ -24,7 +24,7 @@ async function registerAmbulance({
       // Create the user account and retrieve its generated ID.
       const resultUser = await client.query(
         `INSERT INTO users (username, password, role)
-    VALUES ($1, $2, 1)
+    VALUES ($1, $2, 'AMBULANCE')
     RETURNING user_id`,
         [username, hashedPassword],
       );
@@ -58,8 +58,6 @@ async function registerAmbulance({
       };
     });
   } catch (error) {
-    console.error("[registerAmbulance]", error);
-
     if (error.message === "USER_INSERT_FAILED") {
       return { success: false, message: "Insert user in database failed" };
     }
@@ -88,7 +86,7 @@ async function registerOperator({
       // Create the user account and retrieve its generated ID.
       const resultUser = await client.query(
         `INSERT INTO users (username, password, role)
-    VALUES ($1, $2, 2)
+    VALUES ($1, $2, 'OPERATOR')
     RETURNING user_id`,
         [username, hashedPassword],
       );
@@ -121,8 +119,6 @@ async function registerOperator({
       };
     });
   } catch (error) {
-    console.error("[registerOperator]", error);
-
     if (error.message === "USER_INSERT_FAILED") {
       return { success: false, message: "Insert user  in data base failed" };
     }
@@ -143,7 +139,7 @@ async function registerAdmin({ username, password }) {
     // Create the user account and retrieve its generated ID.
     const resultUser = await query(
       `INSERT INTO users (username, password, role)
-    VALUES ($1, $2, 3)
+    VALUES ($1, $2, 'ADMIN')
     RETURNING user_id`,
       [username, hashedPassword],
     );
@@ -160,18 +156,10 @@ async function registerAdmin({ username, password }) {
       admin: [admin],
     };
   } catch (error) {
-    console.error("[admin]", error);
     if (error.message === "ADMIN_INSERT_FAILED") {
       return { success: false, message: "Insert admin in data base failed" };
     }
   }
-}
-
-async function adminExists() {
-  const textQuery = `SELECT EXISTS(SELECT 1 FROM users WHERE role = 3) AS exists`;
-  const resultQuery = await query(textQuery);
-
-  return resultQuery.rows[0].exists;
 }
 
 const service = {
@@ -179,7 +167,6 @@ const service = {
   registerOperator,
   registerAmbulance,
   registerAdmin,
-  adminExists,
 };
 
 export default service;

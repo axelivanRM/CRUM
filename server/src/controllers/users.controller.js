@@ -27,7 +27,7 @@ async function register(req, res) {
       message: result?.message || "Error registering the user",
       error: {
         code: "Error in users services",
-        details: [{field: data }],
+        details: [{ field: data }],
       },
     });
   }
@@ -41,25 +41,6 @@ async function register(req, res) {
   });
 }
 
-async function checkIfAdminExists(req, res) {
-  try {
-    const exists = await service.adminExists();
-    return res.json({
-      success: true,
-      message: "User successfully registered",
-      data: {
-        admin: { exists },
-      },
-    });
-  } catch (error) {
-    console.error("Error verificando admin:", error);
-    return res.status(500).json({
-      success: false,
-      message: "Internal error (controller users)",
-    });
-  }
-}
-
-const controller = { register, checkIfAdminExists };
+const controller = { register };
 
 export default controller;
