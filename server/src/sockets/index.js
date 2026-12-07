@@ -10,6 +10,7 @@ export function initializeSockets(httpServer) {
     cors: {
       origin: process.env.CLIENT_URL,
       methods: ["GET", "POST"],
+      credentials: true,
     },
   });
 

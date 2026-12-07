@@ -43,19 +43,17 @@ app.use(errorHandler);
 // An HTTP server is created so that Express can handle requests,
 const httpServer = http.createServer(app);
 
-// An socket server is created to get hook into the HTTP server and handle WebSocket connections
-//so that socket can transform the HTTP request into a WebSocket request.
-initializeSockets(httpServer);
-
 // Iniciar el servidor y verificar la conexión a la base de datos
 async function startServer() {
   try {
     httpServer.listen(PORT, () => {
-      console.log(`Servidor escuchando en http://localhost:${PORT}`);
+      console.log(`Server listening on http://localhost:${PORT}`);
     });
 
     await query("SELECT 1");
     console.log("Database connection successful");
+
+    initializeSockets(httpServer) && console.log("WebSocket server listening");
 
     await initParams();
     console.log("Initialized parameters:", params);
