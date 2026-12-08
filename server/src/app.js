@@ -15,6 +15,7 @@ import { initializeSockets } from "./sockets/index.js";
 import userRoutes from "./routes/users.route.js";
 import authRoutes from "./routes/auth.route.js";
 import emergenciesRoutes from "./routes/emergencies.route.js";
+import ambulanceRoutes from "./routes/ambulance.route.js";
 
 const app = express();
 const PORT = process.env.PORT || 8080;
@@ -33,6 +34,7 @@ app.use(express.json());
 app.use("/users", userRoutes);
 app.use("/auth", authRoutes);
 app.use("/emergencies", emergenciesRoutes);
+app.use("/ambulance", ambulanceRoutes);
 
 app.use("/algorithmTest", async (req, res) => {
   res.send(await service.manager(req.body));

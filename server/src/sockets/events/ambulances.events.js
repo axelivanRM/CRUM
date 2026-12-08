@@ -5,6 +5,7 @@ function events(socket) {
 
   socket.on("ambulance:data.update", (data) => {
     handler.dataUpdate(socket, data);
+    
   });
 
   socket.on("ambulance:response",(data) =>{

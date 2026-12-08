@@ -1,11 +1,18 @@
 import 'package:flutter/material.dart';
-
+// Importa el provider
 import 'theme/app_theme.dart';
 import 'package:crum_mobile/screens/login.dart';
 import './screens/manager_emergency.dart';
+import 'package:provider/provider.dart';
+import './providers/ambulance_provider.dart'; 
 
 void main() {
-  runApp(const MainApp());
+  runApp(
+    ChangeNotifierProvider( // <-- Envolvemos toda la app
+      create: (context) => AmbulanceProvider(),
+      child: const MainApp(),
+    ),
+  );
 }
 
 class MainApp extends StatelessWidget {
