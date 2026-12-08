@@ -4,7 +4,7 @@ import service from "../../services/auth.service.js";
 //so that socket can transform the HTTP request into a WebSocket request.
 async function authenticateSession(socket, next) {
   // Get the token from the socket handshake
-  const token = socket.handshake.headers.cookie.split("=")[1];
+  const token = socket.handshake.headers.cookie?.split("=")[1];
 
   if (!token) {
     return {

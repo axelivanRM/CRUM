@@ -1,13 +1,14 @@
 import { Router } from "express";
+import auth from "../middlewares/auth.middleware.js";
 import middleware from "../middlewares/emergencies.middleware.js";
 import controller from "../controllers/emergencies.controller.js";
 
 const router = Router();
 
 // Middleware
-router.use("/new", middleware.validateEmergency);
+router.use("/", auth.operator);
 
 // Controller
-router.post("/new", controller.newEmergency);
+router.post("/new", middleware.validateEmergency, controller.newEmergency);
 
 export default router;

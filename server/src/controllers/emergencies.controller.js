@@ -12,7 +12,10 @@ async function newEmergency(req, res) {
     });
   }
 
-  const data = await service.newEmergency(req.body);
+  const data = await service.newEmergency({
+    operatorId: req.user.id,
+    ...req.body,
+  });
 
   return res.status(201).json({
     success: true,

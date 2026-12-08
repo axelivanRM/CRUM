@@ -82,9 +82,9 @@ CREATE TABLE IF NOT EXISTS assignments (
     requested_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     assigned_at TIMESTAMP WITH TIME ZONE,
     requested_ambulance_type VARCHAR(15) NOT NULL
-        CHECK (requested_ambulance_type IN ('TRANSPORT', 'BASIC', 'ADVANCED', 'INTENSIVE_CARE')),
+        CHECK (requested_ambulance_type IN ('TRANSPORT', 'BASIC', 'ADVANCED', 'INTENSIVE')),
     justification VARCHAR(100),
-    route JSONB,
+    tracking_JSON JSONB,
     numeric_rating SMALLINT CHECK (numeric_rating BETWEEN 1 AND 5),
     comment TEXT,
     status VARCHAR(15) NOT NULL DEFAULT 'SEARCHING'

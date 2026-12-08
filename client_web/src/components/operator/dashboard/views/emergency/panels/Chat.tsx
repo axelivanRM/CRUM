@@ -7,11 +7,7 @@ import TextInput from "@/components/ui/inputs/TextInput";
 import Button from "@/components/ui/buttons/Button";
 import Card from "@/components/ui/cards/Card";
 
-interface ChatProps {
-  id: number;
-}
-
-export default function Chat({ id }: ChatProps) {
+export default function Chat() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [message, setMessage] = useState<string>("");
 
@@ -20,20 +16,16 @@ export default function Chat({ id }: ChatProps) {
       console.log(data);
     };
 
-    socket.on("server:message", handleMessageReceived);
+    socket.on("operator:message.receive", handleMessageReceived);
 
     return () => {
-      socket.off("server:message", handleMessageReceived);
+      socket.off("operator:message.receive", handleMessageReceived);
     };
   }, []);
 
   const handleSendMessage = (event: any) => {
     event.preventDefault();
-    console.log(message);
-    console.log(socket);
-
-    socket.emit("operator:message", {
-      sender_id: id,
+    socket.emit("operator:message.send", {
       timestamp: new Date().getTime(),
       content: message,
     });

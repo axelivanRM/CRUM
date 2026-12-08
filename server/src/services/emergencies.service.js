@@ -53,7 +53,7 @@ async function createEmergency({
       operatorId,
       contactPhone,
       emergencyType,
-      description ?? null,
+      description,
       location.latitude,
       location.longitude,
     ],
@@ -77,36 +77,37 @@ async function newEmergency(emergencyData) {
   const emergency = await createEmergency(emergencyData);
   let assignments = [];
 
-  for (const ambulanceRequest of emergencyData.ambulanceRequests) {
-    const assignment = await createAssignment({
-      emergencyId: emergency.emergency_id,
-      requestedAmbulanceType: ambulanceRequest.ambulanceType,
-    });
-
-    assignments.push(assignment);
+  for (const ambulanceRequest of emergencyData.ambulances.requests) {
+    for (let i = 0; i < ambulanceRequest.quantity; i++) {
+      const assignment = await createAssignment({
+        emergencyId: emergency.emergency_id,
+        requestedAmbulanceType: ambulanceRequest.ambulanceType,
+      });
+      assignments.push(assignment);
+    }
   }
 
   // EJECUTAR INTERMEDIARIO
 
   return {
-    emergency: {
-      id: emergency.emergency_id,
-      operatorId: emergency.operator_id,
-      contactPhone: emergency.contact_phone,
-      emergencyType: emergency.emergency_type,
-      description: emergency.description,
-      location: {
-        latitude: emergency.latitude,
-        longitude: emergency.longitude,
-      },
-      status: emergency.status,
-    },
+    id: emergency.emergency_id,
+    //operatorId: emergency.operator_id,
+    contactPhone: emergency.contact_phone,
+    emergencyType: emergency.emergency_type,
+    description: emergency.description,
+    //location: {
+    latitude: emergency.latitude,
+    longitude: emergency.longitude,
+    //},
+    status: emergency.status,
     assignments: assignments.map((assignment) => ({
       id: assignment.assignment_id,
-      emergencyId: assignment.emergency_id,
-      ambulanceId: assignment.ambulance_id,
+      //emergencyId: assignment.emergency_id,
+      //ambulanceId: assignment.ambulance_id,
       requestedAmbulanceType: assignment.requested_ambulance_type,
       status: assignment.status,
+      ambulance: null, // This will be populated later when the assignment is accepted and an ambulance is assigned
+      tracking: null, // This will be populated later when the assignment is accepted and an ambulance is assigned
     })),
   };
 }
