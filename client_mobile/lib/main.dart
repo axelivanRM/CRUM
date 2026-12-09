@@ -5,6 +5,7 @@ import 'package:crum_mobile/screens/login.dart';
 import './screens/manager_emergency.dart';
 import 'package:provider/provider.dart';
 import './providers/ambulance_provider.dart'; 
+import './screens/chat_panel.dart';
 
 void main() {
   runApp(
@@ -30,7 +31,7 @@ class MainApp extends StatelessWidget {
         //},
      // ),
 
-     const ManagerEmergency(), 
+     const ChatPanel(), 
     );
   }
 }

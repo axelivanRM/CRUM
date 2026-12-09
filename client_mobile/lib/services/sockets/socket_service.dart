@@ -1,6 +1,7 @@
 import 'package:provider/provider.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 import '../../providers/ambulance_provider.dart';
+import 'dart:async';
 
 class SocketService{
 
@@ -8,6 +9,10 @@ class SocketService{
   static final SocketService _instance = SocketService._internal();
   factory SocketService() => _instance;
   SocketService._internal();
+
+  // strem to listen de message
+  final _chatStreamController = StreamController<Map<String, dynamic>>.broadcast();
+  Stream<Map<String, dynamic>> get chatStream => _chatStreamController.stream;
 
 // Uses 'late' because the socket isn't created yet, assuring Dart it will be initialized before use.
   late IO.Socket socket;
@@ -39,6 +44,11 @@ class SocketService{
       print('emergency_socket: ${emergency}');
     });
 
+    socket.on('chat:receiveAmbulance', (message) {
+      print('💬 Mensaje recibido del operador: $message');
+       _chatStreamController.add(message as Map<String, dynamic>);
+      });
+
       socket.onDisconnect((_) {
 
       print('🔴 Socket desconectado');
@@ -69,6 +79,24 @@ class SocketService{
 
     print('📤 Enviando alerta al backend: $payload');
     socket.emit('alert:operator', payload);
+  }
+
+  void sendMessage({required AmbulanceProvider provider, required String message}){
+
+      if (provider.emergency == null) {
+      print('⚠️ Error: No hay emergencia activa para enviar el mensaje.');
+      return;
+    }
+
+     final Map<String, dynamic> messagePayload = {
+      'emergencyId': provider.emergency!['emergencyId'],
+      'recipient': provider.emergency!['idOperator'],
+      "senderId":provider.ambulanceData?.ambulanceId ?? 400,
+      "senderRole": "AMBULANCE",
+      "message": message,
+      "timestamp": DateTime.now().toIso8601String()
+    };
+    socket.emit('chat:sendAmbulance', messagePayload);
   }
 
 

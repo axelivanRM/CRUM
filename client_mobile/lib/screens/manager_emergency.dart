@@ -45,7 +45,7 @@ final SocketService _socketService = SocketService();
     if (data != null) {
       // 2. IMPRIMIMOS EN CONSOLA LO QUE LLEGÓ
       print('✅ [ManagerEmergency] ¡Datos recuperados con éxito!');
-      print('ID: ${data.userId}');
+      print('ID: ${data.ambulanceId}');
       print('Placa: ${data.licensePlate}');
       print('Tipo: ${data.ambulanceType}');
       print('Base: ${data.operationalBase}');
@@ -56,7 +56,7 @@ final SocketService _socketService = SocketService();
       final provider = Provider.of<AmbulanceProvider>(context, listen: false);
       provider.setAmbulanceData(data);
       print('💾 [ManagerEmergency] Datos guardados en el Provider global.');
-      _tracker.start(provider, data.userId);
+      _tracker.start(provider, data.ambulanceId);
       
     } else {
       print('❌ [ManagerEmergency] Error: No se recuperaron datos de la BD.');
@@ -105,7 +105,7 @@ final SocketService _socketService = SocketService();
                           backgroundColor: Colors.blue,
                           onPressed: (){
                               _socketService.responseAssignment(
-                                ambulanceId: provider.ambulanceData!.userId,
+                                ambulanceId: provider.ambulanceData!.ambulanceId,
                                 response: true
                                 );
                                  provider.setResponse(true);
@@ -128,7 +128,7 @@ final SocketService _socketService = SocketService();
                           textColor: Colors.blue,
                           onPressed: (){
                               _socketService.responseAssignment(
-                                ambulanceId: provider.ambulanceData!.userId,
+                                ambulanceId: provider.ambulanceData!.ambulanceId,
                                 response: false
                                 );
                                  provider.setResponse(false);

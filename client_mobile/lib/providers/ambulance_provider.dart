@@ -26,7 +26,7 @@ class AmbulanceProvider extends ChangeNotifier {
 
   return {
     'data': {
-       'id': _ambulanceData?.userId, 
+       'id': _ambulanceData?.ambulanceId, 
       'licensePlate': _ambulanceData?.licensePlate,
       'ambulanceType': _ambulanceData?.ambulanceType,
       'operationalBase': _ambulanceData?.operationalBase,

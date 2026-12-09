@@ -29,6 +29,14 @@ function alertResponse(socket, data){
 }
 
 
+function confirmAndSendMessage(socket, data){
+  const io = getIO();
+  io.to(`user:${data.recipient}`).emit('chat:receiveOperator', data);
+  socket.emit('chat:receiveAmbulance', data);
+  console.log(`user:${data.recipient}`,data);
+}
+
+
 function disconnect(socket) {
   ambulances.delete(socket.user.id);
 }
@@ -37,6 +45,7 @@ const handler = {
   dataUpdate,
   receiveResponse,
   alertResponse,
+  confirmAndSendMessage,
   disconnect,
 };
 

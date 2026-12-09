@@ -1,5 +1,5 @@
 class AmbulanceModel{
-  final int userId;
+  final int ambulanceId;
   final String licensePlate;
   final String ambulanceType;
   final String operationalBase;
@@ -12,7 +12,7 @@ class AmbulanceModel{
   */
   
   const AmbulanceModel({
-    required this.userId,
+    required this.ambulanceId,
     required this.licensePlate,
     required this.ambulanceType,
     required this.operationalBase,
@@ -29,7 +29,7 @@ class AmbulanceModel{
     final data = json['data'] ?? json;
 
     return AmbulanceModel(
-      userId: data['id'],
+      ambulanceId: data['id'],
       licensePlate: data['licensePlate'] ?? 'Sin placa',
       ambulanceType: data['ambulanceType'] ?? 'Desconocido',
       operationalBase: data['operationalBase'] ?? 'Sin base',

@@ -21,6 +21,10 @@ function events(socket) {
     handler.alertResponse(socket,data);
   })
 
+  socket.on('chat:sendAmbulance', (data)=>{
+    handler.confirmAndSendMessage(socket,data);
+  })
+
   socket.on("disconnect", () => {
     handler.disconnect(socket);
   });

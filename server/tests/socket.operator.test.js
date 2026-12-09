@@ -41,3 +41,29 @@ socket.on("notificationAlternatives", (typeAndAlternatives) => {
 socket.on('alert:ambulance', (payload) => {
   console.log('🔔 Alerta recibida:', payload);
 });
+
+
+
+socket.on('chat:receiveOperator', (payload) => {
+  console.log('📥 Mensaje recibido de la ambulancia:', payload);
+
+  // Si el mensaje es de la ambulancia, esperamos 30 segundos y respondemos
+  if (payload.senderRole === 'AMBULANCE') {
+    console.log('⏳ Esperando 30 segundos para responder...');
+
+    setTimeout(() => {
+      const respuestaOperador = {
+        emergencyId: payload.emergencyId,
+        senderId: 0, 
+        senderRole: "OPERATOR",
+        recipient: 400, 
+        message: "Entendido, ¿cuál es el estado actual del paciente?", 
+        timestamp: new Date().toISOString()
+      };
+
+      socket.emit('chat:sendOperator', respuestaOperador);
+      console.log('📤 Respuesta automática enviada a la ambulancia:', respuestaOperador);
+
+    }, 30000); // 30000 milisegundos = 30 segundos
+  }
+});
