@@ -15,6 +15,7 @@ import userRoutes from "./routes/users.route.js";
 import authRoutes from "./routes/auth.route.js";
 import emergenciesRoutes from "./routes/emergencies.route.js";
 import operatorsRoutes from "./routes/operators.route.js";
+import  service  from "./services/algorithm.service.js";
 
 const app = express();
 const PORT = process.env.PORT || 8080;
@@ -33,7 +34,9 @@ app.use("/users", userRoutes);
 app.use("/auth", authRoutes);
 app.use("/emergencies", auth.authenticateSession, emergenciesRoutes);
 app.use("/operators", auth.authenticateSession, operatorsRoutes);
-
+app.use("/algorithmTest", async (req, res) => {
+  res.send(await service.manager(req.body));
+});
 // Manejo de errores
 app.use(notFound);
 app.use(errorHandler);

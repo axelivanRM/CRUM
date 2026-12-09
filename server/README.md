@@ -386,6 +386,7 @@ Attribute Type Description
 
 - `SEARCHING`
 - `ASSIGNING`
+- `PENDING_APPROVAL`
 - `EN_ROUTE`
 - `ON_SCENE`
 - `HOSPITAL_REQUEST`

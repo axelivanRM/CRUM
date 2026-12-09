@@ -4,17 +4,24 @@ async function getData(id) {
   // Retrieve active emergencies for the operator
   const emergencies = (
     await query(
-      "SELECT emergency_id, contact_phone, emergency_type, status, description, latitude, longitude FROM emergencies WHERE operator_id = $1 AND status = 'ACTIVE'",
+      "SELECT emergency_id AS id, contact_phone AS contactPhone, emergency_type AS emergencyType, status, description, latitude, longitude FROM emergencies WHERE operator_id = $1 AND status = 'ACTIVE'",
       [id],
     )
   ).rows;
 
   // For each emergency, retrieve its assignments and attach them to the emergency object
   for (const emergency of emergencies) {
+    emergency.location = {
+      latitude: emergency.latitude,
+      longitude: emergency.longitude,
+    };
+    delete emergency.latitude;
+    delete emergency.longitude;
+
     const assignments = (
       await query(
         "SELECT assignment_id, emergency_id, assignments.ambulance_id, requested_ambulance_type, status, ambulance_type, license_plate, operational_base FROM assignments LEFT JOIN ambulances ON assignments.ambulance_id = ambulances.ambulance_id WHERE emergency_id = $1",
-        [emergency.emergency_id],
+        [emergency.id],
       )
     ).rows;
     emergency.assignments = assignments.map((assignment) => ({

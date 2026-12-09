@@ -96,10 +96,9 @@ for (let i = 0; i < TOTAL_CLIENTES; i++) {
   await new Promise((resolve) => setTimeout(resolve, aleatorioEntero(0, 500)));
 
   const socket = io("http://localhost:3001", {
-    auth: {
-      id: i + 1,
-      role: "AMBULANCE",
-      test: true,
+    headers: {
+      cookie:
+        "token=fa5b5e5b738ddc2c88bafb89bd76b2f2296d7ad2d26a2e3136b63d150d765e0b", // tu id de ambulancia (el mismo que usas en auth)
     },
   });
 
@@ -140,7 +139,7 @@ for (let i = 0; i < TOTAL_CLIENTES; i++) {
   socket.on("notificationAssignment", (emergencyData) => {
     // Respuesta aleatoria true/false
     const response = Math.random() < 0.5;
-    
+
     const payload = {
       id: i + 1, // tu id de ambulancia (el mismo que usas en auth)
       response, // boolean

@@ -11,6 +11,8 @@ interface PanelProps {
   title?: string;
   defaultWidth?: number;
   minWidth?: number;
+  onClose?: () => void;
+  hidden?: boolean;
 }
 
 export default function Panel({
@@ -19,6 +21,8 @@ export default function Panel({
   title,
   defaultWidth = 350,
   minWidth = 350,
+  onClose,
+  hidden = false,
 }: PanelProps) {
   const [width, setWidth] = useState(defaultWidth);
 
@@ -52,6 +56,7 @@ export default function Panel({
         zIndex: 100 - position,
         width,
         minWidth,
+        ...(hidden && { display: "none" }),
       }}
     >
       <div className={styles.header}>
@@ -60,7 +65,7 @@ export default function Panel({
             <div className={styles.text}>{title}</div>
           </Card>
         </div>
-        <button className={styles.closeButton}>
+        <button className={styles.closeButton} onClick={onClose}>
           <svg
             width="20"
             height="20"

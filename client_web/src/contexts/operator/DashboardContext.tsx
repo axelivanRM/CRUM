@@ -1,6 +1,13 @@
 "use client";
 
-import { createContext, useContext, useState, ReactNode } from "react";
+import { useAuth } from "@/contexts/auth/AuthContext";
+import {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  ReactNode,
+} from "react";
 
 // Tipos
 interface DashboardContextType {
@@ -8,6 +15,8 @@ interface DashboardContextType {
   openView: (id: string) => void;
   closeView: () => void;
   isActive: (id: string) => boolean;
+  operator: any | null;
+  emergencies: any[];
 }
 
 // Crear Context
@@ -20,8 +29,42 @@ interface DashboardContextProviderProps {
   children: ReactNode;
 }
 
-export function DashboardContextProvider({ children }: DashboardContextProviderProps) {
+export function DashboardContextProvider({
+  children,
+}: DashboardContextProviderProps) {
   const [activeView, setActiveView] = useState<string | null>(null);
+  const [operator, setOperator] = useState<any>(null);
+  const [emergencies, setEmergencies] = useState<any[]>([]);
+
+  const { user } = useAuth();
+
+  useEffect(() => {
+    const fetchEmergencies = async () => {
+      try {
+        const response = await fetch(
+          `${process.env.NEXT_PUBLIC_API_URL}/operators/data`,
+          {
+            method: "GET",
+            credentials: "include",
+          },
+        );
+
+        if (!response.ok) {
+          console.error("Error al obtener las emergencias");
+        }
+
+        const { data } = await response.json();
+        setEmergencies(data);
+      } catch (error) {
+        console.error("Error al obtener las emergencias:", error);
+      }
+    };
+
+    if (user) {
+      setOperator(user);
+      fetchEmergencies();
+    }
+  }, [user]);
 
   const openView = (id: string): void => {
     setActiveView(id);
@@ -42,6 +85,8 @@ export function DashboardContextProvider({ children }: DashboardContextProviderP
         openView,
         closeView,
         isActive,
+        operator,
+        emergencies,
       }}
     >
       {children}

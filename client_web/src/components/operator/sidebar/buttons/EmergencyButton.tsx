@@ -1,23 +1,25 @@
-"use client";
-
 import { useDashboardContext } from "@/contexts/operator/DashboardContext";
 import SidebarButton from "@/components/ui/buttons/SidebarButton";
 import { faTruckMedical } from "@fortawesome/free-solid-svg-icons";
 
-export default function EmergencyTest() {
+interface EmergencyButtonProps {
+  emergencyId: number;
+}
+
+export default function EmergencyButton({ emergencyId }: EmergencyButtonProps) {
   const { isActive, openView } = useDashboardContext();
 
   const handleClick = () => {
-    openView("emergency");
+    openView(`emergency:${emergencyId}`);
   };
 
   return (
     <SidebarButton
-      isSelected={isActive("emergency")}
+      isSelected={isActive(`emergency:${emergencyId}`)}
       icon={faTruckMedical}
       onClick={handleClick}
     >
-      Prueba de emergencia
+      {`Emergencia ${emergencyId}`}
     </SidebarButton>
   );
 }
