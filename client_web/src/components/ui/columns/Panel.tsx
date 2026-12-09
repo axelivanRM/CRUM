@@ -81,8 +81,7 @@ export default function Panel({
           </svg>
         </button>
       </div>
-      {children}
-
+      <div className={styles.content}>{children}</div>
       <div className={styles.resizeHandle} onMouseDown={handleResize}>
         <svg
           className={styles.resizeBar}

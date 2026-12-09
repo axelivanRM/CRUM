@@ -3,9 +3,11 @@ function message(socket, data) {
   console.log(data);
 
   socket.emit("operator:message.receive", {
-    success: true,
-    message: "XD",
+    assignmentId: data.assignmentId,
+    timestamp: data.timestamp,
+    content: data.content,
   });
+
   //console.log(getAmbulances());
 }
 

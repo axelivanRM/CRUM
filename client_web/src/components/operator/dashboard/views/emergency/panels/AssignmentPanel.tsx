@@ -1,4 +1,5 @@
 import Chat from "./Chat";
+import Hospitals from "./Hospitals";
 
 interface AssignmentPanelProps {
   assignment: any;
@@ -13,9 +14,17 @@ export default function AssignmentPanel({ assignment }: AssignmentPanelProps) {
     return <p>Pendiente de aprobación</p>;
   }
 
+  if (assignment.status === "HOSPITAL_REQUEST") {
+    return (
+      <div>
+        <Hospitals />
+      </div>
+    );
+  }
+
   return (
     <div>
-      <Chat />
+      <Chat assignment={assignment} />
     </div>
   );
 }

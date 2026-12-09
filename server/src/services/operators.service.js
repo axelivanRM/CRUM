@@ -47,7 +47,15 @@ async function getData(id) {
           [assignment.id],
         )
       ).rows;
-      assignment.tracking = tracking.length > 0 ? tracking : null;
+      assignment.tracking =
+        tracking.length > 0
+          ? tracking.map((track) => ({
+              id: track.tracking_id,
+              timestamp: track.timestamp,
+              event: track.event,
+              content: track.content,
+            }))
+          : null;
     }
   }
 

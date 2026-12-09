@@ -105,3 +105,11 @@
   height: calc(2.5 * var(--padding-md));
   border-radius: var(--radius-full);
 }
+
+.content {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--padding-md);
+  overflow-y: auto;
+}

@@ -1,5 +1,5 @@
 export interface Message {
-  sender_id: string;
+  assignmentId: string;
   timestamp: number;
   content: string;
 }

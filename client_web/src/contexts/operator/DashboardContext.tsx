@@ -17,6 +17,7 @@ interface DashboardContextType {
   isActive: (id: string) => boolean;
   operator: any | null;
   emergencies: any[];
+  hospitals: any[];
 }
 
 // Crear Context
@@ -35,6 +36,7 @@ export function DashboardContextProvider({
   const [activeView, setActiveView] = useState<string | null>(null);
   const [operator, setOperator] = useState<any>(null);
   const [emergencies, setEmergencies] = useState<any[]>([]);
+  const [hospitals, setHospitals] = useState<any[]>([]);
 
   const { user } = useAuth();
 
@@ -60,9 +62,29 @@ export function DashboardContextProvider({
       }
     };
 
+    const fetchHospitals = async () => {
+      try {
+        const response = await fetch(
+          `${process.env.NEXT_PUBLIC_API_URL}/hospitals`,
+          {
+            method: "GET",
+            credentials: "include",
+          },
+        );
+        if (!response.ok) {
+          console.error("Error al obtener los hospitales");
+        }
+        const data = await response.json();
+        setHospitals(data);
+      } catch (error) {
+        console.error("Error al obtener los hospitales:", error);
+      }
+    };
+
     if (user) {
       setOperator(user);
       fetchEmergencies();
+      fetchHospitals();
     }
   }, [user]);
 
@@ -87,6 +109,7 @@ export function DashboardContextProvider({
         isActive,
         operator,
         emergencies,
+        hospitals,
       }}
     >
       {children}
