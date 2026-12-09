@@ -54,7 +54,7 @@ initializeSockets(httpServer);
 // Iniciar el servidor y verificar la conexión a la base de datos
 async function startServer() {
   try {
-    httpServer.listen(PORT, () => {
+    httpServer.listen(PORT,  '0.0.0.0',() => {
       console.log(`Servidor escuchando en http://localhost:${PORT}`);
     });
 

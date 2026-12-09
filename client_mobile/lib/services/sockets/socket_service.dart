@@ -36,6 +36,7 @@ class SocketService{
 
     socket.on('notificationAssignment', (emergency){
       _provider?.setEmergency(emergency);
+      print('emergency_socket: ${emergency}');
     });
 
       socket.onDisconnect((_) {
@@ -56,6 +57,20 @@ class SocketService{
     print('📤 Enviando respuesta al backend: $payload');
     socket.emit('ambulance:response', payload);
   }
+
+   void alertOperator({required AmbulanceProvider provider, required String action}) {
+    // Validación
+
+    final Map<String, dynamic> payload = {
+      'idOperator': provider.emergency!['idOperator'],
+      'emergencyId': provider.emergency!['emergencyId'],
+      'action': action, 
+    };
+
+    print('📤 Enviando alerta al backend: $payload');
+    socket.emit('alert:operator', payload);
+  }
+
 
      void disconnect() {
     socket.disconnect();

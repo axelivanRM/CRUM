@@ -68,7 +68,6 @@ void setResponse(bool response) {
 
 // Método específico para cuando se ACEPTA la emergencia
 void acceptEmergency() {
-  _emergency = null; // Ocultamos la tarjeta
   _isOnRoute = true; // Marcamos que está en ruta
   notifyListeners();
 }

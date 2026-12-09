@@ -1,5 +1,6 @@
 import ambulances from "../../config/ambulances.config.js";
 import { resolveResponse } from "../../utils/ambulanceResponseExchange.js";
+import { getIO } from "./../index.js";
 
 // On data update, update the ambulance map
 function dataUpdate(socket, data) {
@@ -15,6 +16,18 @@ function receiveResponse(socket, data){
    if (!handled) console.log(`[AMB ${data.id}] respuesta sin esperador, ignorada`);
 }
 
+function alertResponse(socket, data){
+  const io = getIO();
+  const payload ={
+    ambulanceId: socket.user.id,
+    data: data,
+    timeStamp: new Date()
+  };
+
+  io.to(`user:${data.idOperator}`).emit('alert:ambulance', payload);
+  console.log(`user:${data.idOperator}`,payload);
+}
+
 
 function disconnect(socket) {
   ambulances.delete(socket.user.id);
@@ -23,6 +36,7 @@ function disconnect(socket) {
 const handler = {
   dataUpdate,
   receiveResponse,
+  alertResponse,
   disconnect,
 };
 

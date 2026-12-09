@@ -17,6 +17,10 @@ function events(socket) {
     handler.receiveResponse(socket,data);
   })
 
+  socket.on('alert:operator',(data)=>{
+    handler.alertResponse(socket,data);
+  })
+
   socket.on("disconnect", () => {
     handler.disconnect(socket);
   });

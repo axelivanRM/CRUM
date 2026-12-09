@@ -83,7 +83,9 @@ class OnRoute extends StatelessWidget {
                         height: 50,
                         child: ElevatedButton(
                           onPressed: () {
-                            
+                              final currentProvider = Provider.of<AmbulanceProvider>(context, listen: false);
+                              _socketService.alertOperator(provider: currentProvider, action: 'ARRIVED');
+
                             // Lógica de finalizar
                           },
                           style: ElevatedButton.styleFrom(

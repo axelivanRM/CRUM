@@ -37,3 +37,7 @@ socket.on("notificationAlternatives", (typeAndAlternatives) => {
   // 3. Emitir de vuelta
   socket.emit("operator:response", payload);
 });
+
+socket.on('alert:ambulance', (payload) => {
+  console.log('🔔 Alerta recibida:', payload);
+});

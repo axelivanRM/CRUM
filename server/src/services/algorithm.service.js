@@ -217,13 +217,18 @@ async function manager(emergencie) {
   //execute the function algorithm and obtain its result.
   const candidates = await algorithm(emergencie);
 
+
   const {
     emergencyType,
     description,
     location: { latitude, longitude },
   } = emergencie;
 
+    const emergencyId=1;
+    const idOperator=0;
   const emergencyData = {
+    emergencyId,
+    idOperator,
     emergencyType,
     description,
     location: { latitude, longitude },
@@ -234,7 +239,6 @@ async function manager(emergencie) {
   //get objetct requests of candidates
   const requests = candidates?.ambulances?.requests ?? [];
 
-  const idOperator = 0;
 
   const rejectedByType = new Map();
 

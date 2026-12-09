@@ -112,6 +112,8 @@ final SocketService _socketService = SocketService();
 
                                  provider.acceptEmergency();
 
+                                 print('manager_emergency: ${provider.emergency}');
+
                                  Navigator.push(
                                   context,
                                   MaterialPageRoute(builder: (context) => const OnRoute())
