@@ -25,7 +25,7 @@ async function registerAmbulance({
       const resultUser = await client.query(
         `INSERT INTO users (username, password, role)
     VALUES ($1, $2, 'AMBULANCE')
-    RETURNING user_id`,
+    RETURNING *`,
         [username, hashedPassword],
       );
 
@@ -39,22 +39,33 @@ async function registerAmbulance({
 
       // Create an ambulance record linked to the newly created user.
       const resultAmbulances = await client.query(
-        `INSERT INTO ambulances (ambulance_id, license_plate, ambulance_type, operating_base)
+        `INSERT INTO ambulances (ambulance_id, license_plate, ambulance_type, operational_base)
     VALUES ($1, $2, $3, $4)
-    RETURNING ambulance_id, license_plate, ambulance_type, operating_base`,
+    RETURNING ambulance_id, license_plate, ambulance_type, operational_base`,
         [userId, licensePlates, ambulanceType, operationalBase],
       );
 
       //get data ambulances
       const ambulance = resultAmbulances.rows?.[0];
 
+      console.log("Ambulance created:", ambulance);
+
       if (!ambulance) {
         throw new Error("AMBULANCE_INSERT_FAILED");
       }
       return {
         success: true,
-        username: username,
-        ambulance: [ambulance],
+        user: {
+          id: resultUser.rows?.[0]?.user_id,
+          username: resultUser.rows?.[0]?.username,
+          role: resultUser.rows?.[0]?.role,
+        },
+        ambulance: {
+          id: ambulance.ambulance_id,
+          licensePlate: ambulance.license_plate,
+          ambulanceType: ambulance.ambulance_type,
+          operationalBase: ambulance.operational_base,
+        },
       };
     });
   } catch (error) {

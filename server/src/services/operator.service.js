@@ -1,0 +1,162 @@
+import { query } from "../config/database.config.js";
+import { getIO } from "../sockets/index.js";
+
+async function getData(id) {
+  // Retrieve active emergencies for the operator
+  const emergencies = (
+    await query(
+      "SELECT emergency_id AS id, contact_phone AS contactPhone, emergency_type AS emergencyType, status, description, latitude, longitude FROM emergencies WHERE operator_id = $1 AND status = 'ACTIVE'",
+      [id],
+    )
+  ).rows;
+
+  // For each emergency, retrieve its assignments and attach them to the emergency object
+  for (const emergency of emergencies) {
+    emergency.location = {
+      latitude: emergency.latitude,
+      longitude: emergency.longitude,
+    };
+    delete emergency.latitude;
+    delete emergency.longitude;
+
+    const assignments = (
+      await query(
+        "SELECT assignment_id, emergency_id, assignments.ambulance_id, requested_ambulance_type, status, ambulance_type, license_plate, operational_base FROM assignments LEFT JOIN ambulances ON assignments.ambulance_id = ambulances.ambulance_id WHERE emergency_id = $1",
+        [emergency.id],
+      )
+    ).rows;
+    emergency.assignments = assignments.map((assignment) => ({
+      id: assignment.assignment_id,
+      emergencyId: assignment.emergency_id,
+      ambulanceId: assignment.ambulance_id,
+      requestedAmbulanceType: assignment.requested_ambulance_type,
+      status: assignment.status,
+      ambulance: assignment.ambulance_id
+        ? {
+            id: assignment.ambulance_id,
+            ambulanceType: assignment.ambulance_type,
+            licensePlate: assignment.license_plate,
+            operationalBase: assignment.operational_base,
+          }
+        : [],
+    }));
+
+    for (const assignment of emergency.assignments) {
+      const tracking = (
+        await query(
+          "SELECT tracking_id, timestamp, event, data FROM tracking WHERE assignment_id = $1",
+          [assignment.id],
+        )
+      ).rows;
+      assignment.tracking =
+        tracking.length > 0
+          ? tracking.map((track) => ({
+              id: track.tracking_id,
+              timestamp: track.timestamp,
+              event: track.event,
+              data: track.data,
+            }))
+          : [];
+
+      const messages = (
+        await query(
+          "SELECT message_id, assignment_id, sender_id, receiver_id, content, received_at, read_at FROM messages WHERE assignment_id = $1",
+          [assignment.id],
+        )
+      ).rows;
+      assignment.messages =
+        messages.length > 0
+          ? messages.map((message) => ({
+              id: message.message_id,
+              assignmentId: message.assignment_id,
+              senderId: message.sender_id,
+              receiverId: message.receiver_id,
+              content: message.content,
+              receivedAt: message.received_at,
+              readAt: message.read_at,
+            }))
+          : [];
+    }
+  }
+
+  return emergencies;
+}
+
+/*
+async function sendMessage(assignmentId, message) {
+  const tracking = (
+    await query(
+      `INSERT INTO tracking (assignment_id, event, data)
+     VALUES ($1, $2, $3)
+     RETURNING *`,
+      [assignmentId, "message", message],
+    )
+  ).rows[0];
+
+  // Emit the message through the socket
+  const io = getIO();
+  io.to(`user:${message.to}`).emit("message", {
+    trackingId: tracking.tracking_id,
+    assignmentId: tracking.assignment_id,
+    timestamp: tracking.timestamp,
+    event: tracking.event,
+    data: tracking.data,
+  });
+
+  return {
+    id: tracking.tracking_id,
+    assignmentId: tracking.assignment_id,
+    timestamp: tracking.timestamp,
+    event: tracking.event,
+    data: tracking.data,
+  };
+}
+  */
+
+async function sendMessage(
+  assignmentId,
+  senderId,
+  receiverId,
+  content,
+  sentAt,
+) {
+  const message = (
+    await query(
+      `INSERT INTO messages (assignment_id, sender_id, receiver_id, content, sent_at)
+     VALUES ($1, $2, $3, $4, $5)
+     RETURNING *`,
+      [assignmentId, senderId, receiverId, content, sentAt],
+    )
+  ).rows[0];
+
+  // Emit the message through the socket
+  const io = getIO();
+  io.to(`user:${message.receiver_id}`).emit("message", {
+    id: message.message_id,
+    assignmentId: message.assignment_id,
+    senderId: message.sender_id,
+    receiverId: message.receiver_id,
+    content: message.content,
+    sentAt: message.sent_at,
+    receivedAt: message.received_at,
+    readAt: message.read_at,
+  });
+
+  return {
+    id: message.message_id,
+    assignmentId: message.assignment_id,
+    senderId: message.sender_id,
+    receiverId: message.receiver_id,
+    content: message.content,
+    sentAt: message.sent_at,
+    receivedAt: message.received_at,
+    readAt: message.read_at,
+  };
+}
+
+const service = {
+  getData,
+  sendMessage,
+};
+
+export default service;

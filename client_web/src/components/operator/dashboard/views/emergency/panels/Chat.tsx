@@ -1,63 +1,58 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { Message } from "@/types";
-import { socket } from "@/lib/sockets/socket";
+import { Message, Assignment } from "@/types";
 import TextInput from "@/components/ui/inputs/TextInput";
 import Button from "@/components/ui/buttons/Button";
 import Card from "@/components/ui/cards/Card";
+import { useDashboardContext } from "@/contexts/operator/DashboardContext";
+import client from "@/lib/api/client";
 
 interface ChatProps {
-  assignment: any;
+  assignment: Assignment;
 }
 
 export default function Chat({ assignment }: ChatProps) {
+  const { operator, newMessage, getMessages } = useDashboardContext();
+
   const textInputRef = useRef<HTMLTextAreaElement | null>(null);
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [message, setMessage] = useState<string>("");
+  const messages = getMessages(assignment.id);
+  const [content, setContent] = useState<string>("");
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    const handleMessageReceived = (data: any) => {
-      setMessages((prevMessages) => [...prevMessages, data]);
-    };
-
-    socket.on("operator:message.receive", handleMessageReceived);
-
-    return () => {
-      socket.off("operator:message.receive", handleMessageReceived);
-    };
-  }, []);
-
-  const handleSendMessage = (event: any) => {
+  const handleSendMessage = async (event: any) => {
     event.preventDefault();
-    socket.emit("operator:message.send", {
-      assignmentId: assignment.id,
-      timestamp: new Date().getTime(),
-      content: message,
-    });
-    setMessages((prevMessages) => [
-      ...prevMessages,
-      {
-        assignmentId: assignment.id,
-        timestamp: new Date().getTime(),
-        content: message,
-      },
-    ]);
+    setIsLoading(true);
 
-    textInputRef.current && (textInputRef.current.value = "");
-    setMessage("");
+    const response = await client.post("/operator/message", {
+      assignmentId: assignment.id,
+      senderId: operator?.id,
+      receiverId: assignment.ambulance?.id,
+      content: content,
+      sentAt: new Date().toISOString(),
+    });
+
+    if (response.success) {
+      newMessage(response.data);
+      textInputRef.current && (textInputRef.current.value = "");
+      setContent("");
+      setError(null);
+    } else {
+      setError(response.message || "Error al enviar el mensaje");
+    }
+
+    setIsLoading(false);
   };
 
   return (
     <Card>
-      {messages.map((message, index) => (
-        <div key={index}>
-          <p>{message.assignmentId}:</p> {message.content}
-        </div>
+      {messages.map((message: Message, index: number) => (
+        <div key={index}>{message.content}</div>
       ))}
       <TextInput
         ref={textInputRef}
-        onChange={(e) => setMessage(e.target.value)}
+        onChange={(e) => setContent(e.target.value)}
       />
       <Button onClick={handleSendMessage}>Enviar</Button>
     </Card>

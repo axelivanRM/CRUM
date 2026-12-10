@@ -14,7 +14,7 @@ import { initializeSockets } from "./sockets/index.js";
 import userRoutes from "./routes/users.route.js";
 import authRoutes from "./routes/auth.route.js";
 import emergenciesRoutes from "./routes/emergencies.route.js";
-import operatorsRoutes from "./routes/operators.route.js";
+import operatorRoutes from "./routes/operator.route.js";
 import trackingRoutes from "./routes/tracking.route.js";
 import hospitalsRoutes from "./routes/hospitals.route.js";
 import service from "./services/algorithm.service.js";
@@ -35,7 +35,7 @@ app.use(express.json());
 app.use("/users", userRoutes);
 app.use("/auth", authRoutes);
 app.use("/emergencies", auth.authenticateSession, emergenciesRoutes);
-app.use("/operators", auth.authenticateSession, operatorsRoutes);
+app.use("/operator", auth.authenticateSession, operatorRoutes);
 app.use("/tracking", auth.authenticateSession, trackingRoutes);
 app.use("/hospitals", hospitalsRoutes);
 app.use("/algorithmTest", async (req, res) => {

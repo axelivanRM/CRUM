@@ -1,8 +1,9 @@
 import Chat from "./Chat";
 import Hospitals from "./Hospitals";
+import { Assignment } from "@/types";
 
 interface AssignmentPanelProps {
-  assignment: any;
+  assignment: Assignment;
 }
 
 export default function AssignmentPanel({ assignment }: AssignmentPanelProps) {

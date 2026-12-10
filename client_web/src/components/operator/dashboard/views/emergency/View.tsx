@@ -3,18 +3,20 @@
 import { useState } from "react";
 import { useDashboardContext } from "@/contexts/operator/DashboardContext";
 import Panel from "@/components/ui/columns/Panel";
-import Chat from "./panels/Chat";
 import Columns from "@/components/ui/columns/Columns";
 import AmbulancesPanel from "./panels/AmbulancesPanel";
 import AssignmentPanel from "./panels/AssignmentPanel";
+import { Assignment, Emergencie } from "@/types";
 
 interface ViewProps {
-  emergency: any;
+  emergency: Emergencie;
 }
 
 export default function View({ emergency }: ViewProps) {
   const { closeView } = useDashboardContext();
-  const [activeAssignment, setActiveAssignment] = useState<any | null>(null);
+  const [activeAssignment, setActiveAssignment] = useState<Assignment | null>(
+    null,
+  );
 
   return (
     <Columns>

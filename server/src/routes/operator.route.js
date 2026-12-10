@@ -9,5 +9,6 @@ router.use("/", auth.operator);
 
 // Routes
 router.get("/data", controller.getData);
+router.post("/message", controller.sendMessage);
 
 export default router;

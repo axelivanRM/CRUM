@@ -8,6 +8,12 @@ import {
   useEffect,
   ReactNode,
 } from "react";
+import { User, Emergencie, Hospital, Tracking, Message } from "@/types";
+import {
+  fetchEmergencies,
+  fetchHospitals,
+  newTracking as createTracking,
+} from "./functions";
 
 // Tipos
 interface DashboardContextType {
@@ -15,9 +21,12 @@ interface DashboardContextType {
   openView: (id: string) => void;
   closeView: () => void;
   isActive: (id: string) => boolean;
-  operator: any | null;
-  emergencies: any[];
-  hospitals: any[];
+  operator: User | null;
+  emergencies: Emergencie[];
+  hospitals: Hospital[];
+  newMessage: (message: Message) => void;
+  newTracking: (assignmentId: number, tracking: Tracking) => void;
+  getMessages: (assignmentId: number) => Message[];
 }
 
 // Crear Context
@@ -34,57 +43,17 @@ export function DashboardContextProvider({
   children,
 }: DashboardContextProviderProps) {
   const [activeView, setActiveView] = useState<string | null>(null);
-  const [operator, setOperator] = useState<any>(null);
-  const [emergencies, setEmergencies] = useState<any[]>([]);
-  const [hospitals, setHospitals] = useState<any[]>([]);
+  const [operator, setOperator] = useState<User | null>(null);
+  const [emergencies, setEmergencies] = useState<Emergencie[]>([]);
+  const [hospitals, setHospitals] = useState<Hospital[]>([]);
 
   const { user } = useAuth();
 
   useEffect(() => {
-    const fetchEmergencies = async () => {
-      try {
-        const response = await fetch(
-          `${process.env.NEXT_PUBLIC_API_URL}/operators/data`,
-          {
-            method: "GET",
-            credentials: "include",
-          },
-        );
-
-        if (!response.ok) {
-          console.error("Error al obtener las emergencias");
-        }
-
-        const { data } = await response.json();
-        setEmergencies(data);
-      } catch (error) {
-        console.error("Error al obtener las emergencias:", error);
-      }
-    };
-
-    const fetchHospitals = async () => {
-      try {
-        const response = await fetch(
-          `${process.env.NEXT_PUBLIC_API_URL}/hospitals`,
-          {
-            method: "GET",
-            credentials: "include",
-          },
-        );
-        if (!response.ok) {
-          console.error("Error al obtener los hospitales");
-        }
-        const data = await response.json();
-        setHospitals(data);
-      } catch (error) {
-        console.error("Error al obtener los hospitales:", error);
-      }
-    };
-
     if (user) {
       setOperator(user);
-      fetchEmergencies();
-      fetchHospitals();
+      fetchEmergencies(setEmergencies);
+      fetchHospitals(setHospitals);
     }
   }, [user]);
 
@@ -100,6 +69,25 @@ export function DashboardContextProvider({
     return activeView === id;
   };
 
+  const newTracking = (assignmentId: number, tracking: Tracking): void => {
+    createTracking(assignmentId, tracking, setEmergencies);
+  };
+
+  const newMessage = (message: Message): void => {
+    emergencies
+      .flatMap((emergency) => emergency.assignments)
+      .find((assignment) => assignment.id === message.assignmentId)
+      ?.messages.push(message);
+  };
+
+  const getMessages = (assignmentId: number): Message[] => {
+    return (
+      emergencies
+        .flatMap((emergency) => emergency.assignments)
+        .find((assignment) => assignment.id === assignmentId)?.messages ?? []
+    );
+  };
+
   return (
     <DashboardContext.Provider
       value={{
@@ -110,6 +98,9 @@ export function DashboardContextProvider({
         operator,
         emergencies,
         hospitals,
+        newTracking,
+        getMessages,
+        newMessage,
       }}
     >
       {children}

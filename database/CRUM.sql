@@ -7,7 +7,7 @@ CREATE TABLE IF NOT EXISTS users (
     user_id SERIAL PRIMARY KEY,
     username VARCHAR(50) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
-    role SMALLINT NOT NULL CHECK (role IN ("AMBULANCE", "OPERATOR", "ADMIN")),
+    role VARCHAR(20) NOT NULL CHECK (role IN ('AMBULANCE', 'OPERATOR', 'ADMIN')),
 	totp_enabled boolean DEFAULT false,
 	totp_secret_encrypted  TEXT,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
@@ -38,7 +38,7 @@ CREATE TABLE IF NOT EXISTS operators (
 CREATE TABLE IF NOT EXISTS ambulances (
     ambulance_id INT PRIMARY KEY,
     license_plate VARCHAR(10) NOT NULL,
-    ambulance_type VARCHAR(15) NOT NULL CHECK (ambulance_type IN ("TRANSPORT", "BASIC", "ADVANCED", "INTENSIVE")),
+    ambulance_type VARCHAR(15) NOT NULL CHECK (ambulance_type IN ('TRANSPORT', 'BASIC', 'ADVANCED', 'INTENSIVE')),
     operational_base VARCHAR(100) NOT NULL,
     CONSTRAINT fk_ambulance_user
         FOREIGN KEY (ambulance_id)
@@ -104,11 +104,34 @@ CREATE TABLE IF NOT EXISTS tracking (
     assignment_id INT NOT NULL,
     timestamp TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     event TEXT NOT NULL,
-    content JSONB,
+    data JSONB,
     CONSTRAINT fk_trackng_assignment
         FOREIGN KEY (assignment_id)
         REFERENCES assignments(assignment_id)
         ON DELETE CASCADE
+);
+
+CREATE TABLE messages (
+    message_id SERIAL PRIMARY KEY,
+    assignment_id INT NOT NULL,
+    sender_id INT NOT NULL,
+    receiver_id INT NOT NULL,
+    content TEXT NOT NULL,
+    sent_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    received_at TIMESTAMP WITH TIME ZONE,
+    read_at TIMESTAMP WITH TIME ZONE,
+    CONSTRAINT fk_messages_assignment
+        FOREIGN KEY (assignment_id)
+        REFERENCES assignments(assignment_id)
+        ON DELETE CASCADE,
+    CONSTRAINT fk_messages_sender
+        FOREIGN KEY (sender_id)
+        REFERENCES users(user_id)
+        ON DELETE RESTRICT,
+    CONSTRAINT fk_messages_receiver
+        FOREIGN KEY (receiver_id)
+        REFERENCES users(user_id)
+        ON DELETE RESTRICT
 );
 
 CREATE TABLE IF NOT EXISTS hospital_transfers (
