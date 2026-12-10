@@ -19,4 +19,5 @@ export interface Message {
   sentAt: string;
   receivedAt: string | null;
   readAt: string | null;
+  status: "SENT" | "RECEIVED" | "READ" | "FAILED";
 }

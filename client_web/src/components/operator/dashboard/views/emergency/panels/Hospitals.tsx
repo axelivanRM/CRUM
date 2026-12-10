@@ -6,7 +6,7 @@ import Label from "@/components/ui/inputs/Label";
 export default function Hospitals() {
   const { hospitals } = useDashboardContext();
   const hospitalOptions: Option[] = hospitals.map((hospital) => ({
-    value: hospital.id,
+    value: String(hospital.id),
     text: hospital.name,
   }));
 

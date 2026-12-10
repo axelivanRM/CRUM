@@ -1,5 +1,5 @@
 import { query } from "../config/database.config.js";
-import { getIO } from "../sockets/index.js";
+import emitSafely from "../sockets/utils/emitSafely.js";
 
 async function getData(id) {
   // Retrieve active emergencies for the operator
@@ -60,7 +60,7 @@ async function getData(id) {
 
       const messages = (
         await query(
-          "SELECT message_id, assignment_id, sender_id, receiver_id, content, received_at, read_at FROM messages WHERE assignment_id = $1",
+          "SELECT message_id, assignment_id, sender_id, receiver_id, content, received_at, read_at, status FROM messages WHERE assignment_id = $1",
           [assignment.id],
         )
       ).rows;
@@ -74,6 +74,7 @@ async function getData(id) {
               content: message.content,
               receivedAt: message.received_at,
               readAt: message.read_at,
+              status: message.status,
             }))
           : [];
     }
@@ -120,7 +121,7 @@ async function sendMessage(
   content,
   sentAt,
 ) {
-  const message = (
+  const result = (
     await query(
       `INSERT INTO messages (assignment_id, sender_id, receiver_id, content, sent_at)
      VALUES ($1, $2, $3, $4, $5)
@@ -129,29 +130,46 @@ async function sendMessage(
     )
   ).rows[0];
 
+  const message = {
+    id: result.message_id,
+    assignmentId: result.assignment_id,
+    senderId: result.sender_id,
+    receiverId: result.receiver_id,
+    content: result.content,
+    sentAt: result.sent_at,
+    receivedAt: result.received_at,
+    readAt: result.read_at,
+    status: result.status,
+  };
+
   // Emit the message through the socket
-  const io = getIO();
-  io.to(`user:${message.receiver_id}`).emit("message", {
-    id: message.message_id,
-    assignmentId: message.assignment_id,
-    senderId: message.sender_id,
-    receiverId: message.receiver_id,
-    content: message.content,
-    sentAt: message.sent_at,
-    receivedAt: message.received_at,
-    readAt: message.read_at,
+  emitSafely(message.receiverId, "message", message, {
+    onReceived: async (receiverId, response) => {
+      emitSafely(message.senderId, "message.update", {
+        ...message,
+        receivedAt: response.receivedAt,
+        status: "RECEIVED",
+      });
+
+      await query(
+        `UPDATE messages SET received_at = $1, status = $2 WHERE message_id = $3`,
+        [response.receivedAt, "RECEIVED", message.id],
+      );
+    },
+    onTimeout: async () => {
+      emitSafely(message.senderId, "message.update", {
+        ...message,
+        status: "FAILED",
+      });
+
+      await query(`UPDATE messages SET status = $1 WHERE message_id = $2`, [
+        "FAILED",
+        message.id,
+      ]);
+    },
   });
 
-  return {
-    id: message.message_id,
-    assignmentId: message.assignment_id,
-    senderId: message.sender_id,
-    receiverId: message.receiver_id,
-    content: message.content,
-    sentAt: message.sent_at,
-    receivedAt: message.received_at,
-    readAt: message.read_at,
-  };
+  return message;
 }
 
 const service = {

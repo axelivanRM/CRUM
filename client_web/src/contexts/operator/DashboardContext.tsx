@@ -14,6 +14,7 @@ import {
   fetchHospitals,
   newTracking as createTracking,
 } from "./functions";
+import { socket } from "@/lib/sockets/socket";
 
 // Tipos
 interface DashboardContextType {
@@ -74,10 +75,40 @@ export function DashboardContextProvider({
   };
 
   const newMessage = (message: Message): void => {
-    emergencies
-      .flatMap((emergency) => emergency.assignments)
-      .find((assignment) => assignment.id === message.assignmentId)
-      ?.messages.push(message);
+    setEmergencies((prev) =>
+      prev.map((emergency) => ({
+        ...emergency,
+        assignments: emergency.assignments.map((assignment) => {
+          if (assignment.id === message.assignmentId) {
+            return {
+              ...assignment,
+              messages: [...assignment.messages, message],
+            };
+          }
+
+          return assignment;
+        }),
+      })),
+    );
+  };
+
+  const updateMessage = (message: Message): void => {
+    setEmergencies((prev) =>
+      prev.map((emergency) => ({
+        ...emergency,
+        assignments: emergency.assignments.map((assignment) => {
+          if (assignment.id === message.assignmentId) {
+            return {
+              ...assignment,
+              messages: assignment.messages.map((msg) =>
+                msg.id === message.id ? message : msg,
+              ),
+            };
+          }
+          return assignment;
+        }),
+      })),
+    );
   };
 
   const getMessages = (assignmentId: number): Message[] => {
@@ -87,6 +118,20 @@ export function DashboardContextProvider({
         .find((assignment) => assignment.id === assignmentId)?.messages ?? []
     );
   };
+
+  useEffect(() => {
+    socket.on("message.update", (message, callback) => {
+      updateMessage(message);
+      callback({
+        received: true,
+        receivedAt: new Date().toISOString(),
+      });
+    });
+
+    return () => {
+      socket.off("message.update");
+    };
+  }, []);
 
   return (
     <DashboardContext.Provider

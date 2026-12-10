@@ -19,6 +19,11 @@ socket.on("connect_error", (error) => {
   console.error("Error de conexión:", error.message);
 });
 
-socket.on("message", (data) => {
-  console.log("Mensaje recibido:", data);
+socket.on("message", (message, callback) => {
+  console.log("Mensaje recibido:", message);
+
+  callback({
+    received: true,
+    receivedAt: new Date().toISOString(),
+  });
 });

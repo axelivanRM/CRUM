@@ -48,7 +48,7 @@ export default function Chat({ assignment }: ChatProps) {
   return (
     <Card>
       {messages.map((message: Message, index: number) => (
-        <div key={index}>{message.content}</div>
+        <div key={index}>{message.content} ({message.status})</div>
       ))}
       <TextInput
         ref={textInputRef}
