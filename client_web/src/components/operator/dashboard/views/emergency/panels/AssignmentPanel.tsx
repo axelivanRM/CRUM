@@ -1,4 +1,5 @@
 import Chat from "./Chat";
+import AssignmentChat from "./components/AssignmentChat";
 import Hospitals from "./Hospitals";
 import { Assignment } from "@/types";
 
@@ -25,7 +26,7 @@ export default function AssignmentPanel({ assignment }: AssignmentPanelProps) {
 
   return (
     <div>
-      <Chat assignment={assignment} />
+      <AssignmentChat assignment={assignment} />
     </div>
   );
 }

@@ -1,0 +1,29 @@
+.container {
+  font-size: var(--text-title);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-base);
+
+  aspect-ratio: 1 / 1;
+  height: 100%;
+
+  border: none;
+  border-radius: var(--radius-full);
+
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+
+  cursor: pointer;
+  transition:
+    background 150ms ease,
+    transform 150ms ease;
+}
+
+.container:hover {
+  background: var(--color-primary-hover);
+}
+
+.icon{
+  margin-top: var(--text-padding-y);
+}
