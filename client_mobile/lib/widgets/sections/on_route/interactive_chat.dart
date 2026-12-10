@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
 import '../../ui/base_card.dart'; // Ajusta tus rutas
 import '../../ui/card_container.dart'; // Asumo que este es tu componente para las cajitas
+import '../../../services/sockets/socket_service.dart';
+import 'package:provider/provider.dart';
+import '../../../providers/ambulance_provider.dart';
+import '../../../screens/chat_panel.dart';
 
 class InteractiveChat extends StatefulWidget {
-  final String message;
   final int unreadMessages;
 
   const InteractiveChat({
-    super.key, 
-    required this.message, 
-    required this.unreadMessages
+    super.key,  
+    required this.unreadMessages,
   });
 
   @override
@@ -17,7 +19,32 @@ class InteractiveChat extends StatefulWidget {
 }
 
 class _InteractiveChatState extends State<InteractiveChat> {
+  
   bool _isExpanded = false; // Por defecto empieza mostrando la vista de la imagen
+  final SocketService _socketService = SocketService();
+  final List<Map<String, dynamic>> _messages = [];
+
+  String _lastMessage = 'No hay mensajes nuevos';
+
+    @override
+  void initState() {
+    super.initState();
+    _socketService.chatStream.listen((newMessage) {
+      if (mounted) {
+        setState(() {
+          _messages.add(newMessage);
+          _lastMessage = newMessage['message'] ?? 'Mensaje recibido';
+        });
+      }
+    });
+  }
+
+  // Función para enviar (se la pasas al ChatPanel)
+  void _sendMessage(String text) {
+    final provider = Provider.of<AmbulanceProvider>(context, listen: false);
+    _socketService.sendMessage(provider: provider, message: text);
+  }
+ 
 
   @override
   Widget build(BuildContext context) {
@@ -84,7 +111,7 @@ class _InteractiveChatState extends State<InteractiveChat> {
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Text(
-                widget.message,
+                _lastMessage,
                 style: const TextStyle(fontSize: 13, color: Colors.black87),
               ),
             ),
@@ -104,11 +131,7 @@ class _InteractiveChatState extends State<InteractiveChat> {
             
           ] else ...[
             // === SI ESTÁ EXPANDIDO (Muestra otra cosa por ahora) ===
-            const Text(
-              'Aquí irá el chat completo cuando lo personalicemos',
-              style: TextStyle(fontSize: 14, color: Colors.grey),
-              textAlign: TextAlign.center,
-            ),
+            ChatPanel(messages: _messages, onSend: _sendMessage),
           ],
         ],
       ),

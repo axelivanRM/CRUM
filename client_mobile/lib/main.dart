@@ -31,7 +31,7 @@ class MainApp extends StatelessWidget {
         //},
      // ),
 
-     const ChatPanel(), 
+     const ManagerEmergency(), 
     );
   }
 }

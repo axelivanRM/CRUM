@@ -7,6 +7,7 @@ import '../widgets/ui/slider.dart';
 import '../widgets/sections/on_route/interactive_chat.dart';
 import '../services/sockets/socket_service.dart';
 
+
 class OnRoute extends StatelessWidget {
   const OnRoute({super.key});
 
@@ -74,7 +75,6 @@ class OnRoute extends StatelessWidget {
                       ),
                       const SizedBox(height: 12),
                       InteractiveChat(
-                        message: 'La avenida se encuentra despejada, por favor siga la ruta indicada en el mapa',
                         unreadMessages: 2,
                       ),
                       const SizedBox(height: 12),
