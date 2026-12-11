@@ -1,40 +1,30 @@
 import service from "../../services/auth.service.js";
-import crypto from "crypto";
 
+// An socket server is created to get hook into the HTTP server and handle WebSocket connections
+//so that socket can transform the HTTP request into a WebSocket request.
 async function authenticateSession(socket, next) {
-  if (socket.handshake.auth?.test) {
-    socket.user = {
-      id: socket.handshake.auth?.id,
-      role: socket.handshake.auth?.role,
-    };
-    next();
-    return;
-  }
   // Get the token from the socket handshake
-  const token = socket.handshake.auth?.token;
+  const token = socket.handshake.headers.cookie?.split("=")[1];
 
   if (!token) {
     return {
       success: false,
-      message: "token not provided",
+      message: "Token not provided",
     };
   }
 
-  console.log(token);
   // Check if the token is valid and get the user data
-  const user = await service.validateToken(token);
+  const data = await service.validateToken(token);
 
-  console.log(user);
-
-  if (user == false) {
+  if (!data) {
     return {
       success: false,
-      message: "Token invalidated",
+      message: "Invalid token",
     };
   }
 
   // Attach the user data to the socket object
-  socket.user = user;
+  socket.user = data.user;
 
   next();
 }

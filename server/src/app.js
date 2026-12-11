@@ -1,27 +1,29 @@
 import "dotenv/config";
 import express from "express";
 import http from "http";
-import helmet from "helmet";
 import cors from "cors";
 
 import { query } from "./config/database.config.js";
 import params, { initParams } from "./config/params.config.js";
-import  service  from "./services/algorithm.service.js";
 
 import notFound from "./middlewares/not-found.middleware.js";
 import errorHandler from "./middlewares/error-handler.middleware.js";
+import auth from "./middlewares/auth.middleware.js";
 import { initializeSockets } from "./sockets/index.js";
 
 import userRoutes from "./routes/users.route.js";
 import authRoutes from "./routes/auth.route.js";
 import emergenciesRoutes from "./routes/emergencies.route.js";
+import operatorRoutes from "./routes/operator.route.js";
+import trackingRoutes from "./routes/tracking.route.js";
+import hospitalsRoutes from "./routes/hospitals.route.js";
+import service from "./services/algorithm.service.js";
 import ambulanceRoutes from "./routes/ambulance.route.js";
 
 const app = express();
 const PORT = process.env.PORT || 8080;
 
 // Middlewares globales
-//app.use(helmet());
 app.use(
   cors({
     origin: process.env.CLIENT_URL,
@@ -33,13 +35,15 @@ app.use(express.json());
 // API Routes
 app.use("/users", userRoutes);
 app.use("/auth", authRoutes);
-app.use("/emergencies", emergenciesRoutes);
+app.use("/emergencies", auth.authenticateSession, emergenciesRoutes);
+app.use("/operator", auth.authenticateSession, operatorRoutes);
+app.use("/tracking", auth.authenticateSession, trackingRoutes);
+app.use("/hospitals", hospitalsRoutes);
 app.use("/ambulance", ambulanceRoutes);
 
 app.use("/algorithmTest", async (req, res) => {
   res.send(await service.manager(req.body));
 });
-
 // Manejo de errores
 app.use(notFound);
 app.use(errorHandler);
@@ -47,19 +51,17 @@ app.use(errorHandler);
 // An HTTP server is created so that Express can handle requests,
 const httpServer = http.createServer(app);
 
-// An socket server is created to get hook into the HTTP server and handle WebSocket connections
-//so that socket can transform the HTTP request into a WebSocket request.
-initializeSockets(httpServer);
-
 // Iniciar el servidor y verificar la conexión a la base de datos
 async function startServer() {
   try {
-    httpServer.listen(PORT,  '0.0.0.0',() => {
-      console.log(`Servidor escuchando en http://localhost:${PORT}`);
+    httpServer.listen(PORT, () => {
+      console.log(`Server listening on http://localhost:${PORT}`);
     });
 
     await query("SELECT 1");
     console.log("Database connection successful");
+
+    initializeSockets(httpServer) && console.log("WebSocket server listening");
 
     await initParams();
     console.log("Initialized parameters:", params);

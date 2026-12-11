@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { socket } from "@/lib/socket";
+import { socket } from "@/lib/sockets/socket";
 
 export default function SocketProvider({
   children,

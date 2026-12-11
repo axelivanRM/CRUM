@@ -7,7 +7,7 @@ import EmergencyView from "@/components/operator/dashboard/views/emergency/View"
 import styles from "./Dashboard.module.css";
 
 export default function Dashboard() {
-  const { isActive } = useDashboardContext();
+  const { isActive, emergencies } = useDashboardContext();
 
   return (
     <div className={styles.container}>
@@ -15,9 +15,15 @@ export default function Dashboard() {
         <div className={styles.view} hidden={!isActive("new_emergency")}>
           <NewEmergencyView />
         </div>
-        <div className={styles.view} hidden={!isActive("emergency")}>
-          <EmergencyView />
-        </div>
+        {emergencies.map((emergency) => (
+          <div
+            key={emergency.id}
+            className={styles.view}
+            hidden={!isActive(`emergency:${emergency.id}`)}
+          >
+            <EmergencyView emergency={emergency} />
+          </div>
+        ))}
       </div>
       <div className={styles.map}>
         <GoogleMap />

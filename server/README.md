@@ -386,6 +386,7 @@ Attribute Type Description
 
 - `SEARCHING`
 - `ASSIGNING`
+- `PENDING_APPROVAL`
 - `EN_ROUTE`
 - `ON_SCENE`
 - `HOSPITAL_REQUEST`
@@ -710,8 +711,8 @@ quantities.
   "description": "Patient injured in a traffic accident",
   "location": {
     "latitude": 19.5102018,
-    "longitude": -99.1258884,
-    "h3_index": "894995b98b7ffff"
+    "longitude": -99.1258884
+    //"h3_index": "894995b98b7ffff"
   },
   "ambulances": {
     "requests": [
@@ -754,32 +755,34 @@ pending and assigned quantities for each ambulance type.
   "success": true,
   "message": "Emergency registered successfully.",
   "data": {
-    "emergency": {
-      "id": 105,
-      "operatorId": 5,
-      "contactPhone": "5635049272",
-      "emergencyType": "HIGH",
-      "description": "Patient injured in a traffic accident",
-      "location": {
-        "latitude": 19.5102018,
-        "longitude": -99.1258884
-      },
-      "status": "ACTIVE"
-    },
+    "id": 105,
+    //"operatorId": 5,
+    "contactPhone": "5635049272",
+    "emergencyType": "HIGH",
+    "description": "Patient injured in a traffic accident",
+    //"location": {
+      "latitude": 19.5102018,
+      "longitude": -99.1258884
+    //},
+    "status": "ACTIVE",
     "assignments": [
       {
         "id": 250,
-        "emergencyId": 105,
-        "ambulanceId": NULL,
+        //"emergencyId": 105,
+        //"ambulanceId": NULL,
         "status": "SEARCHING",
-        "requestedAmbulanceType": "TRANSPORT"
+        "requestedAmbulanceType": "TRANSPORT",
+        "ambulance": null,
+        "tracking": null
       },
       {
         "id": 251,
         "emergencyId": 105,
-        "ambulanceId": NULL,
+        //"ambulanceId": NULL,
         "status": "SEARCHING",
-        "requestedAmbulanceType": "ADVANCED"
+        "requestedAmbulanceType": "ADVANCED",
+        "ambulance": null,
+        "tracking": null
       }
     ]
   }

@@ -9,8 +9,8 @@
   background: var(--background);
   border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
   box-shadow: var(--shadow-right);
-  padding: var(--padding-md);
-  gap: calc(1.25 * var(--padding-md));
+
+  overflow: hidden;
 }
 
 .container::before {
@@ -26,6 +26,7 @@
 .header {
   --title-height: calc(1lh + 2 * var(--pading-sm) + 2 * var(--text-padding-y));
 
+  padding: var(--padding-md);
   display: flex;
   align-items: stretch;
   justify-content: space-between;
@@ -104,4 +105,23 @@
   width: calc(var(--padding-md) / 4);
   height: calc(2.5 * var(--padding-md));
   border-radius: var(--radius-full);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--padding-md);
+}
+
+.scroll {
+  padding: var(--padding-md);
+  overflow-y: auto;
+  max-height: 100%;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Edge antiguo */
+}
+
+.scroll::-webkit-scrollbar {
+  display: none; /* Chrome, Edge y Safari */
 }

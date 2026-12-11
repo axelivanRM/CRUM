@@ -7,7 +7,7 @@ CREATE TABLE IF NOT EXISTS users (
     user_id SERIAL PRIMARY KEY,
     username VARCHAR(50) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
-    role SMALLINT NOT NULL CHECK (role IN ("AMBULANCE", "OPERATOR", "ADMIN")),
+    role VARCHAR(20) NOT NULL CHECK (role IN ('AMBULANCE', 'OPERATOR', 'ADMIN')),
 	totp_enabled boolean DEFAULT false,
 	totp_secret_encrypted  TEXT,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
@@ -38,7 +38,7 @@ CREATE TABLE IF NOT EXISTS operators (
 CREATE TABLE IF NOT EXISTS ambulances (
     ambulance_id INT PRIMARY KEY,
     license_plate VARCHAR(10) NOT NULL,
-    ambulance_type VARCHAR(15) NOT NULL CHECK (ambulance_type IN ("TRANSPORT", "BASIC", "ADVANCED", "INTENSIVE")),
+    ambulance_type VARCHAR(15) NOT NULL CHECK (ambulance_type IN ('TRANSPORT', 'BASIC', 'ADVANCED', 'INTENSIVE')),
     operational_base VARCHAR(100) NOT NULL,
     CONSTRAINT fk_ambulance_user
         FOREIGN KEY (ambulance_id)
@@ -82,13 +82,13 @@ CREATE TABLE IF NOT EXISTS assignments (
     requested_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     assigned_at TIMESTAMP WITH TIME ZONE,
     requested_ambulance_type VARCHAR(15) NOT NULL
-        CHECK (requested_ambulance_type IN ('TRANSPORT', 'BASIC', 'ADVANCED', 'INTENSIVE_CARE')),
+        CHECK (requested_ambulance_type IN ('TRANSPORT', 'BASIC', 'ADVANCED', 'INTENSIVE')),
     justification VARCHAR(100),
-    route JSONB,
+    tracking_JSON JSONB,
     numeric_rating SMALLINT CHECK (numeric_rating BETWEEN 1 AND 5),
     comment TEXT,
-    status VARCHAR(15) NOT NULL DEFAULT 'SEARCHING'
-        CHECK (status IN ('SEARCHING', 'ASSIGNING', 'EN_ROUTE', 'ON_SCENE', 'HOSPITAL_REQUEST', 'TRANSPORTING', 'ON_HOSPITAL', 'CONNECTION_LOST', 'COMPLETED', 'CANCELLED')),
+    status VARCHAR(20) NOT NULL DEFAULT 'SEARCHING'
+        CHECK (status IN ('SEARCHING', 'ASSIGNING', 'PENDING_APPROVAL', 'EN_ROUTE', 'ON_SCENE', 'HOSPITAL_REQUEST', 'TRANSPORTING', 'ON_HOSPITAL', 'CONNECTION_LOST', 'COMPLETED', 'CANCELLED')),
     CONSTRAINT fk_assignment_emergency
         FOREIGN KEY (emergency_id)
         REFERENCES emergencies(emergency_id)
@@ -104,11 +104,36 @@ CREATE TABLE IF NOT EXISTS tracking (
     assignment_id INT NOT NULL,
     timestamp TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     event TEXT NOT NULL,
-    content JSONB,
+    data JSONB,
     CONSTRAINT fk_trackng_assignment
         FOREIGN KEY (assignment_id)
         REFERENCES assignments(assignment_id)
         ON DELETE CASCADE
+);
+
+CREATE TABLE messages (
+    message_id SERIAL PRIMARY KEY,
+    assignment_id INT NOT NULL,
+    sender_id INT NOT NULL,
+    receiver_id INT NOT NULL,
+    content TEXT NOT NULL,
+    sent_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    received_at TIMESTAMP WITH TIME ZONE,
+    read_at TIMESTAMP WITH TIME ZONE,
+    status VARCHAR(10) NOT NULL DEFAULT 'SENT'
+        CHECK (status IN ('SENT', 'RECEIVED', 'READ', 'FAILED'));
+    CONSTRAINT fk_messages_assignment
+        FOREIGN KEY (assignment_id)
+        REFERENCES assignments(assignment_id)
+        ON DELETE CASCADE,
+    CONSTRAINT fk_messages_sender
+        FOREIGN KEY (sender_id)
+        REFERENCES users(user_id)
+        ON DELETE RESTRICT,
+    CONSTRAINT fk_messages_receiver
+        FOREIGN KEY (receiver_id)
+        REFERENCES users(user_id)
+        ON DELETE RESTRICT
 );
 
 CREATE TABLE IF NOT EXISTS hospital_transfers (

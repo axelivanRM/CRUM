@@ -24,8 +24,8 @@ async function registerAmbulance({
       // Create the user account and retrieve its generated ID.
       const resultUser = await client.query(
         `INSERT INTO users (username, password, role)
-    VALUES ($1, $2, 1)
-    RETURNING user_id`,
+    VALUES ($1, $2, 'AMBULANCE')
+    RETURNING *`,
         [username, hashedPassword],
       );
 
@@ -39,27 +39,36 @@ async function registerAmbulance({
 
       // Create an ambulance record linked to the newly created user.
       const resultAmbulances = await client.query(
-        `INSERT INTO ambulances (ambulance_id, license_plate, ambulance_type, operating_base)
+        `INSERT INTO ambulances (ambulance_id, license_plate, ambulance_type, operational_base)
     VALUES ($1, $2, $3, $4)
-    RETURNING ambulance_id, license_plate, ambulance_type, operating_base`,
+    RETURNING ambulance_id, license_plate, ambulance_type, operational_base`,
         [userId, licensePlates, ambulanceType, operationalBase],
       );
 
       //get data ambulances
       const ambulance = resultAmbulances.rows?.[0];
 
+      console.log("Ambulance created:", ambulance);
+
       if (!ambulance) {
         throw new Error("AMBULANCE_INSERT_FAILED");
       }
       return {
         success: true,
-        username: username,
-        ambulance: [ambulance],
+        user: {
+          id: resultUser.rows?.[0]?.user_id,
+          username: resultUser.rows?.[0]?.username,
+          role: resultUser.rows?.[0]?.role,
+        },
+        ambulance: {
+          id: ambulance.ambulance_id,
+          licensePlate: ambulance.license_plate,
+          ambulanceType: ambulance.ambulance_type,
+          operationalBase: ambulance.operational_base,
+        },
       };
     });
   } catch (error) {
-    console.error("[registerAmbulance]", error);
-
     if (error.message === "USER_INSERT_FAILED") {
       return { success: false, message: "Insert user in database failed" };
     }
@@ -88,7 +97,7 @@ async function registerOperator({
       // Create the user account and retrieve its generated ID.
       const resultUser = await client.query(
         `INSERT INTO users (username, password, role)
-    VALUES ($1, $2, 2)
+    VALUES ($1, $2, 'OPERATOR')
     RETURNING user_id`,
         [username, hashedPassword],
       );
@@ -121,8 +130,6 @@ async function registerOperator({
       };
     });
   } catch (error) {
-    console.error("[registerOperator]", error);
-
     if (error.message === "USER_INSERT_FAILED") {
       return { success: false, message: "Insert user  in data base failed" };
     }
@@ -143,7 +150,7 @@ async function registerAdmin({ username, password }) {
     // Create the user account and retrieve its generated ID.
     const resultUser = await query(
       `INSERT INTO users (username, password, role)
-    VALUES ($1, $2, 3)
+    VALUES ($1, $2, 'ADMIN')
     RETURNING user_id`,
       [username, hashedPassword],
     );
@@ -160,18 +167,10 @@ async function registerAdmin({ username, password }) {
       admin: [admin],
     };
   } catch (error) {
-    console.error("[admin]", error);
     if (error.message === "ADMIN_INSERT_FAILED") {
       return { success: false, message: "Insert admin in data base failed" };
     }
   }
-}
-
-async function adminExists() {
-  const textQuery = `SELECT EXISTS(SELECT 1 FROM users WHERE role = 3) AS exists`;
-  const resultQuery = await query(textQuery);
-
-  return resultQuery.rows[0].exists;
 }
 
 const service = {
@@ -179,7 +178,6 @@ const service = {
   registerOperator,
   registerAmbulance,
   registerAdmin,
-  adminExists,
 };
 
 export default service;

@@ -1,6 +1,20 @@
 "use client";
 
-import { createContext, useContext, useState, ReactNode } from "react";
+import { useAuth } from "@/contexts/auth/AuthContext";
+import {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  ReactNode,
+} from "react";
+import { User, Emergencie, Hospital, Tracking, Message } from "@/types";
+import {
+  fetchEmergencies,
+  fetchHospitals,
+  newTracking as createTracking,
+} from "./functions";
+import { socket } from "@/lib/sockets/socket";
 
 // Tipos
 interface DashboardContextType {
@@ -8,6 +22,12 @@ interface DashboardContextType {
   openView: (id: string) => void;
   closeView: () => void;
   isActive: (id: string) => boolean;
+  operator: User | null;
+  emergencies: Emergencie[];
+  hospitals: Hospital[];
+  newMessage: (message: Message) => void;
+  newTracking: (assignmentId: number, tracking: Tracking) => void;
+  getMessages: (assignmentId: number) => Message[];
 }
 
 // Crear Context
@@ -20,8 +40,23 @@ interface DashboardContextProviderProps {
   children: ReactNode;
 }
 
-export function DashboardContextProvider({ children }: DashboardContextProviderProps) {
+export function DashboardContextProvider({
+  children,
+}: DashboardContextProviderProps) {
   const [activeView, setActiveView] = useState<string | null>(null);
+  const [operator, setOperator] = useState<User | null>(null);
+  const [emergencies, setEmergencies] = useState<Emergencie[]>([]);
+  const [hospitals, setHospitals] = useState<Hospital[]>([]);
+
+  const { user } = useAuth();
+
+  useEffect(() => {
+    if (user) {
+      setOperator(user);
+      fetchEmergencies(setEmergencies);
+      fetchHospitals(setHospitals);
+    }
+  }, [user]);
 
   const openView = (id: string): void => {
     setActiveView(id);
@@ -35,6 +70,69 @@ export function DashboardContextProvider({ children }: DashboardContextProviderP
     return activeView === id;
   };
 
+  const newTracking = (assignmentId: number, tracking: Tracking): void => {
+    createTracking(assignmentId, tracking, setEmergencies);
+  };
+
+  const newMessage = (message: Message): void => {
+    setEmergencies((prev) =>
+      prev.map((emergency) => ({
+        ...emergency,
+        assignments: emergency.assignments.map((assignment) => {
+          if (assignment.id === message.assignmentId) {
+            return {
+              ...assignment,
+              messages: [...assignment.messages, message],
+            };
+          }
+
+          return assignment;
+        }),
+      })),
+    );
+  };
+
+  const updateMessage = (message: Message): void => {
+    setEmergencies((prev) =>
+      prev.map((emergency) => ({
+        ...emergency,
+        assignments: emergency.assignments.map((assignment) => {
+          if (assignment.id === message.assignmentId) {
+            return {
+              ...assignment,
+              messages: assignment.messages.map((msg) =>
+                msg.id === message.id ? message : msg,
+              ),
+            };
+          }
+          return assignment;
+        }),
+      })),
+    );
+  };
+
+  const getMessages = (assignmentId: number): Message[] => {
+    return (
+      emergencies
+        .flatMap((emergency) => emergency.assignments)
+        .find((assignment) => assignment.id === assignmentId)?.messages ?? []
+    );
+  };
+
+  useEffect(() => {
+    socket.on("message.update", (message, callback) => {
+      updateMessage(message);
+      callback({
+        received: true,
+        receivedAt: new Date().toISOString(),
+      });
+    });
+
+    return () => {
+      socket.off("message.update");
+    };
+  }, []);
+
   return (
     <DashboardContext.Provider
       value={{
@@ -42,6 +140,12 @@ export function DashboardContextProvider({ children }: DashboardContextProviderP
         openView,
         closeView,
         isActive,
+        operator,
+        emergencies,
+        hospitals,
+        newTracking,
+        getMessages,
+        newMessage,
       }}
     >
       {children}
