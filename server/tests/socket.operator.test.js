@@ -1,16 +1,26 @@
 import { io } from "socket.io-client";
 
+const TOKEN_OPERADOR = "0c7020a3a331bbe5780917295c8e6b41dfeb998e2855cc6c4e659e83bdb2b892";
+
+const idOperator = 1;
+const username = "operador@crum.com";
+const role = "OPERATOR";
+
 const socket = io("http://localhost:3000", {
-  auth: {
-    id: 0,                // id del operador (debe coincidir con idOperator del servidor)
-    role: "OPERATOR",
-    test: true,
+  extraHeaders: {
+    cookie: `token=${TOKEN_OPERADOR}`,
   },
 });
 
 socket.on("connect", () => {
-  console.log(`✅ [OPERATOR ${socket.id}] conectado`);
+  socket.user = {
+  idOperator,
+  username,
+  role
+}
+  console.log(`✅ [OPERATOR ${socket.user.idOperator}] conectado`);
 });
+
 
 socket.on("notificationAlternatives", (typeAndAlternatives) => {
   const { ambulanceType, alternatives } = typeAndAlternatives ?? {};
@@ -24,7 +34,7 @@ socket.on("notificationAlternatives", (typeAndAlternatives) => {
 
   // 2. Payload de vuelta: id del OPERADOR + la elegida (o false)
   const payload = {
-    id: 0,
+    id: idOperator,
     key: typeAndAlternatives.key,    // ⚠️ debe coincidir con idOperator del waitForResponse
     response: selected,     // objeto ambulancia o false
   };

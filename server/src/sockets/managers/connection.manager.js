@@ -5,9 +5,9 @@ import operatorsEvents from "../events/operators.events.js";
 function register(socket) {
   const { id, username, role } = socket.user;
 
-  console.log(
-    `[WebSocket] USER CONNECTED: id: ${id}, username: ${username}, role: ${role}`,
-  );
+  //console.log(
+    //`[WebSocket] USER CONNECTED: id: ${id}, username: ${username}, role: ${role}`,
+  //);
 
   // Individual room for the user
   socket.join(`user:${id}`);

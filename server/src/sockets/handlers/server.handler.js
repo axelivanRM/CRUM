@@ -1,6 +1,7 @@
 import { getIO } from "./../index.js";
 
 function sendEmergency(ambulanceId, emergencyData) {
+
   if (ambulanceId == null) return;
 
   const io = getIO();

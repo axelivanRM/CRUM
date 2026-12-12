@@ -1,0 +1,2402 @@
+[
+  {
+    "id": 1912,
+    "username": "ambulancia_1@crum.com",
+    "token": "6987a4c6a9ad14bf80fbe3d39863212e2ae60c2116cd1418355592abd4e54a41",
+    "licensePlates": "CRUM-001",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 1913,
+    "username": "ambulancia_2@crum.com",
+    "token": "83bb3778f7db3d205812d1384ee15ec942fbbfefba2649155a575349e5430d3c",
+    "licensePlates": "CRUM-002",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 1914,
+    "username": "ambulancia_3@crum.com",
+    "token": "99679deb5f9cdcd39f730f1c571d112fe62de9c8cb5d94a01ce8da762f539a56",
+    "licensePlates": "CRUM-003",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 1915,
+    "username": "ambulancia_4@crum.com",
+    "token": "e413825f1dc0c1dd0dd18c5a9c136f58f7abc1baf75540eb6ff074bbf098caea",
+    "licensePlates": "CRUM-004",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 1916,
+    "username": "ambulancia_5@crum.com",
+    "token": "52847067191e29bbe571d60a0a69e4dd0ae1a8c188740020a5e84166a26b04ea",
+    "licensePlates": "CRUM-005",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 1917,
+    "username": "ambulancia_6@crum.com",
+    "token": "b3f5069da2618c6a21692419f65ed317974e9fd77806c9c4614efc05902f2938",
+    "licensePlates": "CRUM-006",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 1918,
+    "username": "ambulancia_7@crum.com",
+    "token": "b94d2cca36b8964f99ed2b378632c48f0a9ea7cddc70b68ed3d976be9e07e546",
+    "licensePlates": "CRUM-007",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 1919,
+    "username": "ambulancia_8@crum.com",
+    "token": "3a5d3e0460c2a934bddc97fe5cbcc29be016d813922219fdc54e0ff73e8140b1",
+    "licensePlates": "CRUM-008",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 1920,
+    "username": "ambulancia_9@crum.com",
+    "token": "a3f18cd1d93b781087007df68fcd73829afdc1894d9d0fafd7bce5baee729d38",
+    "licensePlates": "CRUM-009",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 1921,
+    "username": "ambulancia_10@crum.com",
+    "token": "2f440bea275cb3d13091509a96170dd742ac4619f81ef95d5b077bbde4b5ac13",
+    "licensePlates": "CRUM-010",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 1922,
+    "username": "ambulancia_11@crum.com",
+    "token": "548d2c70cd9a6910fefe1966834d09d6f6a511bfd010d799914225841fbef375",
+    "licensePlates": "CRUM-011",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 1923,
+    "username": "ambulancia_12@crum.com",
+    "token": "2c01ab488cd1a06d05537a4c3058093d6b57c8cbdaba8bae691dcecee6de47b7",
+    "licensePlates": "CRUM-012",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 1924,
+    "username": "ambulancia_13@crum.com",
+    "token": "cf1047f259e4bfad4ba30982c81d2dbfc8c225d42b0b7fdf76d6312d6aab2ccf",
+    "licensePlates": "CRUM-013",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 1925,
+    "username": "ambulancia_14@crum.com",
+    "token": "a2fb61c5f2a80937696eb2cf3f32b9f46fffad3bca1e16408d567eaeccde3cde",
+    "licensePlates": "CRUM-014",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 1926,
+    "username": "ambulancia_15@crum.com",
+    "token": "6fa0dbbb66448c3b85fe4726da90baf441ca6a2428fe3c98d4869681fc82dc1d",
+    "licensePlates": "CRUM-015",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 1927,
+    "username": "ambulancia_16@crum.com",
+    "token": "35fd69a8204a742f16b2abbbc4f3b64401bd64cd26a50e2699f280c098082111",
+    "licensePlates": "CRUM-016",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 1928,
+    "username": "ambulancia_17@crum.com",
+    "token": "26f6527f124ed31f65ec914356e03f29c33f61a125f5bf3fa31109d841d9da65",
+    "licensePlates": "CRUM-017",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 1929,
+    "username": "ambulancia_18@crum.com",
+    "token": "0db07a62f9df4efec15025f3bf9d967f9504a9b6d44bc83e751a7052362c2993",
+    "licensePlates": "CRUM-018",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 1930,
+    "username": "ambulancia_19@crum.com",
+    "token": "6283f426bcbce31265c07bc21ab9af088a4384f37bd5d822cd9ada8e2cdb192f",
+    "licensePlates": "CRUM-019",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 1931,
+    "username": "ambulancia_20@crum.com",
+    "token": "c26198aff72f5144a7f7f596282bd95cbcfef21ded22031bc7490170624c6440",
+    "licensePlates": "CRUM-020",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 1932,
+    "username": "ambulancia_21@crum.com",
+    "token": "58fbd2e9cbe1af528ec97d4fd07ab3d678374964ebab56aaac5f03529022d497",
+    "licensePlates": "CRUM-021",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 1933,
+    "username": "ambulancia_22@crum.com",
+    "token": "398694496399822baffe85ea9442c510496a5b0345900efccba561a218b201e4",
+    "licensePlates": "CRUM-022",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 1934,
+    "username": "ambulancia_23@crum.com",
+    "token": "d87bfb23f1ec75c8bc6d5a2e86a5512fe6b5bd27b573834a4a1178b72c474910",
+    "licensePlates": "CRUM-023",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 1935,
+    "username": "ambulancia_24@crum.com",
+    "token": "2ea5b456a7a1a2d4edf13130f00fa41b53edf154bc3a5d154074f7536203302d",
+    "licensePlates": "CRUM-024",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 1936,
+    "username": "ambulancia_25@crum.com",
+    "token": "8ad147a4c0fc1ce50308e9d88bda4940f29774b77ebc82e18136a0877a859f59",
+    "licensePlates": "CRUM-025",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 1937,
+    "username": "ambulancia_26@crum.com",
+    "token": "0957cefd78a60ff3831184a57a1ab9d22d358395795006ca5292d67510791a79",
+    "licensePlates": "CRUM-026",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 1938,
+    "username": "ambulancia_27@crum.com",
+    "token": "1746d855fc931622f55488994b05d4feadd75fe5fa04f5d5954d07410a92c1d7",
+    "licensePlates": "CRUM-027",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 1939,
+    "username": "ambulancia_28@crum.com",
+    "token": "fe227f21e39f7d276ca42e5bd89a4061b6333b07cba82fde6beeb31ab6289094",
+    "licensePlates": "CRUM-028",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 1940,
+    "username": "ambulancia_29@crum.com",
+    "token": "5bba08ca125bbade1822420c2eeefa31d759c0554d802a9d1f680b2fbe692e18",
+    "licensePlates": "CRUM-029",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 1941,
+    "username": "ambulancia_30@crum.com",
+    "token": "17fb5125d67fdf82f5c9ceb8669056ac9f35c0831b2f1d7aae19f7dfe08c6105",
+    "licensePlates": "CRUM-030",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 1942,
+    "username": "ambulancia_31@crum.com",
+    "token": "a9dd65d2592e4bbfab90cb94f1d7d16dfe94c308b295364c4ffc8839a532ba0f",
+    "licensePlates": "CRUM-031",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 1943,
+    "username": "ambulancia_32@crum.com",
+    "token": "d6379863c94d3635cf0d05f0ab5e123521047003000678b52fde1b16bcb9083c",
+    "licensePlates": "CRUM-032",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 1944,
+    "username": "ambulancia_33@crum.com",
+    "token": "001b8f2416069462d46ceaa0d4bd10643c8b0ac200745e6c400e3cbd764e312f",
+    "licensePlates": "CRUM-033",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 1945,
+    "username": "ambulancia_34@crum.com",
+    "token": "b1adebf70531a018f7657abd9d4ea28a6086928516075a31a9d0c1429eb7c7a8",
+    "licensePlates": "CRUM-034",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 1946,
+    "username": "ambulancia_35@crum.com",
+    "token": "29ce8a9cf7958b9215dcc391302f392794be5505c605002353e5ff9586271a90",
+    "licensePlates": "CRUM-035",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 1947,
+    "username": "ambulancia_36@crum.com",
+    "token": "17b2f9ca37f8a54510b424360b6212bdbbafd242abb7ababd8494d6421d0a629",
+    "licensePlates": "CRUM-036",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 1948,
+    "username": "ambulancia_37@crum.com",
+    "token": "80b3867e3581b18c3d776c919373469d9a28ed803d9976b7a5030d0c5d5da14d",
+    "licensePlates": "CRUM-037",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 1949,
+    "username": "ambulancia_38@crum.com",
+    "token": "a3635d61868ce6d26acf15786c58f9c2efbf7b9e82775e1b0d796812c7f390fe",
+    "licensePlates": "CRUM-038",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 1950,
+    "username": "ambulancia_39@crum.com",
+    "token": "494ca28204408d22f7d46ef9502ba60cf5c41aa2bb923fdecc02b9aff83661a2",
+    "licensePlates": "CRUM-039",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 1951,
+    "username": "ambulancia_40@crum.com",
+    "token": "9d4327cc981254373bd5b867823ff49f4dc4322ba6ebbe990ced93f848b3e341",
+    "licensePlates": "CRUM-040",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 1952,
+    "username": "ambulancia_41@crum.com",
+    "token": "36150aadd190d35b7edba5b36811c8ae2a3520099f3553e712e04d7cbe0109a5",
+    "licensePlates": "CRUM-041",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 1953,
+    "username": "ambulancia_42@crum.com",
+    "token": "c700a58847038ab439dcde60ef81cd642371f602f0d0e46081d247c0a0643a72",
+    "licensePlates": "CRUM-042",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 1954,
+    "username": "ambulancia_43@crum.com",
+    "token": "2da165926a3c33312322fd3df3e41eac9eeaec915e3ef87fa1deff85ee07490b",
+    "licensePlates": "CRUM-043",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 1955,
+    "username": "ambulancia_44@crum.com",
+    "token": "6f0c5b42ffbf00a2abd3e81eb6beac655362ea2b52252a0537f26476c28751cd",
+    "licensePlates": "CRUM-044",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 1956,
+    "username": "ambulancia_45@crum.com",
+    "token": "0cb6c058b794130ac2486dda3b30a451db37bcb3a536e54f2783a598018e65a7",
+    "licensePlates": "CRUM-045",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 1957,
+    "username": "ambulancia_46@crum.com",
+    "token": "0f7a213cda81bf05e79569dbc2f16cbe0935228012a7e4e363efd8daaa797f84",
+    "licensePlates": "CRUM-046",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 1958,
+    "username": "ambulancia_47@crum.com",
+    "token": "f2fdfcd085d2dfe000d4bd10f9fe8893f3568c0b62c4dd10e8733b45cdf4ccbc",
+    "licensePlates": "CRUM-047",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 1959,
+    "username": "ambulancia_48@crum.com",
+    "token": "f52827d9efa1cb07212be2b99d73a74f55d1fdd3ca21ab018669e50503f32903",
+    "licensePlates": "CRUM-048",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 1960,
+    "username": "ambulancia_49@crum.com",
+    "token": "c3f4b6aca3f59d8593c014f53dcba16aa2ffa0907b662e1f510f3387abc5fde3",
+    "licensePlates": "CRUM-049",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 1961,
+    "username": "ambulancia_50@crum.com",
+    "token": "911a0763a3344c8138311ecefde77915098b8a871f9fb51b5f38cffc884b2086",
+    "licensePlates": "CRUM-050",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 1962,
+    "username": "ambulancia_51@crum.com",
+    "token": "b30e7101c4fc297df3475459ddae5f4f768525f4cf23bca5b6433c6acda3fcb2",
+    "licensePlates": "CRUM-051",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 1963,
+    "username": "ambulancia_52@crum.com",
+    "token": "d3bce4b7205fd740ea06bea6751e875169ace72c162fd0ecf85b85f8c11fc5da",
+    "licensePlates": "CRUM-052",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 1964,
+    "username": "ambulancia_53@crum.com",
+    "token": "194f982dc58ce123a40f8ac662093d2000d18c5f6f3121be3e2bda78696c9e0b",
+    "licensePlates": "CRUM-053",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 1965,
+    "username": "ambulancia_54@crum.com",
+    "token": "0c9fee221012a6fc16fa09eb05e98ecf53560bacbc9787c2dd60083861073791",
+    "licensePlates": "CRUM-054",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 1966,
+    "username": "ambulancia_55@crum.com",
+    "token": "b3c2c7aa77eb21d36d445e500ef37cad2b100566453f2e5ee08c43f18e061ae4",
+    "licensePlates": "CRUM-055",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 1967,
+    "username": "ambulancia_56@crum.com",
+    "token": "858203c352ccfb90c9fb4645ffdad0e2feb502235a8e8572daab7020f9a888f7",
+    "licensePlates": "CRUM-056",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 1968,
+    "username": "ambulancia_57@crum.com",
+    "token": "2e2c7bd0bd061638aaf17ed725628e9128fc4c36a8b0e12e58fb10ba7f8a9daa",
+    "licensePlates": "CRUM-057",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 1969,
+    "username": "ambulancia_58@crum.com",
+    "token": "278ea67da334da48ab67063ce8231588633ef82a5af74bc97fc721465177caa3",
+    "licensePlates": "CRUM-058",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 1970,
+    "username": "ambulancia_59@crum.com",
+    "token": "06a856e1f21bc893ae1597475bab346bd06f17d6acbcbf4fc2abfc02f9e3a6fc",
+    "licensePlates": "CRUM-059",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 1971,
+    "username": "ambulancia_60@crum.com",
+    "token": "ee71fd01755731ff2825612524996dfd5444bf78c52ac00dca93db5f063522c8",
+    "licensePlates": "CRUM-060",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 1972,
+    "username": "ambulancia_61@crum.com",
+    "token": "e507e15d2908dc9939e4a63c8892060401e5de9c262b6e3fd5648795dd997ab8",
+    "licensePlates": "CRUM-061",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 1973,
+    "username": "ambulancia_62@crum.com",
+    "token": "34157b7f6810acbbbe97181d47617f34f940722295f8ac720ca6759c86f76454",
+    "licensePlates": "CRUM-062",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 1974,
+    "username": "ambulancia_63@crum.com",
+    "token": "84327bf6aea3f7c8c1f2725e24a7c4d349d5769ff8040684af55dc369fc5ce5a",
+    "licensePlates": "CRUM-063",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 1975,
+    "username": "ambulancia_64@crum.com",
+    "token": "a74c7a1ee62fd6e9ca8546c1971f8c1755f704f0a1e1f21cb27671df16bbbccc",
+    "licensePlates": "CRUM-064",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 1976,
+    "username": "ambulancia_65@crum.com",
+    "token": "9dd5c43b2562fb09ef96fb361fc5dd50f9a5ff344500adee04c8c22e85aa88e6",
+    "licensePlates": "CRUM-065",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 1977,
+    "username": "ambulancia_66@crum.com",
+    "token": "dfe2b709122b962e0d56c86e60aabcede7a573b3ee6744f8902ed5a680de2cca",
+    "licensePlates": "CRUM-066",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 1978,
+    "username": "ambulancia_67@crum.com",
+    "token": "c0460dcc142efd0379036c730a4eda77ffdff12e3fbf593e1f7a11024ee3cd99",
+    "licensePlates": "CRUM-067",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 1979,
+    "username": "ambulancia_68@crum.com",
+    "token": "1e2401dafe7d7ea8b6bd9e1de027e8addb23d806ad1a332d1ddb3c0ed3212057",
+    "licensePlates": "CRUM-068",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 1980,
+    "username": "ambulancia_69@crum.com",
+    "token": "9a5005ec3c9ac64577b5977860002933f7e5175c56a5c8c49a52e0e04f23fc29",
+    "licensePlates": "CRUM-069",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 1981,
+    "username": "ambulancia_70@crum.com",
+    "token": "0f2a828659a13872274754a7e03b546d761b43c51da710ff85a1f97250495b5a",
+    "licensePlates": "CRUM-070",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 1982,
+    "username": "ambulancia_71@crum.com",
+    "token": "cdd7666c4a640a6faa9ef7bebd318920a6d7100f59f485abb37b87f0102ad392",
+    "licensePlates": "CRUM-071",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 1983,
+    "username": "ambulancia_72@crum.com",
+    "token": "8cbd31ac9cef94bcf1258f0766a0f40befb7259c14eb167d0090f55826bdebb2",
+    "licensePlates": "CRUM-072",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 1984,
+    "username": "ambulancia_73@crum.com",
+    "token": "733b72e0ce07f0b1b3e8ddf208d183bd3a9e528f70800b8613749f2f89ef275a",
+    "licensePlates": "CRUM-073",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 1985,
+    "username": "ambulancia_74@crum.com",
+    "token": "79dfdb8bb0189ef7138859310ae6c71c96f7878bf50fcc297b61c0c695cb7167",
+    "licensePlates": "CRUM-074",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 1986,
+    "username": "ambulancia_75@crum.com",
+    "token": "8a50b7847831dac62ab59197838f6a96d6940e417066a4f3bed45550c87da371",
+    "licensePlates": "CRUM-075",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 1987,
+    "username": "ambulancia_76@crum.com",
+    "token": "27f1192dcd9f4e8e969c00fe9f1ab1a868b2cd838a60af45d557e15f44b9b266",
+    "licensePlates": "CRUM-076",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 1988,
+    "username": "ambulancia_77@crum.com",
+    "token": "6c0045c96ffa9f0e2c16ddf0c663e07277082d0f1d24be51fbf5b6d12aee2f4a",
+    "licensePlates": "CRUM-077",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 1989,
+    "username": "ambulancia_78@crum.com",
+    "token": "00903e6e6a5c4eea587b7c624ed47d09cd68954d4d2df22668b6d9893f5840dd",
+    "licensePlates": "CRUM-078",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 1990,
+    "username": "ambulancia_79@crum.com",
+    "token": "01c76ef32f7ecd7feb3d93be64b832e15edd1e122d5eab51ad8e1bd66add9344",
+    "licensePlates": "CRUM-079",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 1991,
+    "username": "ambulancia_80@crum.com",
+    "token": "6401b055335e28ed2b343c00842a1a179aa945eb0088283f0eea8d98effe33a7",
+    "licensePlates": "CRUM-080",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 1992,
+    "username": "ambulancia_81@crum.com",
+    "token": "1b24fe13e7f07a23b3e392d3ecece4fea77aeb9365c1fdfa6585a7c851ef5a3c",
+    "licensePlates": "CRUM-081",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 1993,
+    "username": "ambulancia_82@crum.com",
+    "token": "9adfacb7f5794906923d2c3b3a4d40159e1d5efd0dce9ec4e15b8ad8ac2964b6",
+    "licensePlates": "CRUM-082",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 1994,
+    "username": "ambulancia_83@crum.com",
+    "token": "ae8c0ee6177ac1f608adef5e78c3580dc46135b865fc34022c0afddc25f1c692",
+    "licensePlates": "CRUM-083",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 1995,
+    "username": "ambulancia_84@crum.com",
+    "token": "990109738eae5b76f891c3a00cddeb2b370e74f5ad14605cebb74fe86bfb1993",
+    "licensePlates": "CRUM-084",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 1996,
+    "username": "ambulancia_85@crum.com",
+    "token": "16d0feb79da384a0e9176ff20d3aad5a5247d2c6745848b7ac7fd1dee2059626",
+    "licensePlates": "CRUM-085",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 1997,
+    "username": "ambulancia_86@crum.com",
+    "token": "9ee2d6285f7f44ce74548e6fb0e92f81b6dcd9a1abf9901c8a4a1b1e0038c889",
+    "licensePlates": "CRUM-086",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 1998,
+    "username": "ambulancia_87@crum.com",
+    "token": "bdd6c352bb169ed06d55c7b18cc7ab136a5e9f99452e6963d121263f7597e83a",
+    "licensePlates": "CRUM-087",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 1999,
+    "username": "ambulancia_88@crum.com",
+    "token": "65bc41ff055cc08b3c1b4debc6625ea960b3c796e9b65db1fc1117b8ad119c18",
+    "licensePlates": "CRUM-088",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2000,
+    "username": "ambulancia_89@crum.com",
+    "token": "c0f43bf0270cd00b7456b3efb74f3aef48d151ce39a275503566cdb69bd89f03",
+    "licensePlates": "CRUM-089",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2001,
+    "username": "ambulancia_90@crum.com",
+    "token": "9d3f178a25225b5071f52baa1c96715968a0ef1f78a21a49d77da6a173550577",
+    "licensePlates": "CRUM-090",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2002,
+    "username": "ambulancia_91@crum.com",
+    "token": "677fb81c0ecf3f71cb5cdaf4cd04f3b3a770634e9c204180d0dec3f19ed792c9",
+    "licensePlates": "CRUM-091",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2003,
+    "username": "ambulancia_92@crum.com",
+    "token": "2ae87a5f55799ea3e70f76915f6b0d1501ce0b4356b4c1b794284e919a87354f",
+    "licensePlates": "CRUM-092",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2004,
+    "username": "ambulancia_93@crum.com",
+    "token": "0398db325c10939ea309a407afe734a42debe9257848aa1586dec5624889a404",
+    "licensePlates": "CRUM-093",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2005,
+    "username": "ambulancia_94@crum.com",
+    "token": "9b91526d8ae496dd1d2b0d20b5fb3331d6349df0f340895621b35242f56314b9",
+    "licensePlates": "CRUM-094",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2006,
+    "username": "ambulancia_95@crum.com",
+    "token": "4e4c8cbc509d94e1ec34abfce5ebc124d73c224fda57f114c64f2776359e4bfc",
+    "licensePlates": "CRUM-095",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2007,
+    "username": "ambulancia_96@crum.com",
+    "token": "cd5a63b2eeb337eee18a9dc88160d40e069ebcd8006f41ca9a89d5b02b3d4900",
+    "licensePlates": "CRUM-096",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2008,
+    "username": "ambulancia_97@crum.com",
+    "token": "8ffcb904b6c821baeb4ad8c7180b20d46693fbd910433272d0cea7f66d35c86e",
+    "licensePlates": "CRUM-097",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2009,
+    "username": "ambulancia_98@crum.com",
+    "token": "da6e49555f2ef233f30fd838b45e1f62e89be42c4bc5b0ee290c447c9c8c4c99",
+    "licensePlates": "CRUM-098",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2010,
+    "username": "ambulancia_99@crum.com",
+    "token": "d56fd9bb7af2d971b48e203eec523f8670c11bea87e9d787a2bd05de43fad774",
+    "licensePlates": "CRUM-099",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2011,
+    "username": "ambulancia_100@crum.com",
+    "token": "6d350908803bf6e9a87856fe0fb1a1f7c2a16949d8e4ede29f47c66abd12306e",
+    "licensePlates": "CRUM-100",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2012,
+    "username": "ambulancia_101@crum.com",
+    "token": "ecd934f5e3c3b798fbb66dd81acb0613e4d5a404274ed18abf013b7a209fb3b5",
+    "licensePlates": "CRUM-101",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2013,
+    "username": "ambulancia_102@crum.com",
+    "token": "0e3ba1fad879d37279116aa59c156e05cdc8a4356f8c0190285d53043bfd264e",
+    "licensePlates": "CRUM-102",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2014,
+    "username": "ambulancia_103@crum.com",
+    "token": "ae0e98b6d3690c442d3c00e09aaf0e264de4590f9e09bd163aed373416197f0f",
+    "licensePlates": "CRUM-103",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2015,
+    "username": "ambulancia_104@crum.com",
+    "token": "34968271e18532a8db51964df74481db0af7a58f4dc0dd98892233b7e4d5f92a",
+    "licensePlates": "CRUM-104",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2016,
+    "username": "ambulancia_105@crum.com",
+    "token": "f72a88bf32a4fbf77c88292a9898ca17a06e7b30045a65b0736669212c88881b",
+    "licensePlates": "CRUM-105",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2017,
+    "username": "ambulancia_106@crum.com",
+    "token": "5330ac8e659d9f165cb158374a02814be4777c5468e0a1c40d38a9bd27a1259a",
+    "licensePlates": "CRUM-106",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2018,
+    "username": "ambulancia_107@crum.com",
+    "token": "0c696bd8d70a42678a1406fc660f08684f8cfc14f12a926ecb86c88c53e08d3e",
+    "licensePlates": "CRUM-107",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2019,
+    "username": "ambulancia_108@crum.com",
+    "token": "81c2481a9a56c1c5a85f3cf1ebc6b05a49b6b10008c8970cfef96585d6b35b3f",
+    "licensePlates": "CRUM-108",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2020,
+    "username": "ambulancia_109@crum.com",
+    "token": "6c553f4559015d347ecafbb2ed5ecc3b947b79b4982c9aea1704e86002b3dbed",
+    "licensePlates": "CRUM-109",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2021,
+    "username": "ambulancia_110@crum.com",
+    "token": "4153535e5a16b68c7b913147d05d306008c08b03b6e61081b26b089ff04be6c7",
+    "licensePlates": "CRUM-110",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2022,
+    "username": "ambulancia_111@crum.com",
+    "token": "3c1390ae4d2e00abb01593b1a8b5057024a80e82501cd0d6cbc32805feba80fd",
+    "licensePlates": "CRUM-111",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2023,
+    "username": "ambulancia_112@crum.com",
+    "token": "eae3ef45dedb341287c081cf7cccad1d598eac649885bc20bfc2b7b0a3780e8b",
+    "licensePlates": "CRUM-112",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2024,
+    "username": "ambulancia_113@crum.com",
+    "token": "9871a1c1ebd7f43912c446acc99d445149eaf7e97d1dc825b45db81a34f017f0",
+    "licensePlates": "CRUM-113",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2025,
+    "username": "ambulancia_114@crum.com",
+    "token": "01238cb806d83eec6d46aba80ce2172803dc4a340b113cf32e24e194865249bb",
+    "licensePlates": "CRUM-114",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2026,
+    "username": "ambulancia_115@crum.com",
+    "token": "d1064d8e69026e97c34dd2604edae60cddbb6e2a283961ab013319b432d87933",
+    "licensePlates": "CRUM-115",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2027,
+    "username": "ambulancia_116@crum.com",
+    "token": "dea5b62fc332af98f63ebba8fca1e60fa38af0740f6e3641bd613c81aaafad67",
+    "licensePlates": "CRUM-116",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2028,
+    "username": "ambulancia_117@crum.com",
+    "token": "e22144a5d410a805526708d592b944fdeeb0efe0c58a1353652c847938f4d607",
+    "licensePlates": "CRUM-117",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2029,
+    "username": "ambulancia_118@crum.com",
+    "token": "91d178f2f34fd0322e0898676d873daf95dde3b52e0656dd303c00275d76c2a5",
+    "licensePlates": "CRUM-118",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2030,
+    "username": "ambulancia_119@crum.com",
+    "token": "4be6f4adc91f864114996a99d02a2e9d84bc1787e37c134571054ee6740b1b38",
+    "licensePlates": "CRUM-119",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2031,
+    "username": "ambulancia_120@crum.com",
+    "token": "5beb33bb6b34b52fee4550043bbb96399a2e464a621047614188d10e021b983f",
+    "licensePlates": "CRUM-120",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2032,
+    "username": "ambulancia_121@crum.com",
+    "token": "2d4ae3da28620b9cf59e617ef7ad495f445fcface9b2fca0f308a5375ca594b3",
+    "licensePlates": "CRUM-121",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2033,
+    "username": "ambulancia_122@crum.com",
+    "token": "8fa22d79e08c2d0d1ff0802a175256f672797700fa78b86229747b6ef2263ee9",
+    "licensePlates": "CRUM-122",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2034,
+    "username": "ambulancia_123@crum.com",
+    "token": "dab9fbc4694cf9228e51017ce91fe5e8123811542bb246f0807dee7a31c6bf10",
+    "licensePlates": "CRUM-123",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2035,
+    "username": "ambulancia_124@crum.com",
+    "token": "8fc683a02abfce1f7699e81d5c87c051c5d1c3fbc8406a996b843448a1dc5e07",
+    "licensePlates": "CRUM-124",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2036,
+    "username": "ambulancia_125@crum.com",
+    "token": "a6245a899b3351fbfd2c638dc8642aee453b43c63fb882ecddb20fc802cf4de0",
+    "licensePlates": "CRUM-125",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2037,
+    "username": "ambulancia_126@crum.com",
+    "token": "dba908d433896eeaefdc96085a08ce03eb8075ad420867b559a38ac4bb0e3dc9",
+    "licensePlates": "CRUM-126",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2038,
+    "username": "ambulancia_127@crum.com",
+    "token": "c95d0c474982105ad80efad826732a087a769a7436d7e737e0b7911f7d38046c",
+    "licensePlates": "CRUM-127",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2039,
+    "username": "ambulancia_128@crum.com",
+    "token": "8bf363c7b48dccc4ded59f402cb05ac0c370af5bc2b52bf4a2f9af5f98180e0d",
+    "licensePlates": "CRUM-128",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2040,
+    "username": "ambulancia_129@crum.com",
+    "token": "2393861744a394bf28c51b3676a9dd67398b92fa2783717c8238daaef67fd9f0",
+    "licensePlates": "CRUM-129",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2041,
+    "username": "ambulancia_130@crum.com",
+    "token": "8a9a04c9f2447dcbbdbc2ee3231871a29f93e94645e9676d9270455ca570276c",
+    "licensePlates": "CRUM-130",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2042,
+    "username": "ambulancia_131@crum.com",
+    "token": "73517e268df9cbc2266f0a42091dd217761f9f4dd77cfe8a7509b027ecf986ca",
+    "licensePlates": "CRUM-131",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2043,
+    "username": "ambulancia_132@crum.com",
+    "token": "0388cb344fc74ce3902be69143b36464c3b6cb69061c2f274181a78511942872",
+    "licensePlates": "CRUM-132",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2044,
+    "username": "ambulancia_133@crum.com",
+    "token": "037950842f724cc374df766899b39e2c3080858ef926bbb49d2097f6022f4170",
+    "licensePlates": "CRUM-133",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2045,
+    "username": "ambulancia_134@crum.com",
+    "token": "7408c4a3e32c8300c6330034b39fd288f85a098fe3b621cd6c58127b9063262d",
+    "licensePlates": "CRUM-134",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2046,
+    "username": "ambulancia_135@crum.com",
+    "token": "5e26f0584b86b47108ddb3b0d681f2785d6e334609a04cee85757cd64c8d86d7",
+    "licensePlates": "CRUM-135",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2047,
+    "username": "ambulancia_136@crum.com",
+    "token": "8db5cedf585bc5e61dd2a467019af3549217036da274d64498ef8fba7640ce66",
+    "licensePlates": "CRUM-136",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2048,
+    "username": "ambulancia_137@crum.com",
+    "token": "ac5d8b6a94ab74e059f4d012ca059b9157f2932fe5b1a7be37add5619f834807",
+    "licensePlates": "CRUM-137",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2049,
+    "username": "ambulancia_138@crum.com",
+    "token": "6f8b5aa9f5a80ad71f8a84b6ddea3c22866fc478d4df038191f2736a921a5262",
+    "licensePlates": "CRUM-138",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2050,
+    "username": "ambulancia_139@crum.com",
+    "token": "fab9c56b88c0a716c6f28eedfc069923a32219480ca74664c236e3c0091c3fc5",
+    "licensePlates": "CRUM-139",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2051,
+    "username": "ambulancia_140@crum.com",
+    "token": "5dc3c8aee55d01622472e22547bee214846cd996a6aff11c02ff973fa437cba9",
+    "licensePlates": "CRUM-140",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2052,
+    "username": "ambulancia_141@crum.com",
+    "token": "3eec5fea9dacf040ee90ce294bdab603177336e11e25453eb324cc16c8587115",
+    "licensePlates": "CRUM-141",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2053,
+    "username": "ambulancia_142@crum.com",
+    "token": "7fc118ca1fbd82a90d47b4adcf39fd725eb5c478d8f1af75525b65ea9e94be37",
+    "licensePlates": "CRUM-142",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2054,
+    "username": "ambulancia_143@crum.com",
+    "token": "0648aeefe7a13c059641b8c95ff233f2aa9fc43ae073fcd0f0b1e74dd70ff444",
+    "licensePlates": "CRUM-143",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2055,
+    "username": "ambulancia_144@crum.com",
+    "token": "7b4e1aeb63be1ebbe8a2b2deb924febc0ed61be861d716d49845cd09f386fcec",
+    "licensePlates": "CRUM-144",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2056,
+    "username": "ambulancia_145@crum.com",
+    "token": "a3d83af50b059be631751bddec64dc3e551fe371a99b2c8a1959d6da576fedbc",
+    "licensePlates": "CRUM-145",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2057,
+    "username": "ambulancia_146@crum.com",
+    "token": "9c926feea15aa9f7540e85453751ef017eaf2a7a4c0ce7bc882c56febd30861b",
+    "licensePlates": "CRUM-146",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2058,
+    "username": "ambulancia_147@crum.com",
+    "token": "b91bb42581398d98fea0380d3fb8d3ca6e94ebaa1625cb47960fad3a03c246fe",
+    "licensePlates": "CRUM-147",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2059,
+    "username": "ambulancia_148@crum.com",
+    "token": "47bc9787003f698455fb4976f42cb1c5159db9d5f172abc1ac4e745f91f907a6",
+    "licensePlates": "CRUM-148",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2060,
+    "username": "ambulancia_149@crum.com",
+    "token": "0de397c3c918311f25d4a5c5627b16159b74e6a57ba74bd5fa6c0a5c15b05181",
+    "licensePlates": "CRUM-149",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2061,
+    "username": "ambulancia_150@crum.com",
+    "token": "08dd6150c7220c87c5558f4c8eb54718fb7bdb218780822ed5934602a9570f97",
+    "licensePlates": "CRUM-150",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2062,
+    "username": "ambulancia_151@crum.com",
+    "token": "e2a6e9d1f3183bef47f6e4aaf49c7173f33dcb94e0230d42cb5342aceecd1c6f",
+    "licensePlates": "CRUM-151",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2063,
+    "username": "ambulancia_152@crum.com",
+    "token": "e414793fbbc12419a49ec3f3635b862dd82f0f31f54b3acba6cd1702155ad368",
+    "licensePlates": "CRUM-152",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2064,
+    "username": "ambulancia_153@crum.com",
+    "token": "343a1aeccbee93a17f8c1628f214c56b7ff0a001e3f37af6a248089b14b3e18a",
+    "licensePlates": "CRUM-153",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2065,
+    "username": "ambulancia_154@crum.com",
+    "token": "96491f81dd82b9063b455502c3131cef349de433406b742ca2db319b8cfb1dd9",
+    "licensePlates": "CRUM-154",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2066,
+    "username": "ambulancia_155@crum.com",
+    "token": "72dfb3d98a062f45458633d74a86559287a2b0b30775bf6ceb6438b1480c04aa",
+    "licensePlates": "CRUM-155",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2067,
+    "username": "ambulancia_156@crum.com",
+    "token": "e9107a7031ad7fd2f0d3de5931e1aa770556597e2e12dbaa02a4f84220f2294a",
+    "licensePlates": "CRUM-156",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2068,
+    "username": "ambulancia_157@crum.com",
+    "token": "00aaa0480f9fee57c4b740201e1b8488464b8ac39a858c5065786e8bf2a94fec",
+    "licensePlates": "CRUM-157",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2069,
+    "username": "ambulancia_158@crum.com",
+    "token": "a270d5d6c265859b8e4a2cfa948beefdde77ad2acc5f23f718767b3fb6a31daf",
+    "licensePlates": "CRUM-158",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2070,
+    "username": "ambulancia_159@crum.com",
+    "token": "e3642084aa0a9cec60447bf2e7d8847553f1a7eeabbc00289127c1799062038c",
+    "licensePlates": "CRUM-159",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2071,
+    "username": "ambulancia_160@crum.com",
+    "token": "cfc5f5db5f009b056ac83ba352f29203c129f810a79b0ee538befb5e9c25277c",
+    "licensePlates": "CRUM-160",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2072,
+    "username": "ambulancia_161@crum.com",
+    "token": "e7b05825be5fa965b80dc8fcef8cfd6612e0d61aa7281e8fbe1c8f4af973ab5e",
+    "licensePlates": "CRUM-161",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2073,
+    "username": "ambulancia_162@crum.com",
+    "token": "5d1a1831e8f404cabae5dc67d075033b627151b2002c8410185888c81372e037",
+    "licensePlates": "CRUM-162",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2074,
+    "username": "ambulancia_163@crum.com",
+    "token": "91794ba36859f005b2c148164476cde8bd951ff22e091259091b88a0a47e14a1",
+    "licensePlates": "CRUM-163",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2075,
+    "username": "ambulancia_164@crum.com",
+    "token": "c06f7ccd147370a545f32b7d294620933874b4c5b7a86dc7f7adf777394d4c3b",
+    "licensePlates": "CRUM-164",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2076,
+    "username": "ambulancia_165@crum.com",
+    "token": "59d72a581f13a09552dfcd1c08e8e93b66607e6709cec6e22d62cf23f683727a",
+    "licensePlates": "CRUM-165",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2077,
+    "username": "ambulancia_166@crum.com",
+    "token": "5cc7175cfed1087b04d803c7a36f7ff3bd6a0ef706d52a9e514e84f590fdd98c",
+    "licensePlates": "CRUM-166",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2078,
+    "username": "ambulancia_167@crum.com",
+    "token": "3b91bd8b35b5e257ae7a8056bf1ee44949e3c0dc97c4620b5e32561e3b17a8e8",
+    "licensePlates": "CRUM-167",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2079,
+    "username": "ambulancia_168@crum.com",
+    "token": "a9c379a92c3336208a57db163b64ca97ceaacd24799c983c245a08b6b7d454f7",
+    "licensePlates": "CRUM-168",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2080,
+    "username": "ambulancia_169@crum.com",
+    "token": "734923cf285908129aa37cfd6e9d34c96e3d95ffd987d9d9b16cd64068d2597e",
+    "licensePlates": "CRUM-169",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2081,
+    "username": "ambulancia_170@crum.com",
+    "token": "d3c90e44057af13f8c42c7aae43f89e53a0989ec5e11f0607b196bf9f3350bdf",
+    "licensePlates": "CRUM-170",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2082,
+    "username": "ambulancia_171@crum.com",
+    "token": "b975be79fda9ea4dd574523d727b2be026f8e7842109d3457c18fb9a06bb87d6",
+    "licensePlates": "CRUM-171",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2083,
+    "username": "ambulancia_172@crum.com",
+    "token": "f64e726aad63661eab7f78b805aa245af06ea8a202fb1b63e3f214e17d9fde7f",
+    "licensePlates": "CRUM-172",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2084,
+    "username": "ambulancia_173@crum.com",
+    "token": "fc738a7d7ef9a55bb3bb78fe71f515d3b891aec69bc8980878ed83471211672e",
+    "licensePlates": "CRUM-173",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2085,
+    "username": "ambulancia_174@crum.com",
+    "token": "25f6eee48637a7765e8cc44e542db536f43a5215645fb3e94f81a06ac3432248",
+    "licensePlates": "CRUM-174",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2086,
+    "username": "ambulancia_175@crum.com",
+    "token": "fe21ed5595d59a0f133c8755840caab3c2deb4b5581009dfbcf46d206e00720b",
+    "licensePlates": "CRUM-175",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2087,
+    "username": "ambulancia_176@crum.com",
+    "token": "61d48c4c6f05b4f9c74a854cf9b99330efb09447b4d03682c66542f3beb6e63a",
+    "licensePlates": "CRUM-176",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2088,
+    "username": "ambulancia_177@crum.com",
+    "token": "55ffff55cf8684ada3991a98ab3752645570ad88a984d3c6a9cc661a4c0a9f03",
+    "licensePlates": "CRUM-177",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2089,
+    "username": "ambulancia_178@crum.com",
+    "token": "032287ab72881379edbcd9054899b90d07ccc1b3c367e045a0297d99a163a577",
+    "licensePlates": "CRUM-178",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2090,
+    "username": "ambulancia_179@crum.com",
+    "token": "160da54e464773b1ef89389b40b6602835219a2c608a7330677d1a4ca617f88a",
+    "licensePlates": "CRUM-179",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2091,
+    "username": "ambulancia_180@crum.com",
+    "token": "3c9cec936f8b309367928398dadecf97344aac8211dc0d3fac0e82368da4ad0c",
+    "licensePlates": "CRUM-180",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2092,
+    "username": "ambulancia_181@crum.com",
+    "token": "ee44b1b3d0d62470395e927edfbc86eee6851b86db4fa9d747b6d804683b2599",
+    "licensePlates": "CRUM-181",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2093,
+    "username": "ambulancia_182@crum.com",
+    "token": "55266d8578ced5913a0ec143b861153592640adefa38b93b0890ac7cd13ab48f",
+    "licensePlates": "CRUM-182",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2094,
+    "username": "ambulancia_183@crum.com",
+    "token": "cd61a2e6b7adc2418346447a9eb30cc08994aa903cb291ce453f6ace11a5908b",
+    "licensePlates": "CRUM-183",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2095,
+    "username": "ambulancia_184@crum.com",
+    "token": "15664bce4bc5431916ad45cb2ca57ce0183c906392daf2a178e57194ae404b40",
+    "licensePlates": "CRUM-184",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2096,
+    "username": "ambulancia_185@crum.com",
+    "token": "7cb37eed1492b7632b396c49947ec917f3892f168c829621af9d6bec470f4b0a",
+    "licensePlates": "CRUM-185",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2097,
+    "username": "ambulancia_186@crum.com",
+    "token": "a9b7608f7276f1e4f141ba2f793fb890e9c80610cac0998ad59d6e63777390c7",
+    "licensePlates": "CRUM-186",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2098,
+    "username": "ambulancia_187@crum.com",
+    "token": "01ccb10854b7cc0ab97ec4fc20d5026fefc6390b7a96d8d41ba4b04f8670d485",
+    "licensePlates": "CRUM-187",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2099,
+    "username": "ambulancia_188@crum.com",
+    "token": "3eb9d3b1a973cd719b3f4bb0d4eefe1f4c3b30cf6ef5498efdca5853c95ee5f8",
+    "licensePlates": "CRUM-188",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2100,
+    "username": "ambulancia_189@crum.com",
+    "token": "21846c905803b8501c628f71841537aa7be3e59659db593752137f128a10baba",
+    "licensePlates": "CRUM-189",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2101,
+    "username": "ambulancia_190@crum.com",
+    "token": "baa88453536986f6bfe39f30f6ae9fd9105af9689469eb7f8711a0038719e6fc",
+    "licensePlates": "CRUM-190",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2102,
+    "username": "ambulancia_191@crum.com",
+    "token": "0ea106f269b1be3f890d0281e0fb206b3a31872c8935e80a76bcafad4c18bff5",
+    "licensePlates": "CRUM-191",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2103,
+    "username": "ambulancia_192@crum.com",
+    "token": "a54fa7c92c639f15f8d0c0283c583e9dbf223b27128f0c27df42cfe8dde0bf37",
+    "licensePlates": "CRUM-192",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2104,
+    "username": "ambulancia_193@crum.com",
+    "token": "2ca7d43eabc0d2bbb2bc26c4f6de8ed820327f272dcd90e189a97896057eafaf",
+    "licensePlates": "CRUM-193",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2105,
+    "username": "ambulancia_194@crum.com",
+    "token": "45607960aa8cbb70a5a462985b1d5cdbba730b7c11e58053f0bd7f0c2adb812e",
+    "licensePlates": "CRUM-194",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2106,
+    "username": "ambulancia_195@crum.com",
+    "token": "00a71481c4c02dbed8febf5606be99566d487a79ea995ba671885a5094464cb9",
+    "licensePlates": "CRUM-195",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2107,
+    "username": "ambulancia_196@crum.com",
+    "token": "f935e5e47175786186a4215c7502b2328dd181c2047dc4a601252d380fee1c88",
+    "licensePlates": "CRUM-196",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2108,
+    "username": "ambulancia_197@crum.com",
+    "token": "ee41b49fc7a1473ceb21948673bcebf5197738ed414912143bd0b1d8e909c8ff",
+    "licensePlates": "CRUM-197",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2109,
+    "username": "ambulancia_198@crum.com",
+    "token": "a5064f47ff11c8e38f9a0ca35bc82e3348a1b7424fbe9a9b4ec6f77a7a49286c",
+    "licensePlates": "CRUM-198",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2110,
+    "username": "ambulancia_199@crum.com",
+    "token": "4c07474d39f51839a5718707affc8e15fdbb8a083a9cbdf15fd406a808adbc3f",
+    "licensePlates": "CRUM-199",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2111,
+    "username": "ambulancia_200@crum.com",
+    "token": "0a9c0dea8921afd5ada867cf5f1c310e6c037645b8dd759c68734f754c7b91d1",
+    "licensePlates": "CRUM-200",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2112,
+    "username": "ambulancia_201@crum.com",
+    "token": "cae721623fe65bba67e09a2359cf9dad9cd306379fb3015c9d13fa22f043dedc",
+    "licensePlates": "CRUM-201",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2113,
+    "username": "ambulancia_202@crum.com",
+    "token": "0d29b1903cba568d7a4fb401e0e111c5a14a631ca95906df73c52fc49c57bb90",
+    "licensePlates": "CRUM-202",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2114,
+    "username": "ambulancia_203@crum.com",
+    "token": "3522b2f7d95964812ddf15f15a10607d016fca94684c75309e36273728e9b014",
+    "licensePlates": "CRUM-203",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2115,
+    "username": "ambulancia_204@crum.com",
+    "token": "e5f697809cb41c720b75b85f104519c0ccb7a82717cef419b669430441c94a48",
+    "licensePlates": "CRUM-204",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2116,
+    "username": "ambulancia_205@crum.com",
+    "token": "2b3f1ced6c08057b27129b079870fe06223f9d26238a7d2416978523ee5efd37",
+    "licensePlates": "CRUM-205",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2117,
+    "username": "ambulancia_206@crum.com",
+    "token": "1713c766f7113808774cb10e37c6498841deca3535fce782b75b68a45d3e5e39",
+    "licensePlates": "CRUM-206",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2118,
+    "username": "ambulancia_207@crum.com",
+    "token": "619f636715b17ad12077caa203510144f56fd417641d793b81f9c5036c7ab23d",
+    "licensePlates": "CRUM-207",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2119,
+    "username": "ambulancia_208@crum.com",
+    "token": "cf8ba524871f25a5acc27c06216ecbab1a68e79dcec3202c6ff789b37ba51b39",
+    "licensePlates": "CRUM-208",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2120,
+    "username": "ambulancia_209@crum.com",
+    "token": "75e7bd6141ab907e91d5ea383fae491b806335fd4e7b54bf9aa549a80c080d85",
+    "licensePlates": "CRUM-209",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2121,
+    "username": "ambulancia_210@crum.com",
+    "token": "380ed50506787348df783cf8a4b42ba881ce6d479ae02368fb14ac5e30dc1e7a",
+    "licensePlates": "CRUM-210",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2122,
+    "username": "ambulancia_211@crum.com",
+    "token": "3b7391837d703263bf09bab7f9846dffeb3ec904dd7a7c16b97e8a00fffa5b26",
+    "licensePlates": "CRUM-211",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2123,
+    "username": "ambulancia_212@crum.com",
+    "token": "e70a15beb9ccfcd799fe24b62f454c7c14e35c0fffa3e4f826d9c66b7a228508",
+    "licensePlates": "CRUM-212",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2124,
+    "username": "ambulancia_213@crum.com",
+    "token": "e68d13570123481fccb7bac0b261b9c951d99a8854aff78dac0e202f8d96761f",
+    "licensePlates": "CRUM-213",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2125,
+    "username": "ambulancia_214@crum.com",
+    "token": "53424717e3a96ede4b31a7487880c69a9695235ea5dac18d1bbcb0d5fe079e1c",
+    "licensePlates": "CRUM-214",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2126,
+    "username": "ambulancia_215@crum.com",
+    "token": "0644a0d0ee245ac8de36956eb6d7d9328a25d72727447e3d75e579e18ad64bd7",
+    "licensePlates": "CRUM-215",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2127,
+    "username": "ambulancia_216@crum.com",
+    "token": "03bc70cc15b64c3a634afa7242539ce2985fed980c9c8268395484de45a83de4",
+    "licensePlates": "CRUM-216",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2128,
+    "username": "ambulancia_217@crum.com",
+    "token": "a57317f9becac06fe77662763884b29d58b9a8e3c58f7da7f78d73962d460214",
+    "licensePlates": "CRUM-217",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2129,
+    "username": "ambulancia_218@crum.com",
+    "token": "c142b6f682b61f023fdfb166967fbc67ca289139f1abf5d052f1c42c2ef040b4",
+    "licensePlates": "CRUM-218",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2130,
+    "username": "ambulancia_219@crum.com",
+    "token": "fd9323b201200b741d6061c9b763c31ec83db171ec081e5134d9798b40c1ecdf",
+    "licensePlates": "CRUM-219",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2131,
+    "username": "ambulancia_220@crum.com",
+    "token": "9d2b671156031083a19e4edab9e979086391e2b2b4c6d1faf40919ccdb89be40",
+    "licensePlates": "CRUM-220",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2132,
+    "username": "ambulancia_221@crum.com",
+    "token": "d4d7d4ecbf91a676a9e7d9a31b3b5a0d6a3633310275620a9093e35b589b9b32",
+    "licensePlates": "CRUM-221",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2133,
+    "username": "ambulancia_222@crum.com",
+    "token": "95c8b5636697862a4cc57528468308a605a52baacd39789636e927a9fe1090e3",
+    "licensePlates": "CRUM-222",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2134,
+    "username": "ambulancia_223@crum.com",
+    "token": "5aa749a497c5625469acdc9912a446e01dee815bf623ac25ce848af98bdf8223",
+    "licensePlates": "CRUM-223",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2135,
+    "username": "ambulancia_224@crum.com",
+    "token": "bf13ca7a6a0caed7fe97b8bb099d27253dd9b2efb75b6179009ad3dbe3606832",
+    "licensePlates": "CRUM-224",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2136,
+    "username": "ambulancia_225@crum.com",
+    "token": "89e4ef37f8eaa2360233e6b1e1ab0f456fb0c01b3f6772b5d07fc0c20f46b1bf",
+    "licensePlates": "CRUM-225",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2137,
+    "username": "ambulancia_226@crum.com",
+    "token": "fd8d5472e7df6c4f70346e632a2aa1a96b430d8169946a265b7f80ccf993a3b8",
+    "licensePlates": "CRUM-226",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2138,
+    "username": "ambulancia_227@crum.com",
+    "token": "c5213b71d36127784bc9622076fdfdf47f7e8e200b3fb8904d016ca8262b6463",
+    "licensePlates": "CRUM-227",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2139,
+    "username": "ambulancia_228@crum.com",
+    "token": "5e4b658e67cd89b9e0d47e0a35fd34524ea5f5fdc369948c0a4057feecbf9153",
+    "licensePlates": "CRUM-228",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2140,
+    "username": "ambulancia_229@crum.com",
+    "token": "674fdd42eabcc816cf489b7e940707c0879369d963b78156f47f536431c3d27d",
+    "licensePlates": "CRUM-229",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2141,
+    "username": "ambulancia_230@crum.com",
+    "token": "1f3f33a2170b273b1db7f315b2e4025bdc20adc4f0452be1c3bba479937ac949",
+    "licensePlates": "CRUM-230",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2142,
+    "username": "ambulancia_231@crum.com",
+    "token": "4f8d67c380a96b061edb64aeedae9d206276abde2b892b88e35108f8aa183846",
+    "licensePlates": "CRUM-231",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2143,
+    "username": "ambulancia_232@crum.com",
+    "token": "74b7b98437877152251321e2994b5a6e9e23bbb64274eabfca20a4e4dd9f563b",
+    "licensePlates": "CRUM-232",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2144,
+    "username": "ambulancia_233@crum.com",
+    "token": "29e3dfc480678823dfd7ad99eaa3314878c932793ebb4c446f9704ec5edcb70e",
+    "licensePlates": "CRUM-233",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2145,
+    "username": "ambulancia_234@crum.com",
+    "token": "8601ff96e84ab6e71db3cafa93467e26670bbd3154662e076497de3386432657",
+    "licensePlates": "CRUM-234",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2146,
+    "username": "ambulancia_235@crum.com",
+    "token": "70d5902d077b9df19b355a93a2c207edce48b2e064e66f758740c56d3f30fbe9",
+    "licensePlates": "CRUM-235",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2147,
+    "username": "ambulancia_236@crum.com",
+    "token": "48a968b6bb6c26fb8caf60444c30a2026828342af5ba1f53b4e457298a0ee069",
+    "licensePlates": "CRUM-236",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2148,
+    "username": "ambulancia_237@crum.com",
+    "token": "d6a0e6d295bcfeee0543d13bbd96e869cc4cd8bc5d1f3ba63217fe782a79c883",
+    "licensePlates": "CRUM-237",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2149,
+    "username": "ambulancia_238@crum.com",
+    "token": "0fc02a6c0e146f36736146473ceb360ef1aa7e317f563ff05d8cb6ad781bb335",
+    "licensePlates": "CRUM-238",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2150,
+    "username": "ambulancia_239@crum.com",
+    "token": "7e9e691c4b8ad6e7ce820f537c395aa403eb839982611edc2cdbf69e6b4a7687",
+    "licensePlates": "CRUM-239",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2151,
+    "username": "ambulancia_240@crum.com",
+    "token": "3f8a74e1e0c30e278fec588080f22397990ff1764e9da1a7a45ea0589177ea9e",
+    "licensePlates": "CRUM-240",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2152,
+    "username": "ambulancia_241@crum.com",
+    "token": "aa448c23f280e3d64f0fda5070d326d7fa18c7f38bb5b616b4d7b7f7a2962862",
+    "licensePlates": "CRUM-241",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2153,
+    "username": "ambulancia_242@crum.com",
+    "token": "4cfcb5670494e5f688bf32da3df8c961dcac91ccf87dc6bbca6908b5a702b388",
+    "licensePlates": "CRUM-242",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2154,
+    "username": "ambulancia_243@crum.com",
+    "token": "b423914ed65089f884788de214b30383e56e010218b6ead92033a4841f722454",
+    "licensePlates": "CRUM-243",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2155,
+    "username": "ambulancia_244@crum.com",
+    "token": "44991eab0161385f9f2a5bc39321fba1e6dbe979f70ac1001384b26aa4fef42a",
+    "licensePlates": "CRUM-244",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2156,
+    "username": "ambulancia_245@crum.com",
+    "token": "0f3e600fd409c5548961617205e15007ea80d028ec9771bede075aac805f42b0",
+    "licensePlates": "CRUM-245",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2157,
+    "username": "ambulancia_246@crum.com",
+    "token": "df38d51cbca51c60ebb3a7186a8ae7224f04929bf0a52f8bb34e6f2818c715ce",
+    "licensePlates": "CRUM-246",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2158,
+    "username": "ambulancia_247@crum.com",
+    "token": "e4b4a1beaf761ef1affe3f47b2ef0c1c5a5fa4ca26e490ec218a59ee45121df5",
+    "licensePlates": "CRUM-247",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2159,
+    "username": "ambulancia_248@crum.com",
+    "token": "1f7302e55c7832332bc446d67face137ce6d20afa324f3dce166a73b9011fcd6",
+    "licensePlates": "CRUM-248",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2160,
+    "username": "ambulancia_249@crum.com",
+    "token": "3bdeab35893bf566af7a465b8946df667efe5ae568f9f387dd5d4eb2631282db",
+    "licensePlates": "CRUM-249",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2161,
+    "username": "ambulancia_250@crum.com",
+    "token": "5f3ff15d51fa60e7ab879b8d0723c003f608f84dd4e07eed5414206d69cde75c",
+    "licensePlates": "CRUM-250",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2162,
+    "username": "ambulancia_251@crum.com",
+    "token": "03809c1601e71d7b3814ef8e7de97e38c1b28c5c9a8f7afcc0963daaf7fc1f04",
+    "licensePlates": "CRUM-251",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2163,
+    "username": "ambulancia_252@crum.com",
+    "token": "976322c422ce639aee5303f3903008d743c70722e34a72dc2694abfddff989d0",
+    "licensePlates": "CRUM-252",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2164,
+    "username": "ambulancia_253@crum.com",
+    "token": "a1841d191dd258caf00696aaa25321d915a5c75627a5487c948ea57295d405c9",
+    "licensePlates": "CRUM-253",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2165,
+    "username": "ambulancia_254@crum.com",
+    "token": "fe19a39ede108271b8bd4438d898a3e6a7aba324837fcb0e128cf0ee891dfa3c",
+    "licensePlates": "CRUM-254",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2166,
+    "username": "ambulancia_255@crum.com",
+    "token": "01af80c9699fec5175a43a7ad8bb33ecc3578abb912cc8e18ee5c96e5266d4e4",
+    "licensePlates": "CRUM-255",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2167,
+    "username": "ambulancia_256@crum.com",
+    "token": "0b274cf53216023a1ce20bdba053e762d3acc6238565ad44abd0499b29afa3a5",
+    "licensePlates": "CRUM-256",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2168,
+    "username": "ambulancia_257@crum.com",
+    "token": "214acdf3fca972716d0bbe837c806e261dd4b116d510071591a1c33e83e1dcf0",
+    "licensePlates": "CRUM-257",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2169,
+    "username": "ambulancia_258@crum.com",
+    "token": "eb2bd8b4d41592ac935c384f199c396330b116bacecb507d44c3fa23ef4137bf",
+    "licensePlates": "CRUM-258",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2170,
+    "username": "ambulancia_259@crum.com",
+    "token": "8c26af2cde542152f479f92c6c643328d7c5b8aa6b97105cc1caaca6eeb216e7",
+    "licensePlates": "CRUM-259",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2171,
+    "username": "ambulancia_260@crum.com",
+    "token": "c3516149d8896f51ac16f33702d0b8c5b6cccd121b88058601c5ea1b84ca8b11",
+    "licensePlates": "CRUM-260",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2172,
+    "username": "ambulancia_261@crum.com",
+    "token": "cd90fcea6097e4f2142106d8cc8ddb0c1eb9f48d7a9e30c467a91b6ddfd2b36e",
+    "licensePlates": "CRUM-261",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2173,
+    "username": "ambulancia_262@crum.com",
+    "token": "f9ae9a1b1a190320b4cccdaf73f98e0bb54f1ad787d6fd4d5413f3e8fbc68158",
+    "licensePlates": "CRUM-262",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2174,
+    "username": "ambulancia_263@crum.com",
+    "token": "4396746889220d188b72d4fbd51181786784a4bb5ca0ae703eb805a020ef79db",
+    "licensePlates": "CRUM-263",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2175,
+    "username": "ambulancia_264@crum.com",
+    "token": "76afbfface5e65c55fb7960f1f53e1056a23faffa49737b23b18e5da4d5355b4",
+    "licensePlates": "CRUM-264",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2176,
+    "username": "ambulancia_265@crum.com",
+    "token": "4c48225e4013da196502b948680f5c446962c956cbc765f113c5383b29bc0c30",
+    "licensePlates": "CRUM-265",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2177,
+    "username": "ambulancia_266@crum.com",
+    "token": "bd8ed5bb3926122ad95d57d42663e13f816197d2855bcdc3482125eeebd746fa",
+    "licensePlates": "CRUM-266",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2178,
+    "username": "ambulancia_267@crum.com",
+    "token": "9136fdd19feff5abff9ad10d64ac60e63c3a6d228bee4a7af57aedb72220fdef",
+    "licensePlates": "CRUM-267",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2179,
+    "username": "ambulancia_268@crum.com",
+    "token": "fa16cce80fd804222d25e9fd4288763e1b0ded062308a634e8993d7d48db41a5",
+    "licensePlates": "CRUM-268",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2180,
+    "username": "ambulancia_269@crum.com",
+    "token": "2bddeab33e29a4b4ff02537d69a1cb16bbd9d33b2cf37835d6c876ae6993e73d",
+    "licensePlates": "CRUM-269",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2181,
+    "username": "ambulancia_270@crum.com",
+    "token": "85b63efb89b908dbd60e5e9edbc54a581f3d44857a220b762a142a9ab3532eaa",
+    "licensePlates": "CRUM-270",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2182,
+    "username": "ambulancia_271@crum.com",
+    "token": "0df342c06ac92d1cc75c1a63772e13d16d33e59ecd10dff25f26ae04b4bd0efb",
+    "licensePlates": "CRUM-271",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2183,
+    "username": "ambulancia_272@crum.com",
+    "token": "90e66ee41599d676ef58ebd356e161e6157f8be6bebb57e70d7b316bc8cfa413",
+    "licensePlates": "CRUM-272",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2184,
+    "username": "ambulancia_273@crum.com",
+    "token": "96c556f7e33bfd6150e9d66b38173f1d88c1677094f8821935f2b0016b7b6a6f",
+    "licensePlates": "CRUM-273",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2185,
+    "username": "ambulancia_274@crum.com",
+    "token": "ecb108a72c01b9cd549962360baf2041e2f3b9947d22e0e3146a8b3587a38716",
+    "licensePlates": "CRUM-274",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2186,
+    "username": "ambulancia_275@crum.com",
+    "token": "85072dbf793556a7e03fd550c0fd2881ef7b2954b814aba03d91c94c9c091bee",
+    "licensePlates": "CRUM-275",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2187,
+    "username": "ambulancia_276@crum.com",
+    "token": "d84443c6610676c4b6044708f6a47968f93b6b693016dddb88bec58be2a93fa8",
+    "licensePlates": "CRUM-276",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2188,
+    "username": "ambulancia_277@crum.com",
+    "token": "73a450011a366057c2d32070bfd764788438bf3daefd0b25e5b9710f9e8fbd4e",
+    "licensePlates": "CRUM-277",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2189,
+    "username": "ambulancia_278@crum.com",
+    "token": "813e9f8d84e2424ce48a1afc66d6c46abd30fe1c19bb6e1db1727c6dbbf281d4",
+    "licensePlates": "CRUM-278",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2190,
+    "username": "ambulancia_279@crum.com",
+    "token": "c8d510030babb63be5ea5db8398321a6e4fb7bae4069bdba8526fefa5c563797",
+    "licensePlates": "CRUM-279",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2191,
+    "username": "ambulancia_280@crum.com",
+    "token": "763e960b2e702cebb70d9bc85bad7143833266b4ed05457d001e6a608a248ea6",
+    "licensePlates": "CRUM-280",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2192,
+    "username": "ambulancia_281@crum.com",
+    "token": "723c88259e2377924326fe2eb7a6fbb958a2b75be8622e9bdfc33fb2d8220d09",
+    "licensePlates": "CRUM-281",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2193,
+    "username": "ambulancia_282@crum.com",
+    "token": "78240a4a88ba02c92b4bc00bce4df0b4a61a3becba9734fd8147abb6c10df1f6",
+    "licensePlates": "CRUM-282",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2194,
+    "username": "ambulancia_283@crum.com",
+    "token": "d15ea99de046f1fbb9a8e193f5453ad808261d1045ad4098ef61d563f2860a25",
+    "licensePlates": "CRUM-283",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2195,
+    "username": "ambulancia_284@crum.com",
+    "token": "5f7abb9d2937ae03ee54c7b8dc509f5ab89b2a02ae8f95afc15fa37467663307",
+    "licensePlates": "CRUM-284",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2196,
+    "username": "ambulancia_285@crum.com",
+    "token": "fc86610e228d140c38fc1268a577fb7c453c417e06fefadd670ef44a4ad136f3",
+    "licensePlates": "CRUM-285",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2197,
+    "username": "ambulancia_286@crum.com",
+    "token": "4869cc5e6b4d853c8ec48ad327b6454b240219329f07213a593c9b0b3ba56c28",
+    "licensePlates": "CRUM-286",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2198,
+    "username": "ambulancia_287@crum.com",
+    "token": "9e855dff2acea0515b6583613b35a98fef43b35a672799ed334e0d50f6a4bace",
+    "licensePlates": "CRUM-287",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2199,
+    "username": "ambulancia_288@crum.com",
+    "token": "0adb1cc67d888f2346f1a5c4c1fedc1233bcb7bbbf9cdb6579816263e5bf28d7",
+    "licensePlates": "CRUM-288",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2200,
+    "username": "ambulancia_289@crum.com",
+    "token": "68d6ee2704f8262ee3cb1d33dcaa3116f38f35c9434a23cd4a5a0e98e63b33a2",
+    "licensePlates": "CRUM-289",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2201,
+    "username": "ambulancia_290@crum.com",
+    "token": "87b3a1eb583db67027cc53dda32ad7efbb7fd6e41722871f16deac24b105bca4",
+    "licensePlates": "CRUM-290",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2202,
+    "username": "ambulancia_291@crum.com",
+    "token": "7447e51b63b4d4249e8ca6ec8930a77a8684601a91e134e4b3652b56c7594c7a",
+    "licensePlates": "CRUM-291",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2203,
+    "username": "ambulancia_292@crum.com",
+    "token": "1676d97658a79ab3b09808bae78363d187e5f6d7d16b17dc1cee83e24c99aac7",
+    "licensePlates": "CRUM-292",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2204,
+    "username": "ambulancia_293@crum.com",
+    "token": "2ccab0bf898ee486e883aadeeebda3832a501ef1069290df7b46d326672d9cb7",
+    "licensePlates": "CRUM-293",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2205,
+    "username": "ambulancia_294@crum.com",
+    "token": "9e7b219a2c0516eafb9ca840f253b0cad4625628454fc650c103dbf596d2bd22",
+    "licensePlates": "CRUM-294",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2206,
+    "username": "ambulancia_295@crum.com",
+    "token": "46ea052895d8f5ba020391367670ea11f1e8d1cd19eb74730b97471f8fe32d92",
+    "licensePlates": "CRUM-295",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-OESTE"
+  },
+  {
+    "id": 2207,
+    "username": "ambulancia_296@crum.com",
+    "token": "cd317d6b845cd47505362fb20d9114df5650a6b1f91f03679a60d312dda9f897",
+    "licensePlates": "CRUM-296",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM"
+  },
+  {
+    "id": 2208,
+    "username": "ambulancia_297@crum.com",
+    "token": "c0614474a702a9e9f50621e839a4cd5a472da53461b3b09e837faf3311e02077",
+    "licensePlates": "CRUM-297",
+    "ambulanceType": "TRANSPORT",
+    "operationalBase": "CRUM-NORTE"
+  },
+  {
+    "id": 2209,
+    "username": "ambulancia_298@crum.com",
+    "token": "364b9d3eee7e5875edf8d3c5ff9aefabab5e105fbf3335e09a7794829edb0bda",
+    "licensePlates": "CRUM-298",
+    "ambulanceType": "BASIC",
+    "operationalBase": "CRUM-SUR"
+  },
+  {
+    "id": 2210,
+    "username": "ambulancia_299@crum.com",
+    "token": "24de1924ecef82d15d24c17a93980e4a57f0e5d8b6178a308a8b7b0050c6b121",
+    "licensePlates": "CRUM-299",
+    "ambulanceType": "ADVANCED",
+    "operationalBase": "CRUM-ESTE"
+  },
+  {
+    "id": 2211,
+    "username": "ambulancia_300@crum.com",
+    "token": "d7547e470ee0b4d5796c279ccb2680beae6f04100dd1d7ef4a9b36228aada461",
+    "licensePlates": "CRUM-300",
+    "ambulanceType": "INTENSIVE",
+    "operationalBase": "CRUM-OESTE"
+  }
+]

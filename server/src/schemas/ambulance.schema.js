@@ -8,7 +8,7 @@ export const ambulanceSchema = userSchema.extend({
     .min(1, { error: "Las placas son obligatorias" })
     .max(10, { error: "Las placas no pueden superar los 10 caracteres" }),
   ambulanceType: z.enum(
-    ["TRANSPORT", "BASIC", "ADVANCED", "INTENSIVE_CARE"],
+    ["TRANSPORT", "BASIC", "ADVANCED", "INTENSIVE"],
     { error: "El tipo de ambulancia debe ser válido" },
   ),
   operationalBase: z

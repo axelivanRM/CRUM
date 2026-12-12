@@ -11,7 +11,7 @@ export async function fetchEmergencies(
         credentials: "include",
       },
     );
-
+    
     if (!response.ok) {
       console.error("Error al obtener las emergencias");
     }

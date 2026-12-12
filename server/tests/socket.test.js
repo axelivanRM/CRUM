@@ -1,5 +1,6 @@
 import { io } from "socket.io-client";
 import { latLngToCell } from "h3-js";
+import fs from "fs/promises"; // Para leer el JSON
 
 // Configuración
 const TOTAL_CLIENTES = 300;
@@ -17,8 +18,10 @@ const CDMX_BOUNDS = {
   maxLong: -98.94,
 };
 
+/*
 const AMBULANCE_TYPES = ["BASIC", "ADVANCED", "INTENSIVE", "TRANSPORT"];
 const OPERATIONAL_BASES = ["CRUM", "ERUM", "IMSS", "ISSSTE", "CRUZ_ROJA"];
+*/
 const AVAILABILITY_STATUSES = [
   "AVAILABLE",
   "UNAVAILABLE",
@@ -55,7 +58,7 @@ function generarCoordenadas() {
 }
 
 // Generar payload aleatorio
-function generarPayload(i) {
+function generarPayload(ambulanciaData) {
   // Generar coordenadas
   const { latitude, longitude } = generarCoordenadas();
 
@@ -64,12 +67,12 @@ function generarPayload(i) {
 
   return {
     data: {
-      id: i + 1,
-      licensePlate: `AMB-${String(i + 1).padStart(3, "0")}`,
-      ambulanceType:
-        AMBULANCE_TYPES[aleatorioEntero(0, AMBULANCE_TYPES.length - 1)],
-      operationalBase:
-        OPERATIONAL_BASES[aleatorioEntero(0, OPERATIONAL_BASES.length - 1)],
+      id: ambulanciaData.id,
+      licensePlate: ambulanciaData.licensePlates,
+      ambulanceType: ambulanciaData.ambulanceType,
+
+      operationalBase: ambulanciaData.operationalBase,
+
       status:
         AVAILABILITY_STATUSES[
           aleatorioEntero(0, AVAILABILITY_STATUSES.length - 1)
@@ -89,26 +92,22 @@ function generarPayload(i) {
   };
 }
 
-console.log(`🚀 Iniciando simulación de ${TOTAL_CLIENTES} ambulancias...\n`);
+let tokensData;
 
+const fileData = await fs.readFile("tokens-ambulancias.json", "utf-8");
+tokensData = JSON.parse(fileData);
+
+console.log(`🚀 Iniciando simulación de ${TOTAL_CLIENTES} ambulancias...\n`);
 // Crear clientes
-for (let i = 0; i < TOTAL_CLIENTES; i++) {
+for (let i = 0; i < tokensData.length; i++) {
+
+  const ambulanciaData = tokensData[i];
   await new Promise((resolve) => setTimeout(resolve, aleatorioEntero(0, 500)));
 
   const socket = io("http://localhost:3000", {
-    //alan
-    headers: {
-      cookie:
-        "token=fa5b5e5b738ddc2c88bafb89bd76b2f2296d7ad2d26a2e3136b63d150d765e0b", // tu id de ambulancia (el mismo que usas en auth)
-      },
-
-      //axel
-      auth: {
-      id: i + 1,
-      role: "AMBULANCE",
-      test: true,
-     },
-
+    extraHeaders: {
+      cookie: `token=${ambulanciaData.token}`, // tu id de ambulancia (el mismo que usas en auth)
+    },
   });
 
   ambulancias.push(socket);
@@ -122,12 +121,15 @@ for (let i = 0; i < TOTAL_CLIENTES; i++) {
     socket.dataTimeout = setTimeout(() => {
       if (!socket.connected) return;
 
-      const payload = generarPayload(i);
+      const payload = generarPayload(ambulanciaData);
 
-      console.log(`📤 [Ambulancia ${i + 1}] Enviando actualización`, {
-        intervalo: `${intervalo} ms`,
-        payload,
-      });
+      console.log(
+        `📤 [Ambulancia ${ambulanciaData.licensePlates}] Enviando actualización`,
+        {
+          intervalo: `${intervalo} ms`,
+          payload,
+        },
+      );
 
       socket.emit("ambulance:data.update", payload);
 
@@ -138,7 +140,12 @@ for (let i = 0; i < TOTAL_CLIENTES; i++) {
 
   // Conexión
   socket.on("connect", () => {
-    console.log(`✅ [Ambulancia ${i + 1}]`);
+    console.log(`✅ [Ambulancia ${ambulanciaData.id}]`);
+
+    socket.user = {
+      id :ambulanciaData.id,
+      role: 'AMBULANCE',
+    };
 
     // Iniciar envíos aleatorios
     programarEnvio();
@@ -150,12 +157,12 @@ for (let i = 0; i < TOTAL_CLIENTES; i++) {
     const response = Math.random() < 0.5;
 
     const payload = {
-      id: i + 1, // tu id de ambulancia (el mismo que usas en auth)
+      id: ambulanciaData.id, // tu id de ambulancia (el mismo que usas en auth)
       response, // boolean
     };
 
     console.log(
-      `📥 [Ambulancia ${i + 1}] Asignación recibida. Responde: ${response}`,
+      `📥 [Ambulancia ${ambulanciaData.id}] Asignación recibida. Responde: ${response}`,
     );
 
     // Emitir de vuelta al backend

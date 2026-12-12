@@ -1,6 +1,7 @@
 import { io } from "socket.io-client";
 
 const socket = io("http://localhost:3001", {
+
   extraHeaders: {
     cookie:
       "token=50df80048481fea39aefcc16cd9a0a2694bb6ddbf8f46bb41e9a57a86428c453",

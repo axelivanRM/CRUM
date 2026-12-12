@@ -121,7 +121,7 @@ CREATE TABLE messages (
     received_at TIMESTAMP WITH TIME ZONE,
     read_at TIMESTAMP WITH TIME ZONE,
     status VARCHAR(10) NOT NULL DEFAULT 'SENT'
-        CHECK (status IN ('SENT', 'RECEIVED', 'READ', 'FAILED'));
+        CHECK (status IN ('SENT', 'RECEIVED', 'READ', 'FAILED')),
     CONSTRAINT fk_messages_assignment
         FOREIGN KEY (assignment_id)
         REFERENCES assignments(assignment_id)

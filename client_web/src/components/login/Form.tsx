@@ -14,6 +14,9 @@ export default function Form() {
   const handleSubmit = async (e: React.SubmitEvent) => {
     e.preventDefault();
 
+    console.log('si llego a form');
+    console.log(`${process.env.NEXT_PUBLIC_API_URL}`)
+
     try {
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_API_URL}/auth/login`,
@@ -31,7 +34,6 @@ export default function Form() {
       );
 
       const { success, message, data } = await response.json();
-
       if (!success) {
         return console.error("Error en el login:", message);
       }

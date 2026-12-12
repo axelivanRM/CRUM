@@ -16,6 +16,8 @@ async function authenticateSession(socket, next) {
   // Check if the token is valid and get the user data
   const data = await service.validateToken(token);
 
+  
+
   if (!data) {
     return {
       success: false,
@@ -25,6 +27,9 @@ async function authenticateSession(socket, next) {
 
   // Attach the user data to the socket object
   socket.user = data.user;
+    if(token == "0c7020a3a331bbe5780917295c8e6b41dfeb998e2855cc6c4e659e83bdb2b892"){
+    console.log(socket.user);
+  }
 
   next();
 }

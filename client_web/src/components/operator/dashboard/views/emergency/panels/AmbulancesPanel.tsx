@@ -20,7 +20,7 @@ export default function AmbulancesPanel({
           onClick={() => onAssignmentClick(assignment)}
           isSelected={activeAssignment?.id === assignment.id}
         >
-          <p>{assignment.status}</p>
+          <p>{assignment.id}</p>
         </Card>
       ))}
     </>

@@ -19,7 +19,7 @@ async function login({ username, password }) {
     resultQueryUsers.rows[0].password,
     password,
   );
-
+  
   if (!isValidPassword) {
     return false;
   }
@@ -27,7 +27,8 @@ async function login({ username, password }) {
   //if the user is found, generate a token and store it in the sessions table
   const token = crypto.randomBytes(32).toString("hex");
   const hashedToken = crypto.createHash("sha256").update(token).digest("hex");
-  const expiresAt = new Date(Date.now() + 8 * 60 * 60 * 1000); // 8 hours from now
+  const expiresAt = new Date(Date.now() + 25 * 24 * 60 * 60 * 1000); // 8 hours from now
+  console.log('modificar hora de expiracion de token');
 
   const textQuerySessions = `INSERT INTO sessions (user_id, token, expires_at)
                                    VALUES ($1, $2, $3)`;

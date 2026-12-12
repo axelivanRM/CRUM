@@ -225,7 +225,7 @@ async function manager(emergencie) {
   } = emergencie;
 
     const emergencyId=1;
-    const idOperator=0;
+    const idOperator=1;
   const emergencyData = {
     emergencyId,
     idOperator,
