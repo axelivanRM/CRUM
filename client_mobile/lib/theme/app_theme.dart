@@ -1,5 +1,4 @@
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 abstract final class AppTheme {
   static ThemeData get light {
@@ -27,35 +26,24 @@ abstract final class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(24),
           ),
-          textStyle: const TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w700,
-          ),
+          textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
         ),
       ),
 
       // Estilo predeterminado de los campos de texto
       inputDecorationTheme: InputDecorationTheme(
-        hintStyle: const TextStyle(
-          color: Color(0xFF888888),
-          fontSize: 14,
-        ),
+        hintStyle: const TextStyle(color: Color(0xFF888888), fontSize: 14),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 18,
           vertical: 15,
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(24),
-          borderSide: const BorderSide(
-            color: Color(0xFF929292),
-          ),
+          borderSide: const BorderSide(color: Color(0xFF929292)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(24),
-          borderSide: const BorderSide(
-            color: Color(0xFF6750A4),
-            width: 1.5,
-          ),
+          borderSide: const BorderSide(color: Color(0xFF6750A4), width: 1.5),
         ),
       ),
 

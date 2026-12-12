@@ -1,78 +1,71 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../services/auth_service.dart';
+import '../validators/login_validator.dart';
 
 import '../widgets/button.dart';
 import '../widgets/logo.dart';
 import '../widgets/text_field.dart';
 import '../widgets/login_background.dart';
 
-class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key, required this.onLogin});
+import 'manager_emergency.dart';
 
-  final Future<void> Function(String email, String password) onLogin;
+class LoginScreen extends StatefulWidget {
+  const LoginScreen({super.key});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
 }
 
 class _LoginScreenState extends State<LoginScreen> {
+  // Services
+  final _authService = AuthService();
+
+  // Form controllers
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
+  // State
   bool _isLoading = false;
+
+  // ---------------- LIFECYCLE ----------------
 
   @override
   void dispose() {
     _emailController.dispose();
     _passwordController.dispose();
+    _authService.dispose();
     super.dispose();
   }
 
-  String? _validateEmail(String? value) {
-    final email = value?.trim() ?? '';
-
-    if (email.isEmpty) {
-      return 'Ingresa tu correo electrónico';
-    }
-
-    if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email)) {
-      return 'Ingresa un correo electrónico válido';
-    }
-
-    return null;
-  }
-
-  String? _validatePassword(String? value) {
-    if (value == null || value.isEmpty) {
-      return 'Ingresa tu contraseña';
-    }
-
-    return null;
-  }
+  // ---------------- AUTHENTICATION ----------------
 
   Future<void> _handleLogin() async {
     FocusScope.of(context).unfocus();
 
+    // Check if the form is valid and not already loading
     if (_isLoading || !_formKey.currentState!.validate()) {
       return;
     }
 
+    // Set loading state to true
     setState(() => _isLoading = true);
 
     try {
-      await widget.onLogin(
+      await _authService.login(
         _emailController.text.trim(),
         _passwordController.text,
       );
-    } catch (_) {
+
+      // Navigate to the home screen if the widget is still mounted
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('No fue posible iniciar sesión. Inténtalo nuevamente.'),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
+      _navigateToHome();
+    } catch (error) {
+      if (!mounted) return;
+
+      _showError(error);
     } finally {
       if (mounted) {
         setState(() => _isLoading = false);
@@ -80,93 +73,124 @@ class _LoginScreenState extends State<LoginScreen> {
     }
   }
 
+  // ---------------- NAVIGATION ----------------
+
+  void _navigateToHome() {
+    // Navigate to the ManagerEmergency screen and replace the current route to prevent going back to the login screen.
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute(builder: (context) => const ManagerEmergency()),
+    );
+  }
+
+  // ---------------- FEEDBACK ----------------
+
+  void _showError(Object error) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(error.toString().replaceFirst('Exception: ', '')),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
+
+  // ---------------- UI ----------------
+
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     return Scaffold(
       resizeToAvoidBottomInset: false,
-      body: Stack(
-        children: [
-          // Fondo fijo en la parte inferior.
-          const Positioned(
-            child: LoginBackground(
-              height: 235,
-              fit: BoxFit.cover,
-              alignment: Alignment.bottomCenter,
+      body: Stack(children: [_buildBackground(), _buildForm()]),
+    );
+  }
+
+  // Background
+  Widget _buildBackground() {
+    return const Positioned(
+      child: LoginBackground(
+        height: 235,
+        fit: BoxFit.cover,
+        alignment: Alignment.bottomCenter,
+      ),
+    );
+  }
+
+  // Login form
+  Widget _buildForm() {
+    return SafeArea(
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          return SingleChildScrollView(
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+            padding: EdgeInsets.fromLTRB(
+              19,
+              20,
+              19,
+              constraints.maxHeight * 0.30,
             ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const CrumLogo(),
+
+                SizedBox(height: constraints.maxHeight * 0.14),
+
+                _buildTitle(),
+
+                const SizedBox(height: 43),
+
+                _buildLoginFields(),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  // Title
+  Widget _buildTitle() {
+    return Text(
+      'Iniciar sesión',
+      textAlign: TextAlign.center,
+      style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+        fontSize: 36,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.8,
+      ),
+    );
+  }
+
+  // Input fields and button
+  Widget _buildLoginFields() {
+    return Form(
+      key: _formKey,
+      child: Column(
+        children: [
+          CrumTextField(
+            controller: _emailController,
+            hintText: 'Correo electrónico',
+            prefixIcon: Icons.mail_outline,
+            keyboardType: TextInputType.emailAddress,
+            validator: LoginValidator.email,
           ),
 
-          // Formulario desplazable.
-          SafeArea(
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                return SingleChildScrollView(
-                  keyboardDismissBehavior:
-                      ScrollViewKeyboardDismissBehavior.onDrag,
-                  padding: EdgeInsets.fromLTRB(
-                    19,
-                    20,
-                    19,
-                    constraints.maxHeight * 0.30,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      const CrumLogo(),
+          const SizedBox(height: 18),
 
-                      SizedBox(height: constraints.maxHeight * 0.14),
+          CrumTextField(
+            controller: _passwordController,
+            hintText: 'Contraseña',
+            prefixIcon: Icons.lock_outline,
+            obscureText: true,
+            textInputAction: TextInputAction.done,
+            validator: LoginValidator.password,
+          ),
 
-                      Text(
-                        'Iniciar sesión',
-                        textAlign: TextAlign.center,
-                        style: theme.textTheme.headlineMedium?.copyWith(
-                          fontSize: 36,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: -0.8,
-                        ),
-                      ),
+          const SizedBox(height: 44),
 
-                      const SizedBox(height: 43),
-
-                      Form(
-                        key: _formKey,
-                        child: Column(
-                          children: [
-                            CrumTextField(
-                              controller: _emailController,
-                              hintText: 'Correo electrónico',
-                              prefixIcon: Icons.mail_outline,
-                              keyboardType: TextInputType.emailAddress,
-                              validator: _validateEmail,
-                            ),
-
-                            const SizedBox(height: 18),
-
-                            CrumTextField(
-                              controller: _passwordController,
-                              hintText: 'Contraseña',
-                              prefixIcon: Icons.lock_outline,
-                              obscureText: true,
-                              textInputAction: TextInputAction.done,
-                              validator: _validatePassword,
-                            ),
-
-                            const SizedBox(height: 44),
-
-                            CrumButton(
-                              text: 'Iniciar sesión',
-                              onPressed: _handleLogin,
-                              isLoading: _isLoading,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                );
-              },
-            ),
+          CrumButton(
+            text: 'Iniciar sesión',
+            onPressed: _handleLogin,
+            isLoading: _isLoading,
           ),
         ],
       ),

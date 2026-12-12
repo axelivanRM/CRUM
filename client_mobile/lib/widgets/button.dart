@@ -1,5 +1,4 @@
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CrumButton extends StatelessWidget {
   const CrumButton({
@@ -21,8 +20,7 @@ class CrumButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final foregroundColor =
-        Theme.of(context).colorScheme.onPrimary;
+    final foregroundColor = Theme.of(context).colorScheme.onPrimary;
 
     return SizedBox(
       width: width,
