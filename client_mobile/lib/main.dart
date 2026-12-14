@@ -1,16 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
-// Importa el provider
 import 'theme/app_theme.dart';
 
 import 'package:crum_mobile/screens/login.dart';
-
-import './screens/manager_emergency.dart';
-
 import 'package:provider/provider.dart';
 
 import './providers/ambulance_provider.dart';
-import './screens/chat_panel.dart';
 
 void main() {
   runApp(

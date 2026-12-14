@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../services/session_service.dart';
-import 'login.dart';
+import 'package:crum_mobile/services/session_service.dart';
+import 'package:crum_mobile/screens/login.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});

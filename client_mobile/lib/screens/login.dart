@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../services/auth_service.dart';
-import '../validators/login_validator.dart';
+import 'package:crum_mobile/services/auth_service.dart';
+import 'package:crum_mobile/validators/login_validator.dart';
 
-import '../widgets/button.dart';
-import '../widgets/logo.dart';
-import '../widgets/text_field.dart';
-import '../widgets/login_background.dart';
+import 'package:crum_mobile/widgets/button.dart';
+import 'package:crum_mobile/widgets/logo.dart';
+import 'package:crum_mobile/widgets/text_field.dart';
+import 'package:crum_mobile/widgets/login_background.dart';
 
 import 'home.dart';
 
