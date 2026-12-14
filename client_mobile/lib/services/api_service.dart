@@ -1,36 +1,67 @@
 import 'dart:convert';
-import 'package:http/http.dart' as http;
-import '../models/ambulance_model.dart';
+import 'dart:io';
 
-class ApiService {
-  // Usa la misma IP que en el Socket
-  final String Url = 'http://192.168.0.30:3000'; 
+import '../config/config.dart';
+import 'session_service.dart';
 
-  Future<AmbulanceModel?> getAmbulanceData(int ambulanceId) async {
-    try {
-      // ⚠️ CAMBIA ESTA RUTA POR LA REAL DE TU BACKEND
-      // Ejemplo: /api/ambulances/$ambulanceId o /ambulances/$ambulanceId
-      final url = Uri.parse('$Url/ambulance/$ambulanceId'); 
-      
-      final response = await http.get(
-        url,
-        headers: {
-          'Content-Type': 'application/json',
-          // Si tu backend pide un token, lo pondrías aquí: 'Authorization': 'Bearer TU_TOKEN'
-        },
+class ApiClient {
+  final HttpClient _client = HttpClient();
+
+  Future<dynamic> request(
+    String method,
+    String path, {
+    Map<String, dynamic>? body,
+    bool authenticated = true,
+  }) async {
+    final uri = Uri.parse('${Config.apiUrl}$path');
+
+    final request = await _client.openUrl(method, uri);
+
+    request.headers.contentType = ContentType.json;
+
+    // Add token to the request headers if authenticated and token exists.
+    if (authenticated && SessionService.token != null) {
+      request.headers.set(
+        HttpHeaders.cookieHeader,
+        'token=${SessionService.token}',
       );
-
-      if (response.statusCode == 200) {
-        // Si el servidor responde OK (200), decodificamos el JSON
-        final jsonData = jsonDecode(response.body);
-        return AmbulanceModel.fromJson(jsonData);
-      } else {
-        print('❌ Error del servidor: ${response.statusCode}');
-        return null;
-      }
-    } catch (e) {
-      print('❌ Error de conexión en API: $e');
-      return null;
     }
+
+    // If the request body is not null, encode it as JSON and write it to the request.
+    if (body != null) {
+      request.write(jsonEncode(body));
+    }
+
+    final response = await request.close();
+
+    final responseBody = await response.transform(utf8.decoder).join();
+
+    dynamic data;
+
+    if (responseBody.isNotEmpty) {
+      try {
+        data = jsonDecode(responseBody);
+      } catch (_) {
+        data = responseBody;
+      }
+    }
+
+    // Error handling: if the response status code indicates an error, throw an HttpException with the appropriate message.
+    if (response.statusCode < 200 || response.statusCode >= 300) {
+      final message = data is Map
+          ? data['message'] ?? 'Error en la solicitud'
+          : 'Error en la solicitud: ${response.statusCode}';
+
+      throw HttpException(message.toString());
+    }
+
+    return data;
+  }
+
+  void dispose() {
+    _client.close();
   }
 }
+
+// Instancia compartida por todos los servicios.
+final apiClient = ApiClient();

@@ -8,7 +8,7 @@ import '../widgets/logo.dart';
 import '../widgets/text_field.dart';
 import '../widgets/login_background.dart';
 
-import 'manager_emergency.dart';
+import 'home.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -35,7 +35,6 @@ class _LoginScreenState extends State<LoginScreen> {
   void dispose() {
     _emailController.dispose();
     _passwordController.dispose();
-    _authService.dispose();
     super.dispose();
   }
 
@@ -76,9 +75,9 @@ class _LoginScreenState extends State<LoginScreen> {
   // ---------------- NAVIGATION ----------------
 
   void _navigateToHome() {
-    // Navigate to the ManagerEmergency screen and replace the current route to prevent going back to the login screen.
+    // Navigate to the Home screen and replace the current route to prevent going back to the login screen.
     Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (context) => const ManagerEmergency()),
+      MaterialPageRoute(builder: (context) => const HomeScreen()),
     );
   }
 
