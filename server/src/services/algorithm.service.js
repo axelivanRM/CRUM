@@ -3,64 +3,63 @@ import h3 from "h3-js";
 import geoFunctions from "../utils/geo-functions.js";
 import ambulances from "../config/ambulances.config.js";
 import handler from "../sockets/handlers/server.handler.js";
-import { waitForResponse } from "../utils/ambulanceResponseExchange.js";
+import { waitForResponse, clearPendingResponses } from "../utils/ambulanceResponseExchange.js";
 
-  function matchAmbulances(requestedAmbulances, availableAmbulances) {
+function matchAmbulances(requestedAmbulances, availableAmbulances) {
+  // Store the requested ambulance types as an array of integers for easier comparison.
+  const requestedAmbulancesTypes = Object.keys(requestedAmbulances.types);
 
-    // Store the requested ambulance types as an array of integers for easier comparison.
-    const requestedAmbulancesTypes = Object.keys(requestedAmbulances.types);
+  // Set numerical rank of ambulance types
+  const ambulanceTypesRank = {
+    TRANSPORT: 1,
+    BASIC: 2,
+    ADVANCED: 3,
+    INTENSIVE: 4,
+  };
 
-    // Set numerical rank of ambulance types
-    const ambulanceTypesRank = {
-      TRANSPORT: 1,
-      BASIC: 2,
-      ADVANCED: 3,
-      INTENSIVE: 4,
-    };
+  // Iterate through the available ambulances and match them to the requested types.
+  for (const ambulance of availableAmbulances) {
+    const currentAmbulanceType = ambulance.ambulanceType;
 
-    // Iterate through the available ambulances and match them to the requested types.
-    for (const ambulance of availableAmbulances) {
-      const currentAmbulanceType = ambulance.ambulanceType;
+    // If the current ambulance type is one of the requested types.
+    if (requestedAmbulancesTypes.includes(currentAmbulanceType)) {
+      // Add the ambulance to the matches list for that type.
+      requestedAmbulances.types[currentAmbulanceType].matches.push(ambulance);
 
-      // If the current ambulance type is one of the requested types.
-      if (requestedAmbulancesTypes.includes(currentAmbulanceType)) {
-        // Add the ambulance to the matches list for that type.
-        requestedAmbulances.types[currentAmbulanceType].matches.push(ambulance);
-
-        // Decrement the pending count for the current ambulance type and the overall pending count if there are still pending ambulances of that type.
-        if (requestedAmbulances.types[currentAmbulanceType].pending > 0) {
-          requestedAmbulances.types[currentAmbulanceType].pending--;
-          requestedAmbulances.pending--;
-        }
-      } else {
-        // Otherwise, find the nearest requested ambulance type to the current ambulance type and add the ambulance to the alternatives list for that nearest type.
-        const nearestAmbulanceType = requestedAmbulancesTypes.reduce(
-          (nearest, type) => {
-            // Calculate the absolute difference between the current ambulance type and the nearest type found so far, and the absolute difference between the current ambulance type and the current type being checked.
-            const currentDifference = Math.abs(
-              ambulanceTypesRank[type] - ambulanceTypesRank[currentAmbulanceType],
-            );
-            const nearestDifference = Math.abs(
-              ambulanceTypesRank[nearest] -
-                ambulanceTypesRank[currentAmbulanceType],
-            );
-
-            // Return the type that is closer to the current ambulance type, or if they are equal, return the one with the lower value.
-            return currentDifference < nearestDifference ||
-              (currentDifference === nearestDifference &&
-                ambulanceTypesRank[type] < ambulanceTypesRank[nearest])
-              ? type
-              : nearest;
-          },
-        );
-
-        // Initialize the alternatives array for the nearest ambulance type if it doesn't exist yet and add the ambulance to the alternatives list for that nearest type.
-        requestedAmbulances.types[nearestAmbulanceType].alternatives.push(
-          ambulance,
-        );
+      // Decrement the pending count for the current ambulance type and the overall pending count if there are still pending ambulances of that type.
+      if (requestedAmbulances.types[currentAmbulanceType].pending > 0) {
+        requestedAmbulances.types[currentAmbulanceType].pending--;
+        requestedAmbulances.pending--;
       }
+    } else {
+      // Otherwise, find the nearest requested ambulance type to the current ambulance type and add the ambulance to the alternatives list for that nearest type.
+      const nearestAmbulanceType = requestedAmbulancesTypes.reduce(
+        (nearest, type) => {
+          // Calculate the absolute difference between the current ambulance type and the nearest type found so far, and the absolute difference between the current ambulance type and the current type being checked.
+          const currentDifference = Math.abs(
+            ambulanceTypesRank[type] - ambulanceTypesRank[currentAmbulanceType],
+          );
+          const nearestDifference = Math.abs(
+            ambulanceTypesRank[nearest] -
+              ambulanceTypesRank[currentAmbulanceType],
+          );
+
+          // Return the type that is closer to the current ambulance type, or if they are equal, return the one with the lower value.
+          return currentDifference < nearestDifference ||
+            (currentDifference === nearestDifference &&
+              ambulanceTypesRank[type] < ambulanceTypesRank[nearest])
+            ? type
+            : nearest;
+        },
+      );
+
+      // Initialize the alternatives array for the nearest ambulance type if it doesn't exist yet and add the ambulance to the alternatives list for that nearest type.
+      requestedAmbulances.types[nearestAmbulanceType].alternatives.push(
+        ambulance,
+      );
     }
   }
+}
 
 export async function algorithm(emergencie) {
   const startTime = Date.now(); // ELIMINAR EN PRODUCCION
@@ -217,15 +216,14 @@ async function manager(emergencie) {
   //execute the function algorithm and obtain its result.
   const candidates = await algorithm(emergencie);
 
-
   const {
     emergencyType,
     description,
     location: { latitude, longitude },
   } = emergencie;
 
-    const emergencyId=1;
-    const idOperator=1;
+  const emergencyId = 1;
+  const idOperator = 2;
   const emergencyData = {
     emergencyId,
     idOperator,
@@ -239,7 +237,6 @@ async function manager(emergencie) {
   //get objetct requests of candidates
   const requests = candidates?.ambulances?.requests ?? [];
 
-
   const rejectedByType = new Map();
 
   // it creates a object with typeAmbulances, matches, alternatives and pending
@@ -247,6 +244,7 @@ async function manager(emergencie) {
   for (const [ambulanceType, data] of Object.entries(types)) {
     const request = requests.find((r) => r.ambulanceType === ambulanceType);
     data.requested = request?.quantity ?? 0;
+    data.assignments = request?.assignments ?? [];
     data.acceptedAmbulances = [];
     data.rejectedAmbulances = [];
   }
@@ -261,53 +259,52 @@ async function manager(emergencie) {
   console.log("-----------------------------------------------");
   //console.log(alternativesByType);
 
+  while (hasPendingWork(types)) {
+    const matchesResults = await Promise.all(
+      Object.entries(types).map(([ambulanceType, data]) =>
+        processType(ambulanceType, data, emergencyData, idOperator),
+      ),
+    );
 
+    const missingByType = {};
+    const seen = new Set();
+    const remainingAmbulances = [];
 
-while(hasPendingWork(types)){
-
-  const matchesResults = await Promise.all(
-    Object.entries(types).map(([ambulanceType, data]) =>
-      processType(ambulanceType, data, emergencyData, idOperator),
-    ),
-  );
-
-  const missingByType = {};
-  const seen = new Set();
-  const remainingAmbulances = [];
-
-  for (const result of matchesResults) {
-    if (result.missingAmbulances > 0) {
-      missingByType[result.ambulanceType] = result.missingAmbulances;
-    }
-
-    if (result.rejectedByOperator?.length) {
-      if (!rejectedByType.has(result.ambulanceType)) {
-        rejectedByType.set(result.ambulanceType, new Map());
+    for (const result of matchesResults) {
+      if (result.missingAmbulances > 0) {
+        missingByType[result.ambulanceType] = result.missingAmbulances;
       }
-      const map = rejectedByType.get(result.ambulanceType);
-      for (const rejected of result.rejectedByOperator) map.set(rejected.id, rejected);
+
+      if (result.rejectedByOperator?.length) {
+        if (!rejectedByType.has(result.ambulanceType)) {
+          rejectedByType.set(result.ambulanceType, new Map());
+        }
+        const map = rejectedByType.get(result.ambulanceType);
+        for (const rejected of result.rejectedByOperator)
+          map.set(rejected.id, rejected);
+      }
+
+      for (const ambulance of result.remainingAmbulances ?? []) {
+        if (seen.has(ambulance.id)) continue; // deduplicar
+        seen.add(ambulance.id);
+        remainingAmbulances.push(ambulance);
+      }
     }
 
-    for (const ambulance of result.remainingAmbulances ?? []) {
-      if (seen.has(ambulance.id)) continue; // deduplicar
-      seen.add(ambulance.id);
-      remainingAmbulances.push(ambulance);
-    }
-  }
-
-  if(Object.keys(missingByType).length === 0 || remainingAmbulances.length === 0 ){
+    if (
+      Object.keys(missingByType).length === 0 ||
+      remainingAmbulances.length === 0
+    ) {
       break;
+    }
+
+    redistribute(missingByType, remainingAmbulances, types, rejectedByType);
   }
 
-  redistribute(missingByType, remainingAmbulances, types, rejectedByType);
-}
+  // cuando revisen para enviar las rechazadas al algorithm, recaben las ambulancias de la
+  //types y las que quedaron en rejectedByType al final del while considerenlas como rechazadas.
 
-
-// cuando revisen para enviar las rechazadas al algorithm, recaben las ambulancias de la 
-//types y las que quedaron en rejectedByType al final del while considerenlas como rechazadas.
-
-
-/*
+  /*
 
   console.log(
     "----------------------Results----------------------------------",
@@ -344,6 +341,8 @@ while(hasPendingWork(types)){
 
   console.dir(types, { depth: null, colors: true });
 
+  clearPendingResponses();
+
   //handler.sendEmergency(matchesId, emergencyData);
 
   /*if (request.pending == candidates.pending) {
@@ -360,6 +359,7 @@ async function processType(ambulanceType, data, emergencyData, idOperator) {
   let missingAmbulances = data.requested ?? 0;
   const matches = [...(data.matches ?? [])];
   const alternatives = [...(data.alternatives ?? [])];
+  const assignments = data.assignments ?? [];
   const remainingAmbulances = [];
   const acceptedAmbulances = [];
   const rejectedAmbulances = [];
@@ -382,6 +382,13 @@ async function processType(ambulanceType, data, emergencyData, idOperator) {
     } else {
       missingAmbulances -= 1;
       acceptedAmbulances.push(matches[i]);
+      const currentAssignmentId = assignments.shift();
+      handler.sendAmbulanceResponse(
+        matches[i],
+        currentAssignmentId,
+        emergencyData.emergencyId,
+        idOperator,
+      );
     }
     matches.splice(i, 1);
   }
@@ -391,6 +398,7 @@ async function processType(ambulanceType, data, emergencyData, idOperator) {
       ambulanceType,
       key: `operator:${idOperator}:${ambulanceType}:${crypto.randomUUID()}`,
       alternatives,
+      assignmentId: assignments[0] || null, 
     };
 
     const operatorReply = await operatorResponse(
@@ -420,6 +428,13 @@ async function processType(ambulanceType, data, emergencyData, idOperator) {
     } else {
       missingAmbulances -= 1;
       acceptedAmbulances.push(operatorReply.response);
+      const currentAssignmentId = assignments.shift();
+      handler.sendAmbulanceResponse(
+        operatorReply.response,
+        currentAssignmentId,
+        emergencyData.emergencyId,
+        idOperator,
+      );
     }
     const idx = alternatives.findIndex(
       (a) => a.id === operatorReply.response.id,
@@ -437,13 +452,13 @@ async function processType(ambulanceType, data, emergencyData, idOperator) {
   data.matches = matches;
   data.alternatives = alternatives;
   data.acceptedAmbulances = [
-  ...(data.acceptedAmbulances ?? []),
-  ...acceptedAmbulances,
-];
-data.rejectedAmbulances = [
-  ...(data.rejectedAmbulances ?? []),
-  ...rejectedAmbulances,
-];
+    ...(data.acceptedAmbulances ?? []),
+    ...acceptedAmbulances,
+  ];
+  data.rejectedAmbulances = [
+    ...(data.rejectedAmbulances ?? []),
+    ...rejectedAmbulances,
+  ];
   //si algo sale mal revisar esta linea de abajo
   data.requested = missingAmbulances;
 
@@ -473,7 +488,12 @@ async function ambulanceResponse(ambulanceId, emergencyData) {
   return getResponse;
 }
 
-function redistribute(missingByType, remainingAmbulances, types, rejectedByType) {
+function redistribute(
+  missingByType,
+  remainingAmbulances,
+  types,
+  rejectedByType,
+) {
   const ambulanceTypesRank = {
     TRANSPORT: 1,
     BASIC: 2,
@@ -523,7 +543,8 @@ function redistribute(missingByType, remainingAmbulances, types, rejectedByType)
       const diff = Math.abs(ambRank - (ambulanceTypesRank[t] ?? Infinity));
       if (
         diff < bestDiff ||
-        (diff === bestDiff && ambulanceTypesRank[t] < ambulanceTypesRank[target])
+        (diff === bestDiff &&
+          ambulanceTypesRank[t] < ambulanceTypesRank[target])
       ) {
         target = t;
         bestDiff = diff;
@@ -541,11 +562,11 @@ function redistribute(missingByType, remainingAmbulances, types, rejectedByType)
 
 function hasPendingWork(types) {
   return Object.values(types).some(
-    (t) => (t.requested ?? 0) > 0 &&
-           ((t.matches?.length ?? 0) > 0 || (t.alternatives?.length ?? 0) > 0)
+    (t) =>
+      (t.requested ?? 0) > 0 &&
+      ((t.matches?.length ?? 0) > 0 || (t.alternatives?.length ?? 0) > 0),
   );
 }
-
 
 const service = { algorithm, manager };
 

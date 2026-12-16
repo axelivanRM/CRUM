@@ -6,3 +6,4 @@ export * from "./tracking";
 export * from "./emergencie";
 export * from "./hospital";
 export * from "./response";
+export * from "./alternatives";

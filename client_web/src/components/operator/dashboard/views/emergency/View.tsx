@@ -6,7 +6,7 @@ import Panel from "@/components/ui/columns/Panel";
 import Columns from "@/components/ui/columns/Columns";
 import AmbulancesPanel from "./panels/AmbulancesPanel";
 import AssignmentPanel from "./panels/AssignmentPanel";
-import { Assignment, Emergencie } from "@/types";
+import { Assignment, Emergencie, Alternatives } from "@/types";
 
 interface ViewProps {
   emergency: Emergencie;

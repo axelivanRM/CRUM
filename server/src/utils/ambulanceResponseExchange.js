@@ -43,4 +43,14 @@ function resolveResponse(id, data) {
   return true;
 }
 
-export { waitForResponse, resolveResponse };
+function clearPendingResponses() {
+  for (const [key, entry] of responseManajer.entries()) {
+    if (entry.timeout) clearTimeout(entry.timeout);
+
+    // Resolver la promesa para que nadie quede colgado esperando
+    entry.resolve?.({ response: null, timeout: true });
+  }
+  responseManajer.clear();
+}
+
+export { waitForResponse, resolveResponse, clearPendingResponses };

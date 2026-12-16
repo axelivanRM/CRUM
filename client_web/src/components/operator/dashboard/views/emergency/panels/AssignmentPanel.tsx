@@ -1,5 +1,6 @@
 import Chat from "./Chat";
 import AssignmentChat from "./components/AssignmentChat";
+import AlternativesPanel from "./AlternativesPanel";
 import Hospitals from "./Hospitals";
 import { Assignment } from "@/types";
 
@@ -13,7 +14,7 @@ export default function AssignmentPanel({ assignment }: AssignmentPanelProps) {
   }
 
   if (assignment.status === "PENDING_APPROVAL") {
-    return <p>Pendiente de aprobación</p>;
+   return <AlternativesPanel assignment={assignment} />;
   }
 
   if (assignment.status === "HOSPITAL_REQUEST") {
