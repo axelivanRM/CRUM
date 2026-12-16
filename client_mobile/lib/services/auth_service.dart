@@ -1,3 +1,5 @@
+import 'package:crum_mobile/models/user.dart';
+
 import 'api_service.dart';
 import 'session_service.dart';
 
@@ -21,7 +23,7 @@ class AuthService {
     // Save session data using SessionService
     SessionService.saveSession(
       token: response['data']['session']['token'].toString(),
-      user: Map<String, dynamic>.from(response['data']['user']),
+      user: User.fromJson(response['data']['user']),
       expiresAt: response['data']['session']['expiresAt'].toString(),
     );
   }

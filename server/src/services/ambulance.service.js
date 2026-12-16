@@ -28,6 +28,26 @@ async function getData(id) {
     },
   };
 
+  const messages = (
+    await query(
+      "SELECT message_id, assignment_id, sender_id, receiver_id, content, received_at, read_at, status FROM messages WHERE assignment_id = $1",
+      [assignment.id],
+    )
+  ).rows;
+  assignment.messages =
+    messages.length > 0
+      ? messages.map((message) => ({
+          id: message.message_id,
+          assignmentId: message.assignment_id,
+          senderId: message.sender_id,
+          receiverId: message.receiver_id,
+          content: message.content,
+          receivedAt: message.received_at,
+          readAt: message.read_at,
+          status: message.status,
+        }))
+      : [];
+
   return assignment;
 }
 
