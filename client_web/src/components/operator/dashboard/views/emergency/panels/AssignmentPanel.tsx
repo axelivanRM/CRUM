@@ -1,4 +1,3 @@
-import Chat from "./Chat";
 import AssignmentChat from "./components/AssignmentChat";
 import AlternativesPanel from "./AlternativesPanel";
 import Hospitals from "./Hospitals";
