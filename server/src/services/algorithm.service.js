@@ -222,7 +222,7 @@ async function manager(emergencie) {
     location: { latitude, longitude },
   } = emergencie;
 
-  const emergencyId = 1;
+  const emergencyId = 4;
   const idOperator = 2;
   const emergencyData = {
     emergencyId,
