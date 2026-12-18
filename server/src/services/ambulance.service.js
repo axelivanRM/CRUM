@@ -30,7 +30,7 @@ async function getData(id) {
 
   const messages = (
     await query(
-      "SELECT message_id, assignment_id, sender_id, receiver_id, content, received_at, read_at, status FROM messages WHERE assignment_id = $1",
+      "SELECT message_id, assignment_id, sender_id, receiver_id, content, sent_at, received_at, read_at, status FROM messages WHERE assignment_id = $1",
       [assignment.id],
     )
   ).rows;
@@ -42,6 +42,7 @@ async function getData(id) {
           senderId: message.sender_id,
           receiverId: message.receiver_id,
           content: message.content,
+          sentAt: message.sent_at,
           receivedAt: message.received_at,
           readAt: message.read_at,
           status: message.status,

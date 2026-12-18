@@ -1,7 +1,7 @@
 import '../models/ambulance.dart';
 import 'api_service.dart';
 
-class AmbulanceService {
+class AssignmentService {
   Future<Ambulance> getAmbulanceData() async {
     final response = await apiClient.request('GET', '/ambulance/data');
 
@@ -15,6 +15,6 @@ class AmbulanceService {
       );
     }
 
-    return Ambulance.fromJson(Map<String, dynamic>.from(response['data']));
+    return Ambulance.fromJson(response['data']);
   }
 }

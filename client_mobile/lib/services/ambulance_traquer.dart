@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'package:provider/provider.dart';
 import 'sockets/socket_service.dart';
 import '../providers/ambulance_provider.dart';
 

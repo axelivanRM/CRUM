@@ -4,6 +4,7 @@ class Message {
   final int senderId;
   final int receiverId;
   final String content;
+  final DateTime? sentAt;
   final DateTime? receivedAt;
   final DateTime? readAt;
   final String status;
@@ -14,6 +15,7 @@ class Message {
     required this.senderId,
     required this.receiverId,
     required this.content,
+    this.sentAt,
     this.receivedAt,
     this.readAt,
     required this.status,

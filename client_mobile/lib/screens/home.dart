@@ -3,7 +3,7 @@ import 'package:crum_mobile/models/message.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../models/ambulance.dart';
-import '../services/ambulance_service.dart';
+import '../services/assignment_service.dart';
 import '../services/session_service.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -15,7 +15,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   // Services
-  final _ambulanceService = AmbulanceService();
+  final _assignmentService = AssignmentService();
 
   // API data
   late Future<Ambulance> _ambulanceFuture;
@@ -31,7 +31,7 @@ class _HomeScreenState extends State<HomeScreen> {
   // ---------------- API ----------------
 
   void _loadAmbulanceData() {
-    _ambulanceFuture = _ambulanceService.getAmbulanceData();
+    _ambulanceFuture = _assignmentService.getAmbulanceData();
   }
 
   Future<void> _refreshData() async {

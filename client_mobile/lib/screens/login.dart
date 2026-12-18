@@ -1,3 +1,4 @@
+import 'package:crum_mobile/screens/ambulance.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:crum_mobile/services/auth_service.dart';
@@ -7,8 +8,6 @@ import 'package:crum_mobile/widgets/button.dart';
 import 'package:crum_mobile/widgets/logo.dart';
 import 'package:crum_mobile/widgets/text_field.dart';
 import 'package:crum_mobile/widgets/login_background.dart';
-
-import 'home.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -77,7 +76,7 @@ class _LoginScreenState extends State<LoginScreen> {
   void _navigateToHome() {
     // Navigate to the Home screen and replace the current route to prevent going back to the login screen.
     Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (context) => const HomeScreen()),
+      MaterialPageRoute(builder: (context) => const AmbulanceScreen()),
     );
   }
 
