@@ -1,7 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'theme/app_theme.dart';
-
 import 'package:crum_mobile/screens/login.dart';
 import 'package:provider/provider.dart';
 
@@ -23,7 +21,7 @@ class MainApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      theme: AppTheme.light,
+      debugShowCheckedModeBanner: false,
       //home: Scaffold(body: Center(child: Text('Hello World!'))),
       //home: RequestExample(), // Ejemplo de solicitud HTTP,
       home: LoginScreen(),

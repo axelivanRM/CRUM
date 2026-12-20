@@ -9,7 +9,7 @@ class AmbulanceHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Header(
-      subtitle: SessionService.user?.id.toString() ?? 'Sin ambulancia',
+      subtitle: 'Ambulancia ${SessionService.user?.id.toString() ?? 'N/A'}',
     );
   }
 }

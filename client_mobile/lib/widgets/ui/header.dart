@@ -1,3 +1,4 @@
+import 'package:crum_mobile/theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../logo.dart';
@@ -9,22 +10,19 @@ class Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        // 1. Usamos el widget de tu compañero
-        const CrumLogo(
-          width: 120,
-        ), // Ajusta el width si lo quieres más grande o pequeño
-        // 2. El texto del ID de la ambulancia
-        Text(
-          subtitle,
-          style: const TextStyle(
-            fontSize: 14,
-            color: Colors.grey,
-            fontWeight: FontWeight.w500,
-          ),
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        boxShadow: AppTheme.shadow,
+      ),
+      child: SafeArea(
+        child: Column(
+          children: [
+            const CrumLogo(width: 140),
+            Text(subtitle, style: AppTheme.subtitle),
+          ],
         ),
-      ],
+      ),
     );
   }
 }

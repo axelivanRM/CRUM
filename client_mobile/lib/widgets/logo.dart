@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 class CrumLogo extends StatelessWidget {
@@ -19,17 +18,6 @@ class CrumLogo extends StatelessWidget {
         'assets/images/logo_crum.png',
         width: width,
         fit: BoxFit.contain,
-        semanticLabel: 'CRUM',
-        errorBuilder: (context, error, stackTrace) {
-          return Text(
-            'CRUM',
-            style: TextStyle(
-              color: Theme.of(context).colorScheme.primary,
-              fontSize: width * 0.22,
-              fontWeight: FontWeight.w800,
-            ),
-          );
-        },
       ),
     );
   }

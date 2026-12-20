@@ -1,59 +1,42 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/widgets.dart';
 
 abstract final class AppTheme {
-  static ThemeData get light {
-    return ThemeData(
-      useMaterial3: true,
+  // ---------------- COLORS ----------------
+  static const primary = Color(0xFF6750A4);
+  static const primaryForeground = Color(0xFFFDFCFC);
 
-      // Colores globales
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: const Color(0xFF6750A4),
-        brightness: Brightness.light,
-      ),
+  static const secondary = Color(0xFFd4CCE4);
+  static const secondaryForeground = Color(0xFF1E1E1E);
 
-      scaffoldBackgroundColor: const Color(0xFFF7F7F7),
+  static const tertiary = Color(0xFFE9EBED);
+  static const tertiaryForeground = Color(0xFF1E1E1E);
 
-      // Tipografía global
-      fontFamily: 'Roboto',
+  static const background = Color(0xFFF8F8F8);
+  static const backgroundForeground = Color(0xFFD9D9D9);
 
-      // Estilo predeterminado de los botones
-      elevatedButtonTheme: ElevatedButtonThemeData(
-        style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFF6750A4),
-          foregroundColor: Colors.white,
-          elevation: 3,
-          minimumSize: const Size(double.infinity, 48),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(24),
-          ),
-          textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
-        ),
-      ),
+  static const cardBackground = Color(0xFFFDFCFC);
+  static const cardForeground = Color(0xFF1E1E1E);
 
-      // Estilo predeterminado de los campos de texto
-      inputDecorationTheme: InputDecorationTheme(
-        hintStyle: const TextStyle(color: Color(0xFF888888), fontSize: 14),
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 18,
-          vertical: 15,
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(24),
-          borderSide: const BorderSide(color: Color(0xFF929292)),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(24),
-          borderSide: const BorderSide(color: Color(0xFF6750A4), width: 1.5),
-        ),
-      ),
+  static const success = Color(0xFF16A34A);
+  static const warning = Color(0xFFF59E0B);
+  static const error = Color(0xFFDC2626);
 
-      // Estilo de las barras superiores
-      appBarTheme: const AppBarTheme(
-        backgroundColor: Color(0xFFF7F7F7),
-        foregroundColor: Color(0xFF222222),
-        elevation: 0,
-        centerTitle: true,
-      ),
-    );
-  }
+  // ---------------- TEXT ----------------
+  static const subtitle = TextStyle(
+    fontSize: 16,
+    color: Color(0xFF888888),
+    fontWeight: FontWeight.w800,
+  );
+
+  // ---------------- SHADOWS ----------------
+  static final shadow = [
+    BoxShadow(color: Color(0x15000000), offset: Offset(0, 4), blurRadius: 8),
+  ];
+  static final shadowTop = [
+    BoxShadow(color: Color(0x15000000), offset: Offset(0, -4), blurRadius: 8),
+  ];
+
+  // ---------------- BORDER RADIUS ----------------
+  static const radiusLg = Radius.circular(36);
+  static const radiusFull = Radius.circular(999);
 }

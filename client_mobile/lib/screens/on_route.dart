@@ -4,7 +4,7 @@ import 'package:provider/provider.dart';
 import '../providers/ambulance_provider.dart';
 import '../widgets/ui/header.dart';
 import '../widgets/sections/on_route/emergency_state.dart';
-import '../widgets/ui/slider.dart';
+import '../widgets/ui/draggable_panel.dart';
 import '../widgets/sections/on_route/interactive_chat.dart';
 import '../services/sockets/socket_service.dart';
 
