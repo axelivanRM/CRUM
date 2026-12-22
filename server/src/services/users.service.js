@@ -173,11 +173,172 @@ async function registerAdmin({ username, password }) {
   }
 }
 
+async function getUsers({ idUser, role, search } = {}) {
+  const conditions = [];
+  const values = [];
+  let idx = 1;
+
+  if (idUser) {
+    conditions.push(`u.user_id = $${idx++}`);
+    values.push(idUser);
+  }
+
+  if (role) {
+    conditions.push(`u.role = $${idx++}`);
+    values.push(role);
+  }
+
+  if (search) {
+    // Busca el mismo texto en username, full_name o license_plate
+    conditions.push(`(
+      u.username ILIKE $${idx}
+      OR o.full_name ILIKE $${idx}
+      OR a.license_plate ILIKE $${idx}
+    )`);
+    values.push(`%${search}%`);
+    idx++;
+  }
+
+  const where =
+    conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
+
+  const text = `
+    SELECT
+      u.user_id,
+      u.username,
+      u.role,
+      u.totp_enabled,
+      u.created_at,
+      a.license_plate,
+      a.ambulance_type,
+      a.operational_base,
+      o.full_name,
+      o.headquarters
+    FROM users u
+    LEFT JOIN ambulances a ON a.ambulance_id = u.user_id
+    LEFT JOIN operators o ON o.operator_id = u.user_id
+    ${where}
+    ORDER BY u.user_id ASC
+  `;
+
+  try {
+    const result = await query(text, values);
+    return { success: true, users: result.rows };
+  } catch (error) {
+    console.error("getUsers error:", error);
+    return { success: false, message: "Error fetching users" };
+  }
+}
+
+async function deleteUser(userId) {
+  console.log(userId);
+  const text = `DELETE FROM users WHERE user_id = $1 RETURNING user_id, username, role`;
+  const params = [userId];
+
+  try {
+    const result = await query(text, params);
+    return { success: true, user: result.rows };
+  } catch (error) {
+    console.error("deleteUser error:", error);
+    return { success: false, message: "Error delete user" };
+  }
+}
+
+
+async function updateUser(id, data) {
+  try {
+    return await withTransaction(async (client) => {
+
+      const userFields = [];
+      const userValues = [];
+      let idx = 1;
+
+      if (data.username) {
+        userFields.push(`username = $${idx++}`);
+        userValues.push(data.username);
+      }
+      if (data.password) {
+        const hashed = await applyHash(data.password);
+        userFields.push(`password = $${idx++}`);
+        userValues.push(hashed);
+      }
+
+      if (userFields.length > 0) {
+        userValues.push(id);
+        await client.query(
+          `UPDATE users SET ${userFields.join(", ")} WHERE user_id = $${idx}`,
+          userValues,
+        );
+      }
+
+      // 2. Actualizar tabla ambulances (si aplica)
+      const ambulanceFields = [];
+      const ambulanceValues = [];
+      let ambulanceidx = 1;
+      if (data.license_plate) {
+        ambulanceFields.push(`license_plate = $${ambulanceidx++}`);
+        ambulanceValues.push(data.license_plate);
+      }
+      if (data.ambulance_type) {
+        ambulanceFields.push(`ambulance_type = $${ambulanceidx++}`);
+        ambulanceValues.push(data.ambulance_type);
+      }
+      if (data.operational_base) {
+        ambulanceFields.push(`operational_base = $${ambulanceidx++}`);
+        ambulanceValues.push(data.operational_base);
+      }
+      if (ambulanceFields.length > 0) {
+        ambulanceValues.push(id);
+        await client.query(
+          `UPDATE ambulances SET ${ambulanceFields.join(", ")} WHERE ambulance_id = $${ambulanceidx}`,
+          ambulanceValues,
+        );
+      }
+
+      // 3. Actualizar tabla operators (si aplica)
+      const operatorFields = [];
+      const operatorValues = [];
+      let operatoridx = 1;
+      if (data.full_name) {
+        operatorFields.push(`full_name = $${operatoridx++}`);
+        operatorValues.push(data.full_name);
+      }
+      if (data.headquarters) {
+        operatorFields.push(`headquarters = $${operatoridx++}`);
+        operatorValues.push(data.headquarters);
+      }
+      if (operatorFields.length > 0) {
+        operatorValues.push(id);
+        await client.query(
+          `UPDATE operators SET ${operatorFields.join(", ")} WHERE operator_id = $${operatoridx}`,
+          operatorValues,
+        );
+      }
+
+      // 4. Devolver usuario actualizado
+      const updated = await client.query(
+        `SELECT user_id, username, role FROM users WHERE user_id = $1`,
+        [id],
+      );
+      return { success: true, user: updated.rows[0] };
+    });
+  } catch (error) {
+    console.error("updateUser error:", error);
+    return { success: false, message: "Error updating user" };
+  }
+}
+
+
+
 const service = {
   userExists,
   registerOperator,
   registerAmbulance,
   registerAdmin,
+  getUsers,
+  deleteUser,
+  updateUser
 };
+
 
 export default service;
