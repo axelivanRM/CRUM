@@ -1,17 +1,16 @@
 import 'package:crum_mobile/theme/app_theme.dart';
 import 'package:flutter/widgets.dart';
 
-class DraggablePanel extends StatefulWidget {
+class Panel extends StatefulWidget {
   final Widget child;
 
-  // Alturas relativas al espacio disponible (0.0 - 1.0).
   final List<double> snapPoints;
 
   final double initialSnapPoint;
   final Duration animationDuration;
   final ValueChanged<double>? onSnap;
 
-  const DraggablePanel({
+  const Panel({
     super.key,
     required this.child,
     required this.snapPoints,
@@ -22,10 +21,10 @@ class DraggablePanel extends StatefulWidget {
        assert(initialSnapPoint >= 0 && initialSnapPoint <= 1);
 
   @override
-  State<DraggablePanel> createState() => _DraggablePanelState();
+  State<Panel> createState() => _PanelState();
 }
 
-class _DraggablePanelState extends State<DraggablePanel> {
+class _PanelState extends State<Panel> {
   late double currentHeight;
   double availableHeight = 0;
 

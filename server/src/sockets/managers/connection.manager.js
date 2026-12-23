@@ -12,8 +12,8 @@ function register(socket) {
   // Individual room for the user
   socket.join(`user:${id}`);
 
-  // Role-based room for the user (excluding role 3, admin)
-  if (role != 3) {
+  // Role-based room for the user (excluding role "ADMIN")
+  if (role != "ADMIN") {
     socket.join(`role:${role}`);
   }
 

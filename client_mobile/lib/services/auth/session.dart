@@ -1,6 +1,6 @@
 import 'package:crum_mobile/models/user.dart';
 
-class SessionService {
+class Session {
   static String? _token;
   static User? _user;
   static DateTime? _expiresAt;

@@ -7,9 +7,9 @@ class Message {
   final DateTime? sentAt;
   final DateTime? receivedAt;
   final DateTime? readAt;
-  final String status;
+  String status;
 
-  const Message({
+  Message({
     required this.id,
     required this.assignmentId,
     required this.senderId,

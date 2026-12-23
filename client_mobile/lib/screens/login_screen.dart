@@ -1,13 +1,15 @@
-import 'package:crum_mobile/screens/ambulance.dart';
+import 'package:crum_mobile/screens/ambulance_screen.dart';
+import 'package:crum_mobile/services/sockets/socket_provider.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:crum_mobile/services/auth_service.dart';
+import 'package:crum_mobile/services/auth/auth.dart';
 import 'package:crum_mobile/validators/login_validator.dart';
 
 import 'package:crum_mobile/widgets/button.dart';
 import 'package:crum_mobile/widgets/logo.dart';
 import 'package:crum_mobile/widgets/text_field.dart';
 import 'package:crum_mobile/widgets/login_background.dart';
+import 'package:provider/provider.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -18,7 +20,7 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   // Services
-  final _authService = AuthService();
+  final _auth = Auth();
 
   // Form controllers
   final _formKey = GlobalKey<FormState>();
@@ -51,10 +53,7 @@ class _LoginScreenState extends State<LoginScreen> {
     setState(() => _isLoading = true);
 
     try {
-      await _authService.login(
-        _emailController.text.trim(),
-        _passwordController.text,
-      );
+      await _auth.login(_emailController.text.trim(), _passwordController.text);
 
       // Navigate to the home screen if the widget is still mounted
       if (!mounted) return;
@@ -76,7 +75,7 @@ class _LoginScreenState extends State<LoginScreen> {
   void _navigateToHome() {
     // Navigate to the Home screen and replace the current route to prevent going back to the login screen.
     Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (context) => const AmbulanceScreen()),
+      MaterialPageRoute(builder: (_) => const AmbulanceScreen()),
     );
   }
 

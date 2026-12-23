@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/ambulance.dart';
 import '../services/assignment_service.dart';
-import '../services/session_service.dart';
+import '../services/auth/session.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -133,13 +133,13 @@ class _HomeScreenState extends State<HomeScreen> {
           _buildInfoCard([
             _buildInfoTile(
               'Usuario',
-              SessionService.user?.username ?? '-',
+              Session.user?.username ?? '-',
               Icons.person_outline,
             ),
 
             _buildInfoTile(
               'Rol',
-              SessionService.user?.role ?? '-',
+              Session.user?.role ?? '-',
               Icons.badge_outlined,
             ),
           ]),
@@ -163,14 +163,14 @@ class _HomeScreenState extends State<HomeScreen> {
             const SizedBox(height: 12),
 
             Text(
-              SessionService.user?.username ?? 'Usuario',
+              Session.user?.username ?? 'Usuario',
               style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
 
             const SizedBox(height: 6),
 
             Text(
-              SessionService.user?.role ?? 'Sin rol',
+              Session.user?.role ?? 'Sin rol',
               style: const TextStyle(color: Colors.grey),
             ),
           ],

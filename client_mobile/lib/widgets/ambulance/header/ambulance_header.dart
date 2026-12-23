@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../services/session_service.dart';
+import '../../../services/auth/session.dart';
 import '../../ui/header.dart';
 
 class AmbulanceHeader extends StatelessWidget {
@@ -9,7 +9,7 @@ class AmbulanceHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Header(
-      subtitle: 'Ambulancia ${SessionService.user?.id.toString() ?? 'N/A'}',
+      subtitle: 'Ambulancia ${Session.user?.id.toString() ?? 'N/A'}',
     );
   }
 }

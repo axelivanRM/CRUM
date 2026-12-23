@@ -1,10 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
 
-import '../config/config.dart';
-import 'session_service.dart';
+import 'package:crum_mobile/config/config.dart';
+import 'package:crum_mobile/services/auth/session.dart';
 
-class ApiClient {
+class Client {
   final HttpClient _client = HttpClient();
 
   Future<dynamic> request(
@@ -20,11 +20,8 @@ class ApiClient {
     request.headers.contentType = ContentType.json;
 
     // Add token to the request headers if authenticated and token exists.
-    if (authenticated && SessionService.token != null) {
-      request.headers.set(
-        HttpHeaders.cookieHeader,
-        'token=${SessionService.token}',
-      );
+    if (authenticated && Session.token != null) {
+      request.headers.set(HttpHeaders.cookieHeader, 'token=${Session.token}');
     }
 
     // If the request body is not null, encode it as JSON and write it to the request.
@@ -63,5 +60,4 @@ class ApiClient {
   }
 }
 
-// Instancia compartida por todos los servicios.
-final apiClient = ApiClient();
+final client = Client();

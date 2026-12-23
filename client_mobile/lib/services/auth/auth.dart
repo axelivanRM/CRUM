@@ -1,11 +1,11 @@
 import 'package:crum_mobile/models/user.dart';
 
-import 'api_service.dart';
-import 'session_service.dart';
+import '../api/client.dart';
+import 'session.dart';
 
-class AuthService {
+class Auth {
   Future<void> login(String username, String password) async {
-    final response = await apiClient.request(
+    final response = await client.request(
       'POST',
       '/auth/login',
       body: {'username': username, 'password': password},
@@ -21,7 +21,7 @@ class AuthService {
     }
 
     // Save session data using SessionService
-    SessionService.saveSession(
+    Session.saveSession(
       token: response['data']['session']['token'].toString(),
       user: User.fromJson(response['data']['user']),
       expiresAt: response['data']['session']['expiresAt'].toString(),
@@ -29,6 +29,6 @@ class AuthService {
   }
 
   void logout() {
-    SessionService.clearSession();
+    Session.clearSession();
   }
 }

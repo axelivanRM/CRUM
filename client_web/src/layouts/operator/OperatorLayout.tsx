@@ -1,4 +1,4 @@
-import SocketProvider from "@/lib/sockets/SocketProvider";
+import SocketProvider from "@/services/sockets/SocketProvider";
 import { DashboardContextProvider } from "@/contexts/operator/DashboardContext";
 import styles from "./OperatorLayout.module.css";
 

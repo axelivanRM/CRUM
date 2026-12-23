@@ -12,7 +12,7 @@ async function getData(id) {
     return null;
   }
 
-  const assignment = {
+  const activeAssignment = {
     id: result.assignment_id,
     assignedAt: result.assigned_at,
     status: result.status,
@@ -31,10 +31,10 @@ async function getData(id) {
   const messages = (
     await query(
       "SELECT message_id, assignment_id, sender_id, receiver_id, content, sent_at, received_at, read_at, status FROM messages WHERE assignment_id = $1",
-      [assignment.id],
+      [activeAssignment.id],
     )
   ).rows;
-  assignment.messages =
+  activeAssignment.messages =
     messages.length > 0
       ? messages.map((message) => ({
           id: message.message_id,
@@ -49,7 +49,9 @@ async function getData(id) {
         }))
       : [];
 
-  return assignment;
+  return {
+    activeAssignment,
+  };
 }
 
 const service = {

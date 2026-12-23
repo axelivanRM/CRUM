@@ -1,18 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:crum_mobile/screens/login.dart';
-import 'package:provider/provider.dart';
-
-import './providers/ambulance_provider.dart';
+import 'package:crum_mobile/screens/login_screen.dart';
 
 void main() {
-  runApp(
-    ChangeNotifierProvider(
-      // <-- Envolvemos toda la app
-      create: (context) => AmbulanceProvider(),
-      child: const MainApp(),
-    ),
-  );
+  runApp(const MainApp());
 }
 
 class MainApp extends StatelessWidget {
@@ -20,13 +11,6 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      //home: Scaffold(body: Center(child: Text('Hello World!'))),
-      //home: RequestExample(), // Ejemplo de solicitud HTTP,
-      home: LoginScreen(),
-
-      //const ManagerEmergency(),
-    );
+    return MaterialApp(debugShowCheckedModeBanner: false, home: LoginScreen());
   }
 }

@@ -1,4 +1,3 @@
-import 'package:provider/provider.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 import '../../providers/ambulance_provider.dart';
 import 'dart:async';

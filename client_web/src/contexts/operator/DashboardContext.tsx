@@ -14,7 +14,7 @@ import {
   fetchHospitals,
   newTracking as createTracking,
 } from "./functions";
-import { socket } from "@/lib/sockets/socket";
+import { socket } from "@/services/sockets/socket";
 
 // Tipos
 interface DashboardContextType {
