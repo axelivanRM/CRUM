@@ -23,14 +23,25 @@ class Panel extends StatefulWidget {
        assert(initialSnapPoint >= 0 && initialSnapPoint <= 1);
 
   @override
-  State<Panel> createState() => _PanelState();
+  State<Panel> createState() => PanelState();
 }
 
-class _PanelState extends State<Panel> {
+class PanelState extends State<Panel> {
   late double currentHeight;
   double availableHeight = 0;
 
   bool isDragging = false;
+
+  void animateTo(double snapPoint) {
+    final target = _nearestSnapPoint(snapPoint);
+
+    setState(() {
+      isDragging = false;
+      currentHeight = target;
+    });
+
+    widget.onSnap?.call(target);
+  }
 
   @override
   void initState() {

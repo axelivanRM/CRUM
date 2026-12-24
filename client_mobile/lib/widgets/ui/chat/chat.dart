@@ -25,6 +25,11 @@ class Chat extends StatefulWidget {
   final Future<void> Function(String content) onSendMessage;
   final VoidCallback? onDictate;
 
+  final VoidCallback? onExpanded;
+  final VoidCallback? onCollapsed;
+
+  final bool expanded;
+
   const Chat({
     super.key,
     required this.senderId,
@@ -34,13 +39,16 @@ class Chat extends StatefulWidget {
     this.context,
     this.unreadCount = 0,
     this.onDictate,
+    this.onExpanded,
+    this.onCollapsed,
+    this.expanded = false,
   });
 
   @override
-  State<Chat> createState() => _ChatState();
+  State<Chat> createState() => ChatState();
 }
 
-class _ChatState extends State<Chat> {
+class ChatState extends State<Chat> {
   bool isExpanded = false;
   bool isLoading = false;
 
@@ -68,16 +76,43 @@ class _ChatState extends State<Chat> {
   }
 
   @override
+  void initState() {
+    super.initState();
+    isExpanded = widget.expanded;
+  }
+
+  @override
+  void didUpdateWidget(covariant Chat oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    if (oldWidget.expanded != widget.expanded) {
+      isExpanded = widget.expanded;
+    }
+  }
+
+  @override
   void dispose() {
     controller.dispose();
     scrollController.dispose();
     super.dispose();
   }
 
-  void toggleExpanded() {
+  void updateExpanded(bool value) {
+    if (isExpanded == value) return;
+
     setState(() {
-      isExpanded = !isExpanded;
+      isExpanded = value;
     });
+
+    if (value) {
+      widget.onExpanded?.call();
+    } else {
+      widget.onCollapsed?.call();
+    }
+  }
+
+  void toggleExpanded() {
+    updateExpanded(!isExpanded);
   }
 
   void setContent(String value) {
