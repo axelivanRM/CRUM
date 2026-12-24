@@ -271,7 +271,7 @@ export default function UserPanel() {
               setFormErrors({});
             }}
             onDelete={(user) => handleDelete(user.user_id, user.username)}
-            emptyMessage="Cargando usuarios ..."
+            emptyMessage="No hay usuarios para mostrar."
             footerText={`Mostrando ${users.length} usuarios`}
           />
         </div>

@@ -147,7 +147,7 @@ export default function AssignmentPanel() {
           columns={columns}
           rows={assignments}
           rowKey={(assignment) => assignment.id}
-          emptyMessage="Cargando asignaciones ..."
+          emptyMessage="No hay asignaciones para mostrar."
           footerText={`Mostrando ${assignments.length} asignaciones`}
         />
       </div>

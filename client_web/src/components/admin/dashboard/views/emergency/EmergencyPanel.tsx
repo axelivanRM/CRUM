@@ -148,7 +148,7 @@ export default function EmergencyPanel() {
           columns={columns}
           rows={emergencies}
           rowKey={(emergency) => emergency.id}
-          emptyMessage="Cargando emergencias ..."
+          emptyMessage="No hay emergencias para mostrar."
           footerText={`Mostrando ${emergencies.length} emergencias`}
         />
       </div>

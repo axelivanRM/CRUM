@@ -149,7 +149,7 @@ export default function HospitalPanel() {
             setFormErrors({});
           }}
           onDelete={(hospital) => handleDelete(hospital)}
-          emptyMessage="Cargando hospitales ..."
+          emptyMessage="No hay hospitales para mostrar."
           footerText={`Mostrando ${hospitals.length} hospitales`}
         />
       </div>

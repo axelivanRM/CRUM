@@ -28,33 +28,6 @@ async function getHospitals(search) {
     )
   ).rows;
 
-  for (const hospital of hospitals) {
-    if (
-      !hospital.adress &&
-      hospital.latitude != null &&
-      hospital.longitude != null
-    ) {
-      try {
-        const address = await geoCode.reverseGeocode(
-          hospital.latitude,
-          hospital.longitude,
-        );
-        if (address) {
-          await query(
-            `UPDATE hospitals SET address = $1 WHERE hospital_id = $2`,
-            [address, hospital.id],
-          );
-        }
-        hospital.address = address;
-      } catch (error) {
-        console.error(
-          `Error geocodificando hospital ${hospital.id}:`,
-          error.message,
-        );
-      }
-    }
-  }
-
   return hospitals.map((hospital) => ({
     id: hospital.id,
     name: hospital.name,
