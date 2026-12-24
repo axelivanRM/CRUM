@@ -1,12 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+
 import '../providers/ambulance_provider.dart';
-import '../widgets/ui/app_header.dart';
+import '../widgets/ui/header/header.dart';
 import '../widgets/sections/on_route/emergency_state.dart';
-import '../widgets/ui/slider.dart';
 import '../widgets/sections/on_route/interactive_chat.dart';
 import '../services/sockets/socket_service.dart';
-
 
 class OnRoute extends StatelessWidget {
   const OnRoute({super.key});
@@ -14,7 +13,7 @@ class OnRoute extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<AmbulanceProvider>(context);
-    final SocketService _socketService = SocketService(); 
+    final SocketService _socketService = SocketService();
 
     if (!provider.isOnRoute) {
       return const Scaffold(
@@ -33,7 +32,7 @@ class OnRoute extends StatelessWidget {
             child: Column(
               children: [
                 const SizedBox(height: 16),
-                const AppHeader(ambulanceId: 'yue67tw'),
+                const Header(subtitle: ''),
                 const SizedBox(height: 16),
                 Expanded(
                   child: Container(
@@ -42,13 +41,11 @@ class OnRoute extends StatelessWidget {
                       color: Colors.grey.shade300,
                       borderRadius: BorderRadius.circular(20),
                     ),
-                    child: const Center(
-                      child: Text('El mapa irá aquí pronto'),
-                    ),
+                    child: const Center(child: Text('El mapa irá aquí pronto')),
                   ),
                 ),
                 // Este espacio es para que el slider no tape el mapa por completo
-                const SizedBox(height: 250), 
+                const SizedBox(height: 250),
               ],
             ),
           ),
@@ -62,7 +59,7 @@ class OnRoute extends StatelessWidget {
             right: 0,
             child: SafeArea(
               top: false, // Solo nos importa el área de abajo
-              child: SliderCard(
+              child: Container(
                 child: Padding(
                   padding: const EdgeInsets.all(16.0),
                   child: Column(
@@ -74,17 +71,22 @@ class OnRoute extends StatelessWidget {
                         subtitle: '',
                       ),
                       const SizedBox(height: 12),
-                      InteractiveChat(
-                        unreadMessages: 2,
-                      ),
+                      InteractiveChat(unreadMessages: 2),
                       const SizedBox(height: 12),
                       SizedBox(
                         width: double.infinity,
                         height: 50,
                         child: ElevatedButton(
                           onPressed: () {
-                              final currentProvider = Provider.of<AmbulanceProvider>(context, listen: false);
-                              _socketService.alertOperator(provider: currentProvider, action: 'ARRIVED');
+                            final currentProvider =
+                                Provider.of<AmbulanceProvider>(
+                                  context,
+                                  listen: false,
+                                );
+                            _socketService.alertOperator(
+                              provider: currentProvider,
+                              action: 'ARRIVED',
+                            );
 
                             // Lógica de finalizar
                           },
@@ -96,7 +98,11 @@ class OnRoute extends StatelessWidget {
                           ),
                           child: const Text(
                             'Llegué',
-                            style: TextStyle(fontSize: 16, color: Colors.white, fontWeight: FontWeight.bold),
+                            style: TextStyle(
+                              fontSize: 16,
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ),
                       ),

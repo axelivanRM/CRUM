@@ -3,6 +3,9 @@
         android:label="crum_mobile"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="AIzaSyB4r9rej1rMUvK2vjzdWR_mWTVB6o3LqZ0" />
         <activity
             android:name=".MainActivity"
             android:exported="true"

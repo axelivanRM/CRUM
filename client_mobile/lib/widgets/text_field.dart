@@ -1,5 +1,4 @@
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CrumTextField extends StatefulWidget {
   const CrumTextField({
@@ -55,16 +54,10 @@ class _CrumTextFieldState extends State<CrumTextField> {
       textInputAction: widget.textInputAction,
       autocorrect: false,
       enableSuggestions: !widget.obscureText,
-      style: TextStyle(
-        color: colors.onSurface,
-        fontSize: 14,
-      ),
+      style: TextStyle(color: colors.onSurface, fontSize: 14),
       decoration: InputDecoration(
         hintText: widget.hintText,
-        prefixIcon: Icon(
-          widget.prefixIcon,
-          size: 21,
-        ),
+        prefixIcon: Icon(widget.prefixIcon, size: 21),
         suffixIcon: widget.obscureText
             ? IconButton(
                 tooltip: _obscured

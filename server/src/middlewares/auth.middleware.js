@@ -38,9 +38,23 @@ function operator(req, res, next) {
   next();
 }
 
+function ambulance(req, res, next) {
+  const role = req.user.role;
+
+  if (role !== "AMBULANCE") {
+    return res.status(403).json({
+      success: false,
+      message: "Acceso solo a ambulancias.",
+    });
+  }
+
+  next();
+}
+
 const middleware = {
   authenticateSession,
   operator,
+  ambulance,
 };
 
 export default middleware;

@@ -1,9 +1,13 @@
-import controller from "../controllers/ambulance.controller.js";
 import { Router } from "express";
+import auth from "../middlewares/auth.middleware.js";
+import controller from "../controllers/ambulance.controller.js";
 
 const router = Router();
 
-router.get("/:ambulanceId", controller.getAmbulanceById);
+// Middleware
+router.use("/", auth.ambulance);
+
+// Routes
+router.get("/data", controller.getData);
 
 export default router;
-

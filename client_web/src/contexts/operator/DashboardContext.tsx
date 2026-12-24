@@ -23,7 +23,7 @@ import {
   getAlternativesForAssignment,
   removeAlternatives as removeAlternativesFromQueue,
 } from "./functions";
-import { socket } from "@/lib/sockets/socket";
+import { socket } from "@/services/sockets/socket";
 
 // Tipos
 interface DashboardContextType {

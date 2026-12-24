@@ -41,7 +41,7 @@ app.use("/emergencies", auth.authenticateSession, emergenciesRoutes);
 app.use("/operator", auth.authenticateSession, operatorRoutes);
 app.use("/tracking", auth.authenticateSession, trackingRoutes);
 app.use("/hospitals", hospitalsRoutes);
-app.use("/ambulance", ambulanceRoutes);
+app.use("/ambulance", auth.authenticateSession, ambulanceRoutes);
 app.use("/assignmets", assignmetsRoutes);
 
 app.use("/algorithmTest", async (req, res) => {

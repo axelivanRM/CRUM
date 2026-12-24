@@ -3,7 +3,7 @@
 import { Assignment } from "@/types";
 import Card from "@/components/ui/cards/Card";
 import { useDashboardContext } from "@/contexts/operator/DashboardContext";
-import client from "@/lib/api/client";
+import client from "@/services/api/client";
 import Chat from "@/components/ui/chat/Chat";
 
 interface AssignmentChatProps {

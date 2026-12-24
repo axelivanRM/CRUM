@@ -48,8 +48,6 @@ async function registerAmbulance({
       //get data ambulances
       const ambulance = resultAmbulances.rows?.[0];
 
-      console.log("Ambulance created:", ambulance);
-
       if (!ambulance) {
         throw new Error("AMBULANCE_INSERT_FAILED");
       }

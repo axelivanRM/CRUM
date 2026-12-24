@@ -1,4 +1,4 @@
-import { verifySession } from "@/lib/auth/session";
+import { verifySession } from "@/services/auth/session";
 import { AuthContextProvider } from "@/contexts/auth/AuthContext";
 import AuthView from "@/views/AuthView";
 
