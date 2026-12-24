@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../ui/base_card.dart'; // Ajusta tus rutas
-import '../../ui/card_container.dart'; // Asumo que este es tu componente para las cajitas
+import '../../ui/cards/card_container.dart'; // Asumo que este es tu componente para las cajitas
 import '../../../services/sockets/socket_service.dart';
 import 'package:provider/provider.dart';
 import '../../../providers/ambulance_provider.dart';

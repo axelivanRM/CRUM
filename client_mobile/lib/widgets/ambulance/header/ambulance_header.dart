@@ -1,7 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../services/auth/session.dart';
-import '../../ui/header.dart';
+import 'package:crum_mobile/services/auth/session.dart';
+
+import 'package:crum_mobile/widgets/ui/header/header.dart';
 
 class AmbulanceHeader extends StatelessWidget {
   const AmbulanceHeader({super.key});

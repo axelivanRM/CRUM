@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 abstract final class AppTheme {
+  static const _rem = 16.0;
   // ---------------- COLORS ----------------
   static const primary = Color(0xFF6750A4);
   static const primaryForeground = Color(0xFFFDFCFC);
@@ -21,9 +22,20 @@ abstract final class AppTheme {
   static const warning = Color(0xFFF59E0B);
   static const error = Color(0xFFDC2626);
 
+  static const enRouteColor = Color(0xFF4577CE);
+  static const onSceneColor = Color(0xFFCE4545);
+  static const hospitalRequestColor = Color(0xFFCE45C7);
+  static const onHospitalColor = Color(0xFFCE45C7);
+  static const connectionLostColor = Color(0xFF888888);
+
   // ---------------- TEXT ----------------
+  static const title = TextStyle(
+    fontSize: _rem * 1.375,
+    color: Color(0xFF1E1E1E),
+    fontWeight: FontWeight.w800,
+  );
   static const subtitle = TextStyle(
-    fontSize: 16,
+    fontSize: _rem,
     color: Color(0xFF888888),
     fontWeight: FontWeight.w800,
   );
@@ -36,7 +48,17 @@ abstract final class AppTheme {
     BoxShadow(color: Color(0x15000000), offset: Offset(0, -4), blurRadius: 8),
   ];
 
+  // ---------------- PADDING ----------------
+  static const paddingSm = EdgeInsets.all(_rem * 0.5);
+  static const paddingMd = EdgeInsets.all(_rem * 1);
+  static const paddingText = EdgeInsets.symmetric(
+    horizontal: _rem * 1,
+    vertical: _rem * 0.5,
+  );
+
   // ---------------- BORDER RADIUS ----------------
-  static const radiusLg = Radius.circular(36);
+  static const radiusSm = Radius.circular(_rem * 1);
+  static const radiusMd = Radius.circular(_rem * 1.75);
+  static const radiusLg = Radius.circular(_rem * 3);
   static const radiusFull = Radius.circular(999);
 }

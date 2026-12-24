@@ -2,9 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../providers/ambulance_provider.dart';
-import '../widgets/ui/header.dart';
+import '../widgets/ui/header/header.dart';
 import '../widgets/sections/on_route/emergency_state.dart';
-import '../widgets/ui/draggable_panel.dart';
 import '../widgets/sections/on_route/interactive_chat.dart';
 import '../services/sockets/socket_service.dart';
 
@@ -60,7 +59,7 @@ class OnRoute extends StatelessWidget {
             right: 0,
             child: SafeArea(
               top: false, // Solo nos importa el área de abajo
-              child: SliderCard(
+              child: Container(
                 child: Padding(
                   padding: const EdgeInsets.all(16.0),
                   child: Column(

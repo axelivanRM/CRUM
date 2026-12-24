@@ -6,7 +6,7 @@ import 'package:crum_mobile/services/auth/auth.dart';
 import 'package:crum_mobile/validators/login_validator.dart';
 
 import 'package:crum_mobile/widgets/button.dart';
-import 'package:crum_mobile/widgets/logo.dart';
+import 'package:crum_mobile/widgets/ui/header/logo.dart';
 import 'package:crum_mobile/widgets/text_field.dart';
 import 'package:crum_mobile/widgets/login_background.dart';
 import 'package:provider/provider.dart';

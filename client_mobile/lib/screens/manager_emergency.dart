@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../widgets/ui/header.dart';
+import '../widgets/ui/header/header.dart';
 import '../widgets/sections/manager_emergency/propierties_card.dart';
 import '../widgets/sections/manager_emergency/status_toggle.dart';
 import '../services/api/client.dart';

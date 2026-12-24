@@ -1,8 +1,10 @@
 import 'package:crum_mobile/theme/app_theme.dart';
 import 'package:flutter/widgets.dart';
 
+import 'dart:math' as math;
+
 class Panel extends StatefulWidget {
-  final Widget child;
+  final List<Widget> children;
 
   final List<double> snapPoints;
 
@@ -12,10 +14,10 @@ class Panel extends StatefulWidget {
 
   const Panel({
     super.key,
-    required this.child,
+    required this.children,
     required this.snapPoints,
     this.initialSnapPoint = 0.15,
-    this.animationDuration = const Duration(milliseconds: 250),
+    this.animationDuration = const Duration(milliseconds: 300),
     this.onSnap,
   }) : assert(snapPoints.length > 0),
        assert(initialSnapPoint >= 0 && initialSnapPoint <= 1);
@@ -121,19 +123,62 @@ class _PanelState extends State<Panel> {
                 borderRadius: BorderRadius.vertical(top: AppTheme.radiusLg),
                 boxShadow: AppTheme.shadowTop,
               ),
-              child: Column(
+              child: Stack(
                 children: [
-                  const SizedBox(height: 8),
-                  Container(
-                    width: 48,
-                    height: 5,
-                    decoration: BoxDecoration(
-                      color: AppTheme.backgroundForeground,
-                      borderRadius: BorderRadius.all(AppTheme.radiusFull),
+                  const SizedBox(height: 6),
+                  Positioned(
+                    top: 6,
+                    left: 0,
+                    right: 0,
+                    child: Center(
+                      child: Container(
+                        width: 48,
+                        height: 5,
+                        decoration: BoxDecoration(
+                          color: AppTheme.backgroundForeground,
+                          borderRadius: BorderRadius.all(AppTheme.radiusFull),
+                        ),
+                      ),
                     ),
                   ),
-                  const SizedBox(height: 3),
-                  Expanded(child: widget.child),
+                  const SizedBox(height: 4),
+                  Positioned.fill(
+                    child: ClipRect(
+                      child: LayoutBuilder(
+                        builder: (context, box) {
+                          final minHeight = math.max(
+                            0.0,
+                            availableHeight * widget.initialSnapPoint - 15,
+                          );
+                          final height = math.max(box.maxHeight, minHeight);
+
+                          return OverflowBox(
+                            alignment: Alignment.topCenter,
+                            minHeight: height,
+                            maxHeight: height,
+                            child: Padding(
+                              padding: AppTheme.paddingMd,
+                              child: Column(
+                                children: [
+                                  for (
+                                    int i = 0;
+                                    i < widget.children.length;
+                                    i++
+                                  ) ...[
+                                    if (i > 0)
+                                      SizedBox(
+                                        height: AppTheme.paddingMd.vertical / 2,
+                                      ),
+                                    widget.children[i],
+                                  ],
+                                ],
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),

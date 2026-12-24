@@ -3,8 +3,6 @@ import 'package:crum_mobile/widgets/ambulance/dashboard/map/map.dart';
 import 'package:flutter/material.dart';
 import 'package:crum_mobile/widgets/ambulance/dashboard/views/default/default_view.dart';
 
-import 'package:crum_mobile/widgets/ambulance/dashboard/views/default/panels/active_assignment/active_assignment_panel.dart';
-
 class Dashboard extends StatefulWidget {
   const Dashboard({super.key});
 
@@ -19,12 +17,14 @@ class _DashboardState extends State<Dashboard> {
   Widget build(BuildContext context) {
     return Container(
       color: AppTheme.background,
-      child: Stack(
-        children: [
-          const Positioned.fill(child: GoogleMapView()),
+      child: SafeArea(
+        child: Stack(
+          children: [
+            const Positioned.fill(child: GoogleMapView()),
 
-          const DefaultView(),
-        ],
+            const DefaultView(),
+          ],
+        ),
       ),
     );
   }

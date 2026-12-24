@@ -3,14 +3,14 @@ import 'message.dart';
 
 class Assignment {
   final int id;
-  final DateTime? assignedAt;
+  final DateTime assignedAt;
   String status;
   final Emergency emergency;
   List<Message> messages;
 
   Assignment({
     required this.id,
-    this.assignedAt,
+    required this.assignedAt,
     required this.status,
     required this.emergency,
     required this.messages,
@@ -19,9 +19,7 @@ class Assignment {
   factory Assignment.fromJson(Map<String, dynamic> json) {
     return Assignment(
       id: json['id'],
-      assignedAt: json['assignedAt'] != null
-          ? DateTime.parse(json['assignedAt'])
-          : null,
+      assignedAt: DateTime.parse(json['assignedAt']),
       status: json['status'],
       emergency: Emergency.fromJson(json['emergency']),
       messages: (json['messages'] as List)

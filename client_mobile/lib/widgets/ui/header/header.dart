@@ -1,7 +1,7 @@
 import 'package:crum_mobile/theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../logo.dart';
+import 'logo.dart';
 
 class Header extends StatelessWidget {
   final String subtitle;
@@ -12,7 +12,7 @@ class Header extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppTheme.cardBackground,
         boxShadow: AppTheme.shadow,
       ),
       child: SafeArea(
