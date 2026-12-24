@@ -11,14 +11,13 @@ export async function fetchRegisterHospital(values: Record<string, any>) {
   const json = await response.json().catch(() => ({}));
 
   if (!response.ok) {
-    // Si Zod devolvió details, los mostramos
-    const details = json?.error?.details;
-    const message =
-      details?.length
-        ? details.map((d: any) => `${d.field}: ${d.message}`).join("\n")
-        : json?.message || "Error al registrar hospital";
-    throw new Error(message);
+    console.error("Error registrando hospital:", json?.error?.details || json?.message);
+    return {
+      success: false,
+      message: json?.message || "Error al registrar hospital",
+      details: json?.error?.details || [],
+    };
   }
 
-  return json;
+  return { success: true, data: json };
 }

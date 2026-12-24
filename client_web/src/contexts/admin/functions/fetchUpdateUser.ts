@@ -1,21 +1,30 @@
+export async function fetchUpdateUser(
+  idUser: number,
+  values: Record<string, any>,
+) {
+  const url = `${process.env.NEXT_PUBLIC_API_URL}/users/${idUser}`;
+  const response = await fetch(url, {
+    method: "PUT",
+    credentials: "include",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(values),
+  });
 
-export async function fetchUpdateUser(idUser: number, values: Record<string, any>) {
+  const json = await response.json().catch(() => ({}));
 
-    const url = `${process.env.NEXT_PUBLIC_API_URL}/users/${idUser}`;
-    const response = (
-        await fetch(url,{
-            method: "PUT",
-            credentials: "include",
-            headers:{
-               "Content-Type": "application/json"
-            },
-            body: JSON.stringify(values)
-        })
+  if (!response.ok) {
+    console.error(
+      "Error actualizando usuario:",
+      json?.error?.details || json?.message,
     );
-
-    if (!response.ok) {
-    const errorData = await response.json().catch(() => ({}));
-    console.log(errorData.message || "Error al actualizar el usuario");
+    return {
+      success: false,
+      message: json?.message || "Error al actualizar usuario",
+      details: json?.error?.details || [],
+    };
   }
-  return await response.json(); 
+
+  return { success: true, data: json };
 }

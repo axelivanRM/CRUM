@@ -45,6 +45,7 @@ export default function UserPanel() {
   const [editingUser, setEditingUser] = useState<User | null>(null);
   const [showRoleSelector, setShowRoleSelector] = useState(false);
   const [creatingRole, setCreatingRole] = useState<"AMBULANCE" | "OPERATOR" | null>(null);
+  const [formErrors, setFormErrors] = useState<Record<string, string>>({});
 
   const loadUsers = async () => {
     const data = await fetchUsers({
@@ -127,47 +128,94 @@ export default function UserPanel() {
   };
 
   const handleSubmitEdit = async (values: Record<string, any>) => {
-    if (!editingUser) return;
-    const payload: Record<string, any> = {
-      username: values.username,
-    };
-    if (values.password) payload.password = values.password;
+  if (!editingUser) return;
 
-    if (editingUser.role === "AMBULANCE") {
-      payload.license_plate = values.license_plate;
-      payload.ambulance_type = values.ambulance_type;
-      payload.operational_base = values.operational_base;
-    } else if (editingUser.role === "OPERATOR") {
-      payload.full_name = values.full_name;
-      payload.headquarters = values.headquarters;
-    }
-
-    await fetchUpdateUser(editingUser.user_id, payload);
-    setEditingUser(null);
-    await loadUsers();
+  const payload: Record<string, any> = {
+    username: values.username,
   };
+
+  if (values.password) payload.password = values.password;
+
+  if (editingUser.role === "AMBULANCE") {
+    payload.license_plate = values.license_plate;
+    payload.ambulance_type = values.ambulance_type;
+    payload.operational_base = values.operational_base;
+  } else if (editingUser.role === "OPERATOR") {
+    payload.full_name = values.full_name;
+    payload.headquarters = values.headquarters;
+  }
+
+  const result = await fetchUpdateUser(editingUser.user_id, payload);
+
+  if (!result?.success) {
+    const errorMap: Record<string, string> = {};
+    (result?.details || []).forEach((d: any) => {
+      errorMap[d.field] = d.message;
+    });
+
+    if (Object.keys(errorMap).length > 0) {
+      setFormErrors(errorMap);
+    } else {
+      setFormErrors({ _general: result?.message || "Error al guardar" });
+    }
+    return;
+  }
+
+  setFormErrors({});
+  setEditingUser(null);
+  await loadUsers();
+};
+
 
   const handleSubmitCreate = async (values: Record<string, any>) => {
-    if (!creatingRole) return;
+  if (!creatingRole) return;
 
-    const body: Record<string, any> = {
-      username: values.username,
-      password: values.password,
+  const body: Record<string, any> = {
+    username: values.username,
+    password: values.password,
+  };
+
+  if (creatingRole === "AMBULANCE") {
+    body.licensePlates = values.license_plate;
+    body.ambulanceType = values.ambulance_type;
+    body.operationalBase = values.operational_base;
+  } else if (creatingRole === "OPERATOR") {
+    body.fullName = values.full_name;
+    body.headquarters = values.headquarters;
+  }
+
+  const result = await fetchRegisterUser(creatingRole, body);
+
+  if (!result?.success) {
+    const fieldMap: Record<string, string> = {
+      licensePlates: "license_plate",
+      ambulanceType: "ambulance_type",
+      operationalBase: "operational_base",
+      fullName: "full_name",
+      headquarters: "headquarters",
+      username: "username",
+      password: "password",
     };
 
-    if (creatingRole === "AMBULANCE") {
-      body.licensePlates = values.license_plate;
-      body.ambulanceType = values.ambulance_type;
-      body.operationalBase = values.operational_base;
-    } else if (creatingRole === "OPERATOR") {
-      body.fullName = values.full_name;
-      body.headquarters = values.headquarters;
-    }
+    const errorMap: Record<string, string> = {};
+    (result?.details || []).forEach((d: any) => {
+      const mapped = fieldMap[d.field] || d.field;
+      errorMap[mapped] = d.message;
+    });
 
-    await fetchRegisterUser(creatingRole, body);
-    setCreatingRole(null);
-    await loadUsers();
-  };
+    if (Object.keys(errorMap).length > 0) {
+      setFormErrors(errorMap);
+    } else {
+      setFormErrors({ _general: result?.message || "Error al guardar" });
+    }
+    return;
+  }
+
+  setFormErrors({});
+  setCreatingRole(null);
+  await loadUsers();
+};
+
 
   const columns: Column<User>[] = [
     { header: "USUARIO", render: (user) => user.username },
@@ -220,9 +268,10 @@ export default function UserPanel() {
               setShowRoleSelector(false);
               setCreatingRole(null);
               setEditingUser(user);
+              setFormErrors({});
             }}
             onDelete={(user) => handleDelete(user.user_id, user.username)}
-            emptyMessage="No hay usuarios para mostrar."
+            emptyMessage="Cargando usuarios ..."
             footerText={`Mostrando ${users.length} usuarios`}
           />
         </div>
@@ -238,6 +287,7 @@ export default function UserPanel() {
           >
             {editingUser && (
               <GenericEditForm
+                key={`edit-${editingUser.user_id}`}
                 title={`Editar usuario (${editingUser.role})`}
                 fields={getFieldsByRole(editingUser.role)}
                 initialData={
@@ -258,6 +308,7 @@ export default function UserPanel() {
                 }
                 onSubmit={handleSubmitEdit}
                 onCancel={() => setEditingUser(null)}
+                errors={formErrors}
               />
             )}
 
@@ -296,11 +347,13 @@ export default function UserPanel() {
 
             {creatingRole && (
               <GenericEditForm
+                key="create"
                 title={`Registrar ${creatingRole === "AMBULANCE" ? "ambulancia" : "operador"}`}
                 fields={getFieldsByRole(creatingRole)}
                 initialData={{}}
                 onSubmit={handleSubmitCreate}
-                onCancel={() => setCreatingRole(null)}
+                onCancel={() => { setCreatingRole(null); setFormErrors({}); }}
+                errors={formErrors}
               />
             )}
           </div>

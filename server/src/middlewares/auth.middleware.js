@@ -28,7 +28,7 @@ async function authenticateSession(req, res, next) {
 function operator(req, res, next) {
   const role = req.user.role;
 
-  if (role !== "OPERATOR") {
+  if (req.user.role !== "OPERATOR" && req.user.role !== "ADMIN") {
     return res.status(403).json({
       success: false,
       message: "Acceso solo a operadores.",

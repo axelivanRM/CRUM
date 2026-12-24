@@ -2,6 +2,8 @@ import SidebarUI from "@/components/ui/sidebar/Sidebar";
 import GeneralButton from "./buttons/GeneralButton";
 import UserButton from "./buttons/UserButton";
 import HospitalButton from "./buttons/HospitalButton";
+import EmergencyButton from "@/components/admin/sidebar/buttons/EmergencyButton";
+import AssignmentButton from "./buttons/AssignmentButton";
 
 export default function SidebarAdmin() {
   return (
@@ -9,6 +11,8 @@ export default function SidebarAdmin() {
       <GeneralButton />
       <UserButton />
       <HospitalButton/>
+      <EmergencyButton />
+      <AssignmentButton />
     </SidebarUI>
   );
 }

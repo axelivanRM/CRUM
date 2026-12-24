@@ -231,7 +231,6 @@ async function getUsers({ idUser, role, search } = {}) {
 }
 
 async function deleteUser(userId) {
-  console.log(userId);
   const text = `DELETE FROM users WHERE user_id = $1 RETURNING user_id, username, role`;
   const params = [userId];
 
@@ -327,7 +326,6 @@ async function updateUser(id, data) {
     return { success: false, message: "Error updating user" };
   }
 }
-
 
 
 const service = {

@@ -82,6 +82,9 @@ async function remove(req, res){
 
 async function update(req, res){
 
+  
+  console.log("controller", req.params.id, req.body );
+
   const result = await service.updateUser(req.params.id, req.body);
 
   if (!result?.success) {
@@ -93,6 +96,7 @@ async function update(req, res){
 
   return res.status(200).json({
     success: true,
+    message: "User updated successfully",
     data: result.user,
   });
 }

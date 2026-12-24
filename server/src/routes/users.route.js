@@ -11,6 +11,6 @@ router.use("/register/:role", middleware.validateRegistrationRequest);
 router.post("/register/:role", controller.register);
 router.get("/", controller.getUsersList);
 router.delete("/:id", controller.remove);
-router.put("/:id", controller.update);
+router.put("/:id", middleware.validateUpdateRequest, controller.update);
 
 export default router;

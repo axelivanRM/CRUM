@@ -1,6 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import styles from "./GenericEditForm.module.css";
-import { title } from "process";
 
 export type FieldConfig = {
   name: string;
@@ -16,6 +15,7 @@ interface GenericFormProp {
   initialData: Record<string, any>;
   onSubmit: (values: Record<string, any>) => Promise<void>;
   onCancel?: () => void;
+  errors?: Record<string, string>;
 }
 
 export default function GenericEditionForm({
@@ -24,6 +24,7 @@ export default function GenericEditionForm({
   initialData,
   onSubmit,
   onCancel,
+  errors,
 }: GenericFormProp) {
   const [values, setValues] = useState<Record<string, any>>(() => {
     const init: Record<string, any> = {};
@@ -42,6 +43,7 @@ export default function GenericEditionForm({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    console.log("GenericEditForm submit, values:", values);
     setLoading(true);
     setError(null);
     try {
@@ -53,7 +55,7 @@ export default function GenericEditionForm({
     }
   };
 
-   return (
+  return (
     <form className={styles.form} onSubmit={handleSubmit}>
       <h2 className={styles.title}>{title}</h2>
 
@@ -78,33 +80,43 @@ export default function GenericEditionForm({
           ) : (
             <input
               className={styles.input}
-              type={field.type}
+              type={field.type === "number" ? "text" : field.type}
+              inputMode={field.type === "number" ? "decimal" : undefined}
               value={values[field.name]}
               disabled={field.disabled}
-              onChange={(e) =>
-                handleChange(
-                  field.name,
-                  field.type === "number" ? Number(e.target.value) : e.target.value,
-                )
-              }
+              onChange={(e) => handleChange(field.name, e.target.value)}
             />
+          )}
+          {errors?.[field.name] && (
+            <span
+              style={{
+                color: "#d32f2f",
+                fontSize: "0.75rem",
+                marginTop: "2px",
+              }}
+            >
+              {errors[field.name]}
+            </span>
           )}
         </div>
       ))}
 
-      {error && <p className={styles.error}>{error}</p>}
+      {errors?._general && <p className={styles.error}>{errors._general}</p>}
 
       <div className={styles.actions}>
         <button type="submit" className={styles.saveButton} disabled={loading}>
           {loading ? "Guardando..." : "Guardar"}
         </button>
         {onCancel && (
-          <button type="button" className={styles.cancelButton} onClick={onCancel}>
+          <button
+            type="button"
+            className={styles.cancelButton}
+            onClick={onCancel}
+          >
             Cancelar
           </button>
         )}
       </div>
     </form>
   );
-
 }

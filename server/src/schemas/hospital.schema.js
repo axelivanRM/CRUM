@@ -13,13 +13,14 @@ export const hospitalSchema = z.object({
     .max(10, { error: "El teléfono no puede superar los 10 caracteres" })
     .optional(),
 
-  latitude: z
+  latitude: z.coerce
     .number({ error: "La latitud es obligatoria" })
     .min(-90, { error: "Latitud inválida" })
     .max(90, { error: "Latitud inválida" }),
-
-  longitude: z
+  longitude: z.coerce
     .number({ error: "La longitud es obligatoria" })
     .min(-180, { error: "Longitud inválida" })
     .max(180, { error: "Longitud inválida" }),
 });
+
+export const hospitalUpdateSchema = hospitalSchema.partial();

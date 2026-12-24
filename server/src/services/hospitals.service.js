@@ -119,8 +119,6 @@ async function updateHospital(id, data) {
     return { success: false, message: "Error updating hospital" };
   }
 }
-async function deleteHospital(idHospital) {}
-
 
 async function registerHospital({ name, contact_phone, latitude, longitude }) {
   try {
@@ -139,11 +137,29 @@ async function registerHospital({ name, contact_phone, latitude, longitude }) {
   }
 }
 
+async function deleteHospital(idHospital) {
+  try {
+    const result = await query(
+      "DELETE FROM hospitals WHERE hospital_id = $1 RETURNING hospital_id AS id, name",
+      [idHospital],
+    );
+
+    if (result.rows.length === 0) {
+      return { success: false, message: "Hospital not found" };
+    }
+
+    return { success: true, hospital: result.rows[0] };
+  } catch (error) {
+    console.error("deleteHospital error:", error);
+    return { success: false, message: "Error deleting hospital" };
+  }
+}
+
 const service = {
   getHospitals,
   updateHospital,
   deleteHospital,
-  registerHospital
+  registerHospital,
 };
 
 export default service;

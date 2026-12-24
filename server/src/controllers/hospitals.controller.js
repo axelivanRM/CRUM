@@ -45,11 +45,26 @@ async function register(req, res){
   });
 }
 
+async function remove(req, res) {
+
+  const result = await service.deleteHospital(req.params.id);
+
+  if (!result?.success) {
+    return res.status(500).json({
+      success: false,
+      message: result?.message || "Error deleting hospital",
+    });
+  }
+
+  return res.status(200).json({ success: true, data: result.hospital });
+}
+
 
 const controller = {
   getHospitals,
   update,
-  register
+  register,
+  remove
 };
 
 export default controller;

@@ -10,5 +10,6 @@ router.use("/", auth.operator);
 
 // Controller
 router.post("/new", middleware.validateEmergency, controller.newEmergency);
+router.get("/", controller.getEmergencies);
 
 export default router;

@@ -24,6 +24,20 @@ async function newEmergency(req, res) {
   });
 }
 
-const controller = { newEmergency };
+async function getEmergencies(req, res) {
+  const { search } = req.query;
+  const result = await service.getEmergencies(search);
+
+  if (!result) {
+    return res.status(500).json({
+      success: false,
+      message: result?.message || "Error in get emergencies",
+    });
+  }
+
+  return res.status(200).json(result);
+}
+
+const controller = { newEmergency, getEmergencies };
 
 export default controller;

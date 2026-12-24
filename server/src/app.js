@@ -19,6 +19,7 @@ import trackingRoutes from "./routes/tracking.route.js";
 import hospitalsRoutes from "./routes/hospitals.route.js";
 import service from "./services/algorithm.service.js";
 import ambulanceRoutes from "./routes/ambulance.route.js";
+import assignmetsRoutes from "./routes/assignments.route.js";
 
 const app = express();
 const PORT = process.env.PORT || 8080;
@@ -41,6 +42,7 @@ app.use("/operator", auth.authenticateSession, operatorRoutes);
 app.use("/tracking", auth.authenticateSession, trackingRoutes);
 app.use("/hospitals", hospitalsRoutes);
 app.use("/ambulance", ambulanceRoutes);
+app.use("/assignmets", assignmetsRoutes);
 
 app.use("/algorithmTest", async (req, res) => {
   res.send(await service.manager(req.body));

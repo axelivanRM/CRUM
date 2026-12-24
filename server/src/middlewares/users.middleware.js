@@ -1,6 +1,8 @@
 import { adminSchema } from "../schemas/admin.schema.js";
 import { operatorSchema } from "../schemas/operator.schema.js";
 import { ambulanceSchema } from "../schemas/ambulance.schema.js";
+import { userUpdateSchema } from "../schemas/userUpdate.schema.js";
+
 
 import service from "../services/users.service.js";
 
@@ -80,6 +82,34 @@ async function validateRegistrationRequest(req, res, next) {
   next();
 }
 
-const middleware = { validateRegistrationRequest };
+
+async function validateUpdateRequest(req, res, next) {
+  // Limpiar campos vacíos para no validar lo que no se editó
+  const cleanedBody = Object.fromEntries(
+    Object.entries(req.body).filter(
+      ([, value]) => value !== "" && value !== null && value !== undefined,
+    ),
+  );
+
+  const result = userUpdateSchema.safeParse(cleanedBody);
+
+  if (!result.success) {
+    return res.status(400).json({
+      success: false,
+      message: "Datos del usuario inválidos.",
+      error: {
+        code: "Error in middleware users",
+        details: result.error.issues.map(({ path, message }) => ({
+          field: path.join("."),
+          message,
+        })),
+      },
+    });
+  }
+  next();
+}
+
+
+const middleware = { validateRegistrationRequest, validateUpdateRequest  };
 
 export default middleware;

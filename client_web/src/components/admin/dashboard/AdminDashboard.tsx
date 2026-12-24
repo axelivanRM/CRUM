@@ -5,6 +5,8 @@ import SidebarAdmin from "@/components/admin/sidebar/SidebarAdmin";
 import styles from "./AdminDashboard.module.css";
 import UserPanel from "@/components/admin/dashboard/views/users/panel/UserPanel";
 import HospitalPanel from "@/components/admin/dashboard/views/hospitals/panel/HospitalPanel";
+import EmergencyPanel from "@/components/admin/dashboard/views/emergency/EmergencyPanel";
+import AssignmentPanel from "@/components/admin/dashboard/views/assignments/AssignmentPanel";
 export default function AdminDashboard() {
   const { activeSection } = useAdminContext();
 
@@ -14,8 +16,8 @@ export default function AdminDashboard() {
       <main className={styles.content}>
         {activeSection === "general" && <p>Panel general</p>}
         {activeSection === "users" && <UserPanel/>}
-        {activeSection === "emergencies" && <p>Emergencias</p>}
-        {activeSection === "assignments" && <p>Asignaciones</p>}
+        {activeSection === "emergencies" && <EmergencyPanel/>}
+        {activeSection === "assignments" && <AssignmentPanel/>}
         {activeSection === "hospitals" && <HospitalPanel/>}
       </main>
     </div>

@@ -12,10 +12,16 @@ export async function fetchRegisterUser(
     body: JSON.stringify(values),
   });
 
-    if (!response.ok) {
-    const errorData = await response.json().catch(() => ({}));
-    console.log(errorData.message || "Error al registrar usuario");
+  const json = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    console.error("Error registrando usuario:", json?.error?.details || json?.message);
+    return {
+      success: false,
+      message: json?.message || "Error al registrar usuario",
+      details: json?.error?.details || [],
+    };
   }
 
-  return await response.json();
+  return { success: true, data: json };
 }

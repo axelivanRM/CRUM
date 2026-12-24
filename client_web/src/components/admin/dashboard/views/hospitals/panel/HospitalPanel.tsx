@@ -1,10 +1,10 @@
 import { useState, useEffect } from "react";
 import GenericTable, { Column } from "../../../panel/GenericTable";
 import GenericEditForm, { FieldConfig } from "../../../panel/GenericEditForm";
-import styles from "../../../panel/GenericTable.module.css";
 import { fetchHospitals } from "@/contexts/admin/functions/fetchHospitals";
 import { fetchUpdateHospital } from "@/contexts/admin/functions/fetchUpdateHospital";
 import { fetchRegisterHospital } from "@/contexts/admin/functions/fetchRegisterHospital";
+import { fetchDeleteHospital } from "@/contexts/admin/functions/fetchDeleteHospital";
 
 interface Hospital {
   id: number;
@@ -23,6 +23,7 @@ export default function HospitalPanel() {
   const [editingHospital, setEditingHospital] = useState<Hospital | null>(null);
   const [createHospital, setCreateHospital] = useState<boolean>(false);
   const [filterStatus, setFilterStatus] = useState("");
+  const [formErrors, setFormErrors] = useState<Record<string, string>>({});
 
   const loadHospital = async (searchValue: string = search) => {
     try {
@@ -44,20 +45,54 @@ export default function HospitalPanel() {
     const payload: Record<string, any> = {
       name: values.name,
       contact_phone: values.contact_phone,
-      latitude: values.latitude,
-      longitude: values.longitude,
+      latitude: values.latitude === "" ? undefined : Number(values.latitude),
+      longitude: values.longitude === "" ? undefined : Number(values.longitude),
     };
 
+    let result;
+
     if (editingHospital) {
-      await fetchUpdateHospital(editingHospital.id, payload);
-      setEditingHospital(null);
+      result = await fetchUpdateHospital(editingHospital.id, payload);
+      console.log(result);
+      if (result.success) setEditingHospital(null);
     } else if (createHospital) {
-      await fetchRegisterHospital(payload);
-      setCreateHospital(false);
+      result = await fetchRegisterHospital(payload);
+      if (result.success) setCreateHospital(false);
     }
+
+    if (!result?.success) {
+      const errorMap: Record<string, string> = {};
+      (result?.details || []).forEach((d: any) => {
+        errorMap[d.field] = d.message;
+      });
+
+      if (Object.keys(errorMap).length > 0) {
+        setFormErrors(errorMap);
+      } else {
+        // Si no hay details por campo, mostramos mensaje general
+        setFormErrors({ _general: result?.message || "Error al guardar" });
+      }
+      return;
+    }
+
+    setFormErrors({});
 
     await loadHospital();
   };
+
+  const handleDelete = async (hospital: Hospital) => {
+  const confirmed = window.confirm(
+    `¿Eliminar el hospital "${hospital.name}"? Esta acción no se puede deshacer.`,
+  );
+  if (!confirmed) return;
+
+  const result = await fetchDeleteHospital(hospital.id);
+  if (!result.success) {
+    alert(result.message || "No se pudo eliminar el hospital");
+    return;
+  }
+  await loadHospital();
+};
 
   const columns: Column<Hospital>[] = [
     { header: "NOMBRE", render: (hospital) => hospital.name },
@@ -81,12 +116,13 @@ export default function HospitalPanel() {
     <div style={{ display: "flex", gap: "1rem", alignItems: "flex-start" }}>
       <div style={{ flex: 1 }}>
         <GenericTable<Hospital>
-          title=" Hospital"
+          title="Hospitales"
           registerButton={{
             label: "+ Registrar hospital",
             onClick: () => {
               setEditingHospital(null);
               setCreateHospital(true);
+              setFormErrors({});
             },
           }}
           filters={{
@@ -110,9 +146,10 @@ export default function HospitalPanel() {
           onEdit={(hospital) => {
             setCreateHospital(false);
             setEditingHospital(hospital);
+            setFormErrors({});
           }}
-          onDelete={(hospital) => console.log(hospital)}
-          emptyMessage="No hay hospitales para mostrar."
+          onDelete={(hospital) => handleDelete(hospital)}
+          emptyMessage="Cargando hospitales ..."
           footerText={`Mostrando ${hospitals.length} hospitales`}
         />
       </div>
@@ -127,6 +164,7 @@ export default function HospitalPanel() {
         >
           {editingHospital && (
             <GenericEditForm
+              key={`edit-${editingHospital.id}`}
               title={`Editar (${editingHospital.name})`}
               fields={getFields()}
               initialData={{
@@ -137,16 +175,23 @@ export default function HospitalPanel() {
               }}
               onSubmit={handleSubmit}
               onCancel={() => setEditingHospital(null)}
+              errors={formErrors}
             />
           )}
 
           {createHospital && (
             <GenericEditForm
-              title={`Nuevo Hospital)`}
+              key={"create"}
+              title={"Nuevo Hospital"}
               fields={getFields()}
               initialData={{}}
               onSubmit={handleSubmit}
-              onCancel={() => setCreateHospital(false)}
+              onCancel={() => {
+                setEditingHospital(null);
+                setCreateHospital(false);
+                setFormErrors({});
+              }}
+              errors={formErrors}
             />
           )}
         </div>
