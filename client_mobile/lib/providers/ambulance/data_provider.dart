@@ -8,11 +8,15 @@ import 'package:crum_mobile/models/assignment.dart';
 import 'package:crum_mobile/models/message.dart';
 import 'package:crum_mobile/models/ambulance_data.dart';
 
+//Location
+  enum LocationPermissionStatus { unknown, granted, denied }
+
+//principal class provider
 class AmbulanceDataProvider extends ChangeNotifier {
   AmbulanceData _ambulanceData = AmbulanceData();
 
   AmbulanceData get ambulanceData => _ambulanceData;
-
+  
   AmbulanceDataProvider() {
     _init();
   }
@@ -68,4 +72,15 @@ class AmbulanceDataProvider extends ChangeNotifier {
     _ambulanceData.activeAssignment = null;
     notifyListeners();
   }
+
+  //Location
+  LocationPermissionStatus _LocationPermissionStatus = LocationPermissionStatus.unknown;
+  LocationPermissionStatus get locationPermissionStatus => _LocationPermissionStatus;
+  bool get hasLocationPermission =>_LocationPermissionStatus == LocationPermissionStatus.granted;
+  
+  void setLocationPermissionStatus(LocationPermissionStatus status){
+    _LocationPermissionStatus = status;
+    notifyListeners();
+  }
+
 }
