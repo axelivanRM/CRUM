@@ -59,8 +59,7 @@ class ChatState extends State<Chat> {
   final TextEditingController controller = TextEditingController();
   final ScrollController scrollController = ScrollController();
 
-  static const primaryColor = Color(0xFF6650A4);
-  static const sentColor = Color(0xFFDCD5E9);
+  final GlobalKey<ChatInputState> chatInputKey = GlobalKey<ChatInputState>();
 
   Message? get lastMessage {
     if (widget.messages.isEmpty) return null;
@@ -114,6 +113,25 @@ class ChatState extends State<Chat> {
 
   void toggleExpanded() {
     updateExpanded(!isExpanded);
+  }
+
+  void writeHandler() {
+    toggleExpanded();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+
+      chatInputKey.currentState?.focusInput();
+    });
+  }
+
+  void dictateHandler() {
+    toggleExpanded();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      chatInputKey.currentState?.startDictation();
+    });
   }
 
   void setContent(String value) {
@@ -287,7 +305,7 @@ class ChatState extends State<Chat> {
                 child: _collapsedButton(
                   label: 'Escribir',
                   icon: FontAwesomeIcons.keyboard,
-                  onTap: toggleExpanded,
+                  onTap: writeHandler,
                 ),
               ),
 
@@ -297,7 +315,7 @@ class ChatState extends State<Chat> {
                 child: _collapsedButton(
                   label: 'Dictar',
                   icon: FontAwesomeIcons.microphone,
-                  onTap: widget.onDictate ?? toggleExpanded,
+                  onTap: dictateHandler,
                 ),
               ),
             ],
@@ -343,37 +361,98 @@ class ChatState extends State<Chat> {
       key: const ValueKey('expanded'),
       children: [
         Expanded(
-          child: ListView.builder(
-            controller: scrollController,
-            itemCount: widget.messages.length,
-            itemBuilder: (context, index) {
-              final message = widget.messages[index];
+          child: Container(
+            clipBehavior: Clip.hardEdge,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.all(AppTheme.radiusSm),
+            ),
+            child: Stack(
+              children: [
+                // Messages List
+                Positioned.fill(
+                  child: ListView(
+                    reverse: true,
+                    controller: scrollController,
+                    children: [
+                      Container(padding: AppTheme.paddingSm / 2),
 
-              return ChatMessage(
-                message: message,
-                isFromSender: message.senderId == widget.senderId,
-              );
-            },
+                      ...widget.messages.reversed.toList().asMap().entries.map((
+                        entry,
+                      ) {
+                        final index = entry.key;
+                        final message = entry.value;
+                        final reversedMessages = widget.messages.reversed
+                            .toList();
+
+                        final isFirstInSequence =
+                            index == reversedMessages.length - 1 ||
+                            message.senderId !=
+                                reversedMessages[index + 1].senderId;
+
+                        return ChatMessage(
+                          message: message,
+                          isSentByMe: message.senderId == widget.senderId,
+                          isFirstInSequence: isFirstInSequence,
+                        );
+                      }),
+
+                      Container(padding: AppTheme.paddingSm / 2),
+                    ],
+                  ),
+                ),
+                // Top Shadow
+                Positioned(
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  child: IgnorePointer(
+                    child: Container(
+                      height: AppTheme.paddingMd.top,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [Color(0x15000000), Color(0x00000000)],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+
+                // Bottom Shadow
+                Positioned(
+                  bottom: 0,
+                  left: 0,
+                  right: 0,
+                  child: IgnorePointer(
+                    child: Container(
+                      height: AppTheme.paddingMd.bottom,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.bottomCenter,
+                          end: Alignment.topCenter,
+                          colors: [Color(0x15000000), Color(0x00000000)],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
 
-        if (error != null)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 5),
-            child: Text(
-              error!,
-              style: const TextStyle(color: Color(0xFFC84C52), fontSize: 12),
-            ),
-          ),
+        Container(padding: AppTheme.paddingSm / 2),
 
         ChatQuickMessages(
           messages: availableFastMessages,
           onSelected: setContent,
         ),
 
-        const SizedBox(height: 8),
+        Container(padding: AppTheme.paddingSm / 2),
 
         ChatInput(
+          key: chatInputKey,
           controller: controller,
           isLoading: isLoading,
           onChanged: (value) {

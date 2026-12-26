@@ -20,9 +20,10 @@ abstract final class AppTheme {
 
   static const success = Color(0xFF16A34A);
   static const warning = Color(0xFFF59E0B);
-  static const error = Color(0xFFDC2626);
+  static const error = Color(0xFFCE4545);
   static const alert = Color(0xFFCE4545);
   static const alertForeground = Color(0xFFFDFCFC);
+  static const disabled = Color(0xFF888888);
 
   static const enRouteColor = Color(0xFF4577CE);
   static const onSceneColor = Color(0xFFCE4545);
@@ -44,6 +45,11 @@ abstract final class AppTheme {
   static const base = TextStyle(
     fontSize: _rem * 0.875,
     color: Color(0xFF1E1E1E),
+    fontWeight: FontWeight.w400,
+  );
+  static const small = TextStyle(
+    fontSize: _rem * 0.625,
+    color: Color(0xFF888888),
     fontWeight: FontWeight.w400,
   );
 
