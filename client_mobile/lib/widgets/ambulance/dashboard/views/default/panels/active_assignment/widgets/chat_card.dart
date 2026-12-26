@@ -7,14 +7,10 @@ import 'package:crum_mobile/widgets/ui/chat/chat.dart';
 import 'package:crum_mobile/widgets/ui/cards/card_container.dart';
 
 class ChatCard extends StatelessWidget {
-  final ValueChanged<double> setPanel;
+  final ValueChanged<int> setPanel;
   final bool expanded;
 
-  const ChatCard({
-    super.key,
-    required this.setPanel,
-    required this.expanded,
-  });
+  const ChatCard({super.key, required this.setPanel, required this.expanded});
 
   static const List<FastMessages> fastMessages = [
     FastMessages(
@@ -68,20 +64,18 @@ class ChatCard extends StatelessWidget {
 
     // ---------------- CHAT CARD ----------------
     void handleExpand() {
-      setPanel(0.97);
-      debugPrint('Chat expandido, snap point: 0.97');
+      setPanel(2);
     }
 
     void handleCollapse() {
-      setPanel(0.48);
-      debugPrint('Chat colapsado, snap point: 0.48');
+      setPanel(1);
     }
 
     return CardContainer(
       child: Chat(
         senderId: (Session.user?.id)!,
         messages: assignment?.messages ?? [],
-        unreadCount: 0,
+        unreadCount: 2,
         context: assignment?.status ?? 'N/A',
         fastMessages: fastMessages,
         onSendMessage: (content) async {

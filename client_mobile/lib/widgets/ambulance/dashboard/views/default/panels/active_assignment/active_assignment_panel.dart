@@ -1,5 +1,6 @@
 import 'package:crum_mobile/models/assignment.dart';
 import 'package:crum_mobile/widgets/ambulance/dashboard/views/default/panels/active_assignment/widgets/chat_card.dart';
+import 'package:crum_mobile/widgets/ui/cards/card_container.dart';
 import 'package:crum_mobile/widgets/ui/panels/panel.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -25,18 +26,16 @@ class _ActiveAssignmentPanelState extends State<ActiveAssignmentPanel> {
     });
   }
 
-  void handleSnap(double point) {
-    if (point == 0.97) {
+  void handleSnap(int point) {
+    if (point == 2) {
       setState(() {
         isExpanded = true;
       });
-      debugPrint('Panel expandido, snap point: 0.97');
     }
-    if (point == 0.48 || point == 0.12) {
+    if (point == 1 || point == 0) {
       setState(() {
         isExpanded = false;
       });
-      debugPrint('Panel colapsado, snap point: $point');
     }
   }
 
@@ -46,17 +45,17 @@ class _ActiveAssignmentPanelState extends State<ActiveAssignmentPanel> {
 
     return Panel(
       key: panelKey,
-      snapPoints: const [0.12, 0.48, 0.97],
-      initialSnapPoint: 0.48,
+      initialSnap: 1,
       onSnap: handleSnap,
+      expandedIndex: 1,
+      expandedMinHeight: 178,
+      expandedChild: ChatCard(
+        setPanel: panelKey.currentState?.animateTo ?? (_) {},
+        expanded: isExpanded,
+      ),
       children: [
         StatusCard(status: assignment.status, startedAt: assignment.assignedAt),
-        Expanded(
-          child: ChatCard(
-            setPanel: panelKey.currentState?.animateTo ?? (_) {},
-            expanded: isExpanded,
-          ),
-        ),
+
         StatusCard(status: assignment.status, startedAt: assignment.assignedAt),
       ],
     );

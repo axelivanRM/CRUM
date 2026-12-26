@@ -21,6 +21,8 @@ abstract final class AppTheme {
   static const success = Color(0xFF16A34A);
   static const warning = Color(0xFFF59E0B);
   static const error = Color(0xFFDC2626);
+  static const alert = Color(0xFFCE4545);
+  static const alertForeground = Color(0xFFFDFCFC);
 
   static const enRouteColor = Color(0xFF4577CE);
   static const onSceneColor = Color(0xFFCE4545);
@@ -39,6 +41,11 @@ abstract final class AppTheme {
     color: Color(0xFF888888),
     fontWeight: FontWeight.w800,
   );
+  static const base = TextStyle(
+    fontSize: _rem * 0.875,
+    color: Color(0xFF1E1E1E),
+    fontWeight: FontWeight.w400,
+  );
 
   // ---------------- SHADOWS ----------------
   static final shadow = [
@@ -52,12 +59,12 @@ abstract final class AppTheme {
   static const paddingSm = EdgeInsets.all(_rem * 0.5);
   static const paddingMd = EdgeInsets.all(_rem * 1);
   static const paddingText = EdgeInsets.symmetric(
-    horizontal: _rem * 1,
+    horizontal: _rem * 0.75,
     vertical: _rem * 0.5,
   );
 
   // ---------------- BORDER RADIUS ----------------
-  static const radiusSm = Radius.circular(_rem * 1);
+  static const radiusSm = Radius.circular(_rem * 1.25);
   static const radiusMd = Radius.circular(_rem * 1.75);
   static const radiusLg = Radius.circular(_rem * 3);
   static const radiusFull = Radius.circular(999);
