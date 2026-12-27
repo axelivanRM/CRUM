@@ -20,12 +20,18 @@ class Auth {
       throw Exception('Respuesta del servidor no válida.');
     }
 
+    // Inject details into the user object so that User.fromJson can read them
+    final userJson = Map<String, dynamic>.from(response['data']['user']);
+    userJson['details'] = response['data']['details'];
+    print('🟢 [Auth.login] userJson=$userJson');
+
     // Save session data using SessionService
     Session.saveSession(
       token: response['data']['session']['token'].toString(),
-      user: User.fromJson(response['data']['user']),
+      user: User.fromJson(userJson),
       expiresAt: response['data']['session']['expiresAt'].toString(),
     );
+    print('🟢 [Auth.login] Sesión guardada. user.details=${Session.user?.details}');
   }
 
   void logout() {

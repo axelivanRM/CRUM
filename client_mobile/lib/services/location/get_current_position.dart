@@ -1,4 +1,4 @@
-
+import 'package:h3_flutter/h3_flutter.dart';
 import 'package:geolocator/geolocator.dart';
 
 class LocationService {
@@ -7,11 +7,13 @@ class LocationService {
   double? _longitude;
   double? _accuracy;
   DateTime? _lastUpdate;
+  String? _h3Index;
 
   double? get latitude => _latitude;
   double? get longitude => _longitude;
   double? get accuracy => _accuracy;
   DateTime? get lastUpdate => _lastUpdate;
+  String? get h3Index => _h3Index;
 
   bool get hasLocation => _latitude != null && _longitude != null;
 
@@ -26,15 +28,24 @@ class LocationService {
         ),
       );
 
-     _latitude = position.latitude;
+      _latitude = position.latitude;
       _longitude = position.longitude;
       _accuracy = position.accuracy;
       _lastUpdate = DateTime.now();
 
-      print(
-      '🟢 [LocationService] posición actualizada: lat=$_latitude, lng=$_longitude, acc=$_accuracy');
-    return true;  
-
+          try{
+            final h3Factory = await const H3Factory().load();
+            // Get hexagons in specified triangle.
+              final hexagons = h3Factory.geoToCell(
+                GeoCoord(lat: position.latitude, lon: position.longitude),
+                9,
+              );
+            } catch (e) {
+            print('🔴 [LocationService] Error calculando H3: $e');
+            _h3Index = null;
+          }
+      print('🟢 [LocationService] posición: lat=$_latitude, lng=$_longitude, acc=$_accuracy, h3=$_h3Index');
+      return true;
     }catch(e, st){
       print('🔴 [LocationService] ERROR: $e');
       print(st);

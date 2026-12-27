@@ -20,6 +20,7 @@ async function authenticateSession(req, res, next) {
     });
   }
 
+  console.log("data",data)
   req.user = data.user;
 
   next();

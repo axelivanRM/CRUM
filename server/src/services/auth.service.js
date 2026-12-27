@@ -14,8 +14,6 @@ async function login({ username, password }) {
      return false;
   }
 
-
-
   //verify the password using the verify function from hash.js
   const isValidPassword = await verifyHash(
     resultQueryUsers.rows[0].password,
@@ -42,6 +40,20 @@ async function login({ username, password }) {
 
   await query(textQuerySessions, paramsQuerySessions);
 
+  let details = {};
+  if(resultQueryUsers.rows[0].role == "AMBULANCE"){
+    const detailsQuery = await query(`SELECT license_plate, ambulance_type, operational_base
+                                     FROM ambulances WHERE ambulance_id=$1`
+                                     , [resultQueryUsers.rows[0].user_id]);
+
+    details = detailsQuery.rows[0] ?? {};
+  }else if(resultQueryUsers.rows[0].role == "OPERATOR"){
+    const detailsQuery = await query(`SELECT full_name, headquarters 
+                                      FROM operators WHERE operator_id=$1`
+                                      , [resultQueryUsers.rows[0].user_id])
+    details = detailsQuery.rows[0] ?? {};
+  }
+
   return {
     user: {
       id: resultQueryUsers.rows[0].user_id,
@@ -49,6 +61,7 @@ async function login({ username, password }) {
       role: resultQueryUsers.rows[0].role,
     },
     session: { token, expiresAt },
+    details
   };
 }
 
@@ -68,6 +81,21 @@ async function validateToken(token) {
     return false;
   }
 
+  let details = {};
+  if(resultQuery.rows[0].role == "AMBULANCE"){
+    const detailsQuery = await query(`SELECT license_plate, ambulance_type, operational_base
+                                     FROM ambulances WHERE ambulance_id=$1`
+                                     , [resultQuery.rows[0].user_id]);
+
+    details = detailsQuery.rows[0] ?? {};
+  }else if(resultQuery.rows[0].role == "OPERATOR"){
+    const detailsQuery = await query(`SELECT full_name, headquarters 
+                                      FROM operators WHERE operator_id=$1`
+                                      , [resultQuery.rows[0].user_id])
+    details = detailsQuery.rows[0] ?? {};
+  }
+
+
   return {
     user: {
       id: resultQuery.rows[0].user_id,
@@ -78,6 +106,7 @@ async function validateToken(token) {
       token,
       expiresAt: resultQuery.rows[0].expires_at,
     },
+    details
   };
 }
 

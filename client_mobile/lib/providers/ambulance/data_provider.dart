@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 // Services
 import 'package:crum_mobile/services/api/api.dart';
 import 'package:crum_mobile/services/location/get_current_position.dart';
+import 'package:crum_mobile/services/auth/session.dart';
 
 // Models
 import 'package:crum_mobile/models/assignment.dart';
@@ -10,7 +11,7 @@ import 'package:crum_mobile/models/message.dart';
 import 'package:crum_mobile/models/ambulance_data.dart';
 
 
-//Location
+//Location - permision
   enum LocationPermissionStatus { unknown, granted, denied }
 
 //principal class provider
@@ -75,7 +76,7 @@ class AmbulanceDataProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  // Location - permission
+  // Location - permision
 
   LocationPermissionStatus _locationPermissionStatus = LocationPermissionStatus.unknown;
   LocationPermissionStatus get locationPermissionStatus => _locationPermissionStatus;
@@ -94,5 +95,53 @@ class AmbulanceDataProvider extends ChangeNotifier {
     await _locationService.getCurrentPosition();
     notifyListeners();
   }
+
+  //Properties -status
+  String _status = 'AVAILABLE';
+  String get status => _status;
+
+  void setStatus(String value) {
+  _status = value;
+  notifyListeners();
+  }
+
+//Properties - isAvailable
+  bool _isReceivingAssignments = true;
+  bool get isReceivingAssignments => _isReceivingAssignments;
+
+  void setReceivingAssignments(bool value) {
+  _isReceivingAssignments = value;
+  notifyListeners();
+  }
+
+//Properties - Ambulance
+
+Map<String, dynamic>? buildAmbulancePayload() {
+   if (!hasLocationPermission) return null;
+   if (!locationService.hasLocation) return null;
+
+  final user = Session.user;
+  if (user == null) return null;
+
+  final details = user.details;
+  if (details == null) return null;
+
+  return {
+    'data': {
+      'id': user.id,
+      'licensePlate': details['license_plate'],
+      'ambulanceType': details['ambulance_type'],
+      'operationalBase': details['operational_base'],
+      'status': _status,
+      'isReceivingAssignments': _isReceivingAssignments,
+      'location': {
+        'latitude': locationService.latitude,
+        'longitude': locationService.longitude,
+        'h3Index': locationService.h3Index,
+      },
+    },
+    'timestamp': DateTime.now().toUtc().toIso8601String(),
+  };
+}
 
 }
