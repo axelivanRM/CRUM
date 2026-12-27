@@ -1,8 +1,14 @@
-import 'package:crum_mobile/providers/ambulance/data_provider.dart';
-import 'package:provider/provider.dart';
+import 'package:crum_mobile/services/api/api.dart';
+import 'package:flutter/widgets.dart';
+
+// Session
 import 'package:crum_mobile/services/auth/session.dart';
 
-import 'package:flutter/widgets.dart';
+// Providers
+import 'package:provider/provider.dart';
+import 'package:crum_mobile/providers/ambulance/data_provider.dart';
+
+// Widgets
 import 'package:crum_mobile/widgets/ui/chat/chat.dart';
 import 'package:crum_mobile/widgets/ui/cards/card_container.dart';
 
@@ -62,13 +68,27 @@ class ChatCard extends StatelessWidget {
     final ambulanceData = ambulanceDataProvider.ambulanceData;
     final assignment = ambulanceData.activeAssignment;
 
-    // ---------------- CHAT CARD ----------------
+    // ---------------- HANDLERS ----------------
     void handleExpand() {
       setPanel(2);
     }
 
     void handleCollapse() {
       setPanel(1);
+    }
+
+    Future<void> handleSendMessage(String content) async {
+      debugPrint('Message sent: $content');
+
+      final message = await api.sendMessage(
+        assignment!.id,
+        (Session.user?.id)!,
+        assignment.emergency.operatorId,
+        content,
+        DateTime.now(),
+      );
+
+      ambulanceDataProvider.addMessage(message);
     }
 
     return CardContainer(
@@ -78,9 +98,7 @@ class ChatCard extends StatelessWidget {
         unreadCount: 2,
         context: assignment?.status ?? 'N/A',
         fastMessages: fastMessages,
-        onSendMessage: (content) async {
-          debugPrint('Enviando mensaje: $content');
-        },
+        onSendMessage: handleSendMessage,
         onExpanded: handleExpand,
         onCollapsed: handleCollapse,
         expanded: expanded,

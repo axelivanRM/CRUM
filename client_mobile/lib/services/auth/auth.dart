@@ -12,19 +12,15 @@ class Auth {
       authenticated: false,
     );
 
-    if (response is! Map ||
-        response['data']['user'] is! Map ||
-        response['data']['session'] is! Map ||
-        response['data']['session']['token'] == null ||
-        response['data']['session']['expiresAt'] == null) {
-      throw Exception('Respuesta del servidor no válida.');
+    if (response.success != true || response.data == null) {
+      throw Exception(response.message);
     }
 
     // Save session data using SessionService
     Session.saveSession(
-      token: response['data']['session']['token'].toString(),
-      user: User.fromJson(response['data']['user']),
-      expiresAt: response['data']['session']['expiresAt'].toString(),
+      token: response.data!['session']['token'].toString(),
+      user: User.fromJson(response.data!['user']),
+      expiresAt: response.data!['session']['expiresAt'].toString(),
     );
   }
 

@@ -1,6 +1,5 @@
 import 'package:crum_mobile/models/assignment.dart';
 import 'package:crum_mobile/widgets/ambulance/dashboard/views/default/panels/active_assignment/widgets/chat_card.dart';
-import 'package:crum_mobile/widgets/ui/cards/card_container.dart';
 import 'package:crum_mobile/widgets/ui/panels/panel.dart';
 import 'package:material_ui/material_ui.dart';
 

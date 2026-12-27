@@ -52,9 +52,9 @@ class Chat extends StatefulWidget {
 class ChatState extends State<Chat> {
   bool isExpanded = false;
   bool isLoading = false;
+  bool? isError = false;
 
   String content = '';
-  String? error;
 
   final TextEditingController controller = TextEditingController();
   final ScrollController scrollController = ScrollController();
@@ -149,7 +149,7 @@ class ChatState extends State<Chat> {
 
     setState(() {
       isLoading = true;
-      error = null;
+      isError = null;
     });
 
     try {
@@ -160,12 +160,13 @@ class ChatState extends State<Chat> {
       setState(() {
         content = '';
         controller.clear();
+        isError = false;
       });
     } catch (e) {
       if (!mounted) return;
 
       setState(() {
-        error = 'Error al enviar el mensaje';
+        isError = true;
       });
     } finally {
       if (mounted) {
