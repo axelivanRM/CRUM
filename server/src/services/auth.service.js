@@ -3,16 +3,18 @@ import crypto from "crypto";
 import { verifyHash } from "../utils/hash.js";
 
 async function login({ username, password }) {
+
   //validate user and password in the database
   const textQueryUsers = `SELECT user_id, username, password, role FROM users
                             WHERE username = $1`;
   const paramsQueryUsers = [username];
   const resultQueryUsers = await query(textQueryUsers, paramsQueryUsers);
-
   // If the user is not found or the password is invalid, throw an error
   if (resultQueryUsers.rows.length === 0) {
-    return false;
+     return false;
   }
+
+
 
   //verify the password using the verify function from hash.js
   const isValidPassword = await verifyHash(

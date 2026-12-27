@@ -5,7 +5,6 @@ import { getIO } from "./../index.js";
 // On data update, update the ambulance map
 function dataUpdate(socket, data) {
   ambulances.set(socket.user.id, data);
-  //console.log(ambulances.get(400));
 }
 
 function receiveResponse(socket, data){

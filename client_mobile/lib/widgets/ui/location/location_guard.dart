@@ -71,12 +71,17 @@ class _LocationGuardState extends State<LocationGuard> {
         await LocationPermissionService.ensureLocationPermission(context);
         print('🟡 [LocationGuard] Resultado: granted=$granted');
     if (!mounted) return;
-    context.read<AmbulanceDataProvider>().setLocationPermissionStatus(
-          granted
-              ? LocationPermissionStatus.granted
-              : LocationPermissionStatus.denied,
-        );
-       print('🟡 [LocationGuard] Estado actualizado en el provider');
+
+    if(granted){
+      print('🟡 [LocationGuard] Permiso OK → obteniendo posición...');
+      await context.read<AmbulanceDataProvider>().getPosition();
+      print('🟡 [LocationGuard] getPosition terminó');
+      print('🟡 [LocationGuard] Permiso concedido');
+      context.read<AmbulanceDataProvider>().setLocationPermissionStatus(LocationPermissionStatus.granted);
+    }else{
+        context.read<AmbulanceDataProvider>().setLocationPermissionStatus(LocationPermissionStatus.denied);   
+        print('🟡 [LocationGuard] Permiso denegado');  
+    }
   } catch (e, st) {
     print('🔴 [LocationGuard] ERROR: $e');
     print(st);

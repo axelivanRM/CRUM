@@ -1,9 +1,9 @@
 import { io } from "socket.io-client";
 
-const TOKEN_OPERADOR = "0c7020a3a331bbe5780917295c8e6b41dfeb998e2855cc6c4e659e83bdb2b892";
+const TOKEN_OPERADOR = "15ac6853b443bf72ba7f9435371c16b75c9844739f3aad12636175e0d105ebbb";
 
-const idOperator = 1;
-const username = "operador@crum.com";
+const idOperator = 2;
+const username = "operador@gmail.com";
 const role = "OPERATOR";
 
 const socket = io("http://localhost:3000", {
