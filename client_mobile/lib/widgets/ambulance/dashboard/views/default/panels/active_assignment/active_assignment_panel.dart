@@ -3,6 +3,10 @@ import 'package:crum_mobile/widgets/ambulance/dashboard/views/default/panels/act
 import 'package:crum_mobile/widgets/ui/panels/panel.dart';
 import 'package:material_ui/material_ui.dart';
 
+// Providers
+import 'package:provider/provider.dart';
+import 'package:crum_mobile/providers/ambulance/data_provider.dart';
+
 import './widgets/status_card.dart';
 
 class ActiveAssignmentPanel extends StatefulWidget {
@@ -16,7 +20,7 @@ class ActiveAssignmentPanel extends StatefulWidget {
 
 class _ActiveAssignmentPanelState extends State<ActiveAssignmentPanel> {
   final panelKey = GlobalKey<PanelState>();
-  double snapPoint = 0.48;
+  double snapPoint = 0;
   bool isExpanded = false;
 
   void setPanelSnapPoint(double value) {
@@ -25,38 +29,40 @@ class _ActiveAssignmentPanelState extends State<ActiveAssignmentPanel> {
     });
   }
 
-  void handleSnap(double point) {
-    if (point == 0.97) {
-      setState(() {
-        isExpanded = true;
-      });
-      debugPrint('Panel expandido, snap point: 0.97');
-    }
-    if (point == 0.48 || point == 0.12) {
-      setState(() {
-        isExpanded = false;
-      });
-      debugPrint('Panel colapsado, snap point: $point');
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
+    final ambulanceDataProvider = context.watch<AmbulanceDataProvider>();
     final assignment = widget.assignment;
+
+    void handleSnap(int point) {
+      if (point == 2) {
+        setState(() {
+          isExpanded = true;
+        });
+        ambulanceDataProvider.setIsReading(true);
+        ambulanceDataProvider.setUnreadMessagesCount(0);
+      }
+      if (point == 1 || point == 0) {
+        setState(() {
+          isExpanded = false;
+        });
+        ambulanceDataProvider.setIsReading(false);
+      }
+    }
 
     return Panel(
       key: panelKey,
-      snapPoints: const [0.12, 0.48, 0.97],
-      initialSnapPoint: 0.48,
+      initialSnap: 1,
       onSnap: handleSnap,
+      expandedIndex: 1,
+      expandedMinHeight: 178,
+      expandedChild: ChatCard(
+        setPanel: panelKey.currentState?.animateTo ?? (_) {},
+        expanded: isExpanded,
+      ),
       children: [
         StatusCard(status: assignment.status, startedAt: assignment.assignedAt),
-        Expanded(
-          child: ChatCard(
-            setPanel: panelKey.currentState?.animateTo ?? (_) {},
-            expanded: isExpanded,
-          ),
-        ),
+
         StatusCard(status: assignment.status, startedAt: assignment.assignedAt),
       ],
     );

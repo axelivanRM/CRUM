@@ -1,5 +1,4 @@
 import 'package:crum_mobile/screens/ambulance_screen.dart';
-import 'package:crum_mobile/services/sockets/socket_provider.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:crum_mobile/services/auth/auth.dart';
@@ -9,7 +8,6 @@ import 'package:crum_mobile/widgets/button.dart';
 import 'package:crum_mobile/widgets/ui/header/logo.dart';
 import 'package:crum_mobile/widgets/text_field.dart';
 import 'package:crum_mobile/widgets/login_background.dart';
-import 'package:provider/provider.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});

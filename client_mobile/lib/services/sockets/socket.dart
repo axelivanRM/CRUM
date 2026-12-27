@@ -8,11 +8,11 @@ class SocketService {
   SocketService() {
     socket = IO.io(
       Config.apiUrl,
-      IO.OptionBuilder()
-          .setTransports(['websocket'])
-          .setExtraHeaders({'Cookie': 'token=${Session.token}'})
-          .disableAutoConnect()
-          .build(),
+      IO.OptionBuilder().setTransports(['websocket']).setExtraHeaders({
+        'Cookie': 'token=${Session.token}',
+      }).build(),
     );
+
+    socket.connect();
   }
 }

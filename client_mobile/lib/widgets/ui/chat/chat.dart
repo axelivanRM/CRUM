@@ -1,3 +1,4 @@
+import 'package:crum_mobile/theme/app_theme.dart';
 import 'package:flutter/widgets.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:crum_mobile/models/message.dart';
@@ -51,15 +52,14 @@ class Chat extends StatefulWidget {
 class ChatState extends State<Chat> {
   bool isExpanded = false;
   bool isLoading = false;
+  bool? isError = false;
 
   String content = '';
-  String? error;
 
   final TextEditingController controller = TextEditingController();
   final ScrollController scrollController = ScrollController();
 
-  static const primaryColor = Color(0xFF6650A4);
-  static const sentColor = Color(0xFFDCD5E9);
+  final GlobalKey<ChatInputState> chatInputKey = GlobalKey<ChatInputState>();
 
   Message? get lastMessage {
     if (widget.messages.isEmpty) return null;
@@ -115,6 +115,25 @@ class ChatState extends State<Chat> {
     updateExpanded(!isExpanded);
   }
 
+  void writeHandler() {
+    toggleExpanded();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+
+      chatInputKey.currentState?.focusInput();
+    });
+  }
+
+  void dictateHandler() {
+    toggleExpanded();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      chatInputKey.currentState?.startDictation();
+    });
+  }
+
   void setContent(String value) {
     setState(() {
       content = value;
@@ -130,7 +149,7 @@ class ChatState extends State<Chat> {
 
     setState(() {
       isLoading = true;
-      error = null;
+      isError = null;
     });
 
     try {
@@ -141,12 +160,13 @@ class ChatState extends State<Chat> {
       setState(() {
         content = '';
         controller.clear();
+        isError = false;
       });
     } catch (e) {
       if (!mounted) return;
 
       setState(() {
-        error = 'Error al enviar el mensaje';
+        isError = true;
       });
     } finally {
       if (mounted) {
@@ -162,14 +182,13 @@ class ChatState extends State<Chat> {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 300),
       curve: Curves.easeInOutQuad,
-      height: isExpanded ? MediaQuery.sizeOf(context).height : 150,
       child: Column(
         children: [
           _buildHeader(),
-
+          Container(padding: AppTheme.paddingSm / 2),
           Expanded(
             child: AnimatedSwitcher(
-              duration: const Duration(milliseconds: 250),
+              duration: const Duration(milliseconds: 150),
               child: isExpanded ? _buildExpanded() : _buildCollapsed(),
             ),
           ),
@@ -182,26 +201,25 @@ class ChatState extends State<Chat> {
     return GestureDetector(
       onTap: toggleExpanded,
       behavior: HitTestBehavior.opaque,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 6),
+      child: IntrinsicHeight(
         child: Row(
           children: [
-            FaIcon(
-              isExpanded
-                  ? FontAwesomeIcons.chevronDown
-                  : FontAwesomeIcons.chevronRight,
-              size: 16,
-              color: const Color(0xFF222222),
-            ),
-
-            const SizedBox(width: 12),
-
-            const Text(
-              'Mensajes',
-              style: TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.w700,
-                color: Color(0xFF222222),
+            Container(
+              padding: EdgeInsets.symmetric(
+                horizontal: AppTheme.paddingSm.left,
+              ),
+              child: Row(
+                children: [
+                  FaIcon(
+                    isExpanded
+                        ? FontAwesomeIcons.chevronDown
+                        : FontAwesomeIcons.chevronRight,
+                    size: AppTheme.subtitle.fontSize,
+                    color: AppTheme.cardForeground,
+                  ),
+                  SizedBox(width: AppTheme.paddingSm.left),
+                  const Text('Mensajes', style: AppTheme.title),
+                ],
               ),
             ),
 
@@ -209,27 +227,23 @@ class ChatState extends State<Chat> {
 
             if (!isExpanded && widget.unreadCount > 0)
               Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 5,
-                ),
+                padding: AppTheme.paddingText,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFC84C52),
-                  borderRadius: BorderRadius.circular(20),
+                  color: AppTheme.alert,
+                  borderRadius: BorderRadius.all(AppTheme.radiusSm),
                 ),
                 child: Row(
                   children: [
-                    const FaIcon(
-                      FontAwesomeIcons.bell,
-                      color: Color(0xFFFFFFFF),
-                      size: 12,
+                    FaIcon(
+                      FontAwesomeIcons.solidMessage,
+                      color: AppTheme.alertForeground,
+                      size: AppTheme.base.fontSize,
                     ),
-                    const SizedBox(width: 7),
+                    const SizedBox(width: 9),
                     Text(
-                      '${widget.unreadCount} mensajes nuevos',
-                      style: const TextStyle(
-                        color: Color(0xFFFFFFFF),
-                        fontSize: 12,
+                      '${widget.unreadCount} ${widget.unreadCount > 1 ? 'mensajes nuevos' : 'mensaje nuevo'}',
+                      style: AppTheme.base.copyWith(
+                        color: AppTheme.alertForeground,
                       ),
                     ),
                   ],
@@ -245,58 +259,68 @@ class ChatState extends State<Chat> {
     return Column(
       children: [
         Expanded(
-          child: Align(
-            alignment: Alignment.center,
-            child: Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
-              decoration: BoxDecoration(
-                color: const Color(0xFFECEDEF),
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Text(
-                lastMessage?.content ?? 'No hay mensajes disponibles',
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontSize: 14,
-                  height: 1.25,
-                  color: Color(0xFF333333),
+          child: GestureDetector(
+            onTap: toggleExpanded,
+            behavior: HitTestBehavior.opaque,
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Container(
+                height:
+                    AppTheme.base.fontSize! * 1.5 * 2 +
+                    AppTheme.paddingText.vertical,
+                width: double.infinity,
+                padding: AppTheme.paddingText,
+                decoration: BoxDecoration(
+                  color: AppTheme.tertiary,
+                  borderRadius: BorderRadius.all(AppTheme.radiusSm),
+                ),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    lastMessage?.content ?? 'No hay mensajes disponibles',
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.base,
+                  ),
                 ),
               ),
             ),
           ),
         ),
 
-        Row(
-          children: [
-            Expanded(
-              child: _collapsedButton(
-                label: 'Enterado',
-                onTap: () => sendMessage('Enterado'),
+        Container(padding: AppTheme.paddingSm / 2),
+
+        IntrinsicHeight(
+          child: Row(
+            children: [
+              Expanded(
+                child: _collapsedButton(
+                  label: 'Enterado',
+                  onTap: () => sendMessage('Enterado'),
+                ),
               ),
-            ),
 
-            const SizedBox(width: 8),
+              Container(padding: AppTheme.paddingSm / 2),
 
-            Expanded(
-              child: _collapsedButton(
-                label: 'Escribir',
-                icon: FontAwesomeIcons.keyboard,
-                onTap: toggleExpanded,
+              Expanded(
+                child: _collapsedButton(
+                  label: 'Escribir',
+                  icon: FontAwesomeIcons.keyboard,
+                  onTap: writeHandler,
+                ),
               ),
-            ),
 
-            const SizedBox(width: 8),
+              Container(padding: AppTheme.paddingSm / 2),
 
-            Expanded(
-              child: _collapsedButton(
-                label: 'Dictar',
-                icon: FontAwesomeIcons.microphone,
-                onTap: widget.onDictate ?? toggleExpanded,
+              Expanded(
+                child: _collapsedButton(
+                  label: 'Dictar',
+                  icon: FontAwesomeIcons.microphone,
+                  onTap: dictateHandler,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ],
     );
@@ -310,24 +334,22 @@ class ChatState extends State<Chat> {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        height: 52,
+        padding: AppTheme.paddingSm,
         decoration: BoxDecoration(
-          color: sentColor,
-          borderRadius: BorderRadius.circular(22),
+          color: AppTheme.secondary,
+          borderRadius: BorderRadius.all(AppTheme.radiusSm),
         ),
-        child: Row(
+        child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             if (icon != null) ...[
               FaIcon(icon, size: 17, color: const Color(0xFF333333)),
               const SizedBox(width: 8),
             ],
-            Flexible(
-              child: Text(
-                label,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 13, color: Color(0xFF333333)),
-              ),
+            Text(
+              label,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(fontSize: 13, color: Color(0xFF333333)),
             ),
           ],
         ),
@@ -336,56 +358,113 @@ class ChatState extends State<Chat> {
   }
 
   Widget _buildExpanded() {
-    return Padding(
+    return Column(
       key: const ValueKey('expanded'),
-      padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-      child: Column(
-        children: [
-          Expanded(
-            child: ListView.builder(
-              controller: scrollController,
-              padding: const EdgeInsets.only(top: 4, bottom: 8),
-              itemCount: widget.messages.length,
-              itemBuilder: (context, index) {
-                final message = widget.messages[index];
+      children: [
+        Expanded(
+          child: Container(
+            clipBehavior: Clip.hardEdge,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.all(AppTheme.radiusSm),
+            ),
+            child: Stack(
+              children: [
+                // Messages List
+                Positioned.fill(
+                  child: ListView(
+                    reverse: true,
+                    controller: scrollController,
+                    children: [
+                      Container(padding: AppTheme.paddingSm / 2),
 
-                return ChatMessage(
-                  message: message,
-                  isSent: message.senderId == widget.senderId,
-                );
-              },
+                      ...widget.messages.reversed.toList().asMap().entries.map((
+                        entry,
+                      ) {
+                        final index = entry.key;
+                        final message = entry.value;
+                        final reversedMessages = widget.messages.reversed
+                            .toList();
+
+                        final isFirstInSequence =
+                            index == reversedMessages.length - 1 ||
+                            message.senderId !=
+                                reversedMessages[index + 1].senderId;
+
+                        return ChatMessage(
+                          message: message,
+                          isSentByMe: message.senderId == widget.senderId,
+                          isFirstInSequence: isFirstInSequence,
+                        );
+                      }),
+
+                      Container(padding: AppTheme.paddingSm / 2),
+                    ],
+                  ),
+                ),
+                // Top Shadow
+                Positioned(
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  child: IgnorePointer(
+                    child: Container(
+                      height: AppTheme.paddingMd.top,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [Color(0x15000000), Color(0x00000000)],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+
+                // Bottom Shadow
+                Positioned(
+                  bottom: 0,
+                  left: 0,
+                  right: 0,
+                  child: IgnorePointer(
+                    child: Container(
+                      height: AppTheme.paddingMd.bottom,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.bottomCenter,
+                          end: Alignment.topCenter,
+                          colors: [Color(0x15000000), Color(0x00000000)],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
+        ),
 
-          if (error != null)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 5),
-              child: Text(
-                error!,
-                style: const TextStyle(color: Color(0xFFC84C52), fontSize: 12),
-              ),
-            ),
+        Container(padding: AppTheme.paddingSm / 2),
 
-          ChatQuickMessages(
-            messages: availableFastMessages,
-            onSelected: setContent,
-          ),
+        ChatQuickMessages(
+          messages: availableFastMessages,
+          onSelected: setContent,
+        ),
 
-          const SizedBox(height: 8),
+        Container(padding: AppTheme.paddingSm / 2),
 
-          ChatInput(
-            controller: controller,
-            isLoading: isLoading,
-            onChanged: (value) {
-              setState(() {
-                content = value;
-              });
-            },
-            onSend: () => sendMessage(),
-            onDictate: widget.onDictate,
-          ),
-        ],
-      ),
+        ChatInput(
+          key: chatInputKey,
+          controller: controller,
+          isLoading: isLoading,
+          onChanged: (value) {
+            setState(() {
+              content = value;
+            });
+          },
+          onSend: () => sendMessage(),
+          onDictate: widget.onDictate,
+        ),
+      ],
     );
   }
 }

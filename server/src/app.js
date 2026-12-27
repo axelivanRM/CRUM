@@ -20,6 +20,7 @@ import hospitalsRoutes from "./routes/hospitals.route.js";
 import service from "./services/algorithm.service.js";
 import ambulanceRoutes from "./routes/ambulance.route.js";
 import assignmetsRoutes from "./routes/assignments.route.js";
+import messageRoutes from "./routes/message.route.js";
 
 const app = express();
 const PORT = process.env.PORT || 8080;
@@ -37,12 +38,13 @@ app.use(express.json());
 // API Routes
 app.use("/users", userRoutes);
 app.use("/auth", authRoutes);
-app.use("/emergencies", auth.authenticateSession, emergenciesRoutes);
-app.use("/operator", auth.authenticateSession, operatorRoutes);
-app.use("/tracking", auth.authenticateSession, trackingRoutes);
+app.use("/emergencies", auth.session, emergenciesRoutes);
+app.use("/operator", auth.session, operatorRoutes);
+app.use("/tracking", auth.session, trackingRoutes);
 app.use("/hospitals", hospitalsRoutes);
-app.use("/ambulance", auth.authenticateSession, ambulanceRoutes);
+app.use("/ambulance", auth.session, ambulanceRoutes);
 app.use("/assignmets", assignmetsRoutes);
+app.use("/message", auth.session, messageRoutes);
 
 app.use("/algorithmTest", async (req, res) => {
   res.send(await service.manager(req.body));

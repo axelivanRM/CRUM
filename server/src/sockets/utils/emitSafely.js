@@ -9,8 +9,8 @@ export default function emitSafely(
   const io = getIO();
 
   const room = `user:${recipientId}`;
-  const interval = 10_000;
-  const maxDuration = 1 * 60 * 1000;
+  const interval = 5_000; // Every 10 seconds
+  const maxDuration = 1 * 60 * 1000; // For 1 minute
 
   const startTime = Date.now();
   let confirmed = false;
@@ -26,7 +26,7 @@ export default function emitSafely(
       finished = true;
       clearTimeout(timer);
 
-      // AQUÍ TERMINÓ EL TIEMPO MÁXIMO
+      // MAXIMUM TIME REACHED, CALL ON TIMEOUT
       onTimeout?.();
 
       return;
@@ -44,7 +44,7 @@ export default function emitSafely(
           confirmed = true;
           clearTimeout(timer);
 
-          // AQUÍ SE CONFIRMÓ LA RECEPCIÓN
+          // RECEIVED CONFIRMATION, CALL ON RECEIVED
           onReceived?.(socket.user.id, response);
         }
       });

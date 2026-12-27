@@ -1,3 +1,4 @@
+import 'package:crum_mobile/theme/app_theme.dart';
 import 'package:flutter/widgets.dart';
 
 class ChatQuickMessages extends StatelessWidget {
@@ -16,31 +17,30 @@ class ChatQuickMessages extends StatelessWidget {
       return const SizedBox.shrink();
     }
 
-    return SizedBox(
-      height: 42,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        itemCount: messages.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 7),
-        itemBuilder: (context, index) {
-          final message = messages[index];
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          for (int index = 0; index < messages.length; index++) ...[
+            if (index > 0) SizedBox(width: AppTheme.paddingSm.horizontal / 2),
 
-          return GestureDetector(
-            onTap: () => onSelected(message),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: const Color(0xFFDCD5E9),
-                borderRadius: BorderRadius.circular(22),
-              ),
-              child: Text(
-                message,
-                style: const TextStyle(color: Color(0xFF333333), fontSize: 13),
+            GestureDetector(
+              onTap: () => onSelected(messages[index]),
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: AppTheme.secondary,
+                  borderRadius: BorderRadius.all(AppTheme.radiusSm),
+                ),
+                child: Text(messages[index], style: AppTheme.base),
               ),
             ),
-          );
-        },
+          ],
+        ],
       ),
     );
   }

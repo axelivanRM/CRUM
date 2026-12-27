@@ -5,8 +5,8 @@ class Message {
   final int receiverId;
   final String content;
   final DateTime? sentAt;
-  final DateTime? receivedAt;
-  final DateTime? readAt;
+  DateTime? receivedAt;
+  DateTime? readAt;
   String status;
 
   Message({
@@ -28,10 +28,15 @@ class Message {
       senderId: json['senderId'],
       receiverId: json['receiverId'],
       content: json['content'],
-      receivedAt: json['receivedAt'] != null
-          ? DateTime.parse(json['receivedAt'])
+      sentAt: json['sentAt'] != null
+          ? DateTime.parse(json['sentAt']).toLocal()
           : null,
-      readAt: json['readAt'] != null ? DateTime.parse(json['readAt']) : null,
+      receivedAt: json['receivedAt'] != null
+          ? DateTime.parse(json['receivedAt']).toLocal()
+          : null,
+      readAt: json['readAt'] != null
+          ? DateTime.parse(json['readAt']).toLocal()
+          : null,
       status: json['status'],
     );
   }

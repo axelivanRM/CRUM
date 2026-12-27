@@ -1,133 +1,262 @@
 import 'package:crum_mobile/theme/app_theme.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 
-import 'dart:math' as math;
-
+/// Panel inferior con 3 snaps:
+///   0 -> solo se ve el primer hijo
+///   1 -> se ven todos los hijos
+///   2 -> ocupa el 97% de la altura disponible
 class Panel extends StatefulWidget {
   final List<Widget> children;
 
-  final List<double> snapPoints;
+  /// Ocupa el espacio sobrante, así que
+  /// por dentro puede usar Expanded o ListView.
+  final Widget? expandedChild;
 
-  final double initialSnapPoint;
+  /// Posición de [expandedChild] entre [children]: 0 es antes del primero.
+  /// Si es null, va al final.
+  final int? expandedIndex;
+
+  /// Altura mínima de [expandedChild].
+  final double expandedMinHeight;
+
+  /// Índice del snap inicial: 0, 1 o 2.
+  final int initialSnap;
   final Duration animationDuration;
-  final ValueChanged<double>? onSnap;
+  final ValueChanged<int>? onSnap;
 
   const Panel({
     super.key,
     required this.children,
-    required this.snapPoints,
-    this.initialSnapPoint = 0.15,
+    this.expandedChild,
+    this.expandedIndex,
+    this.expandedMinHeight = 200,
+    this.initialSnap = 0,
     this.animationDuration = const Duration(milliseconds: 300),
     this.onSnap,
-  }) : assert(snapPoints.length > 0),
-       assert(initialSnapPoint >= 0 && initialSnapPoint <= 1);
+  }) : assert(children.length > 0),
+       assert(initialSnap >= 0 && initialSnap <= 2),
+       assert(
+         expandedIndex == null ||
+             (expandedIndex >= 0 && expandedIndex <= children.length),
+       );
 
   @override
   State<Panel> createState() => PanelState();
 }
 
 class PanelState extends State<Panel> {
-  late double currentHeight;
-  double availableHeight = 0;
+  static const double _maxFraction = 0.97;
+  static const double _flingVelocity = 0.5;
 
-  bool isDragging = false;
+  late int currentSnap = widget.initialSnap;
 
-  void animateTo(double snapPoint) {
-    final target = _nearestSnapPoint(snapPoint);
+  double _availableHeight = 0;
+  double _firstChildHeight = 0;
+  double _beforeHeight = 0; // children antes de expandedChild
+  double _afterHeight = 0; // children después de expandedChild
 
-    setState(() {
-      isDragging = false;
-      currentHeight = target;
-    });
+  double get _gap => AppTheme.paddingMd.vertical / 2;
 
-    widget.onSnap?.call(target);
+  int get _expandedIndex => widget.expandedChild == null
+      ? widget.children.length
+      : widget.expandedIndex ?? widget.children.length;
+
+  /// Todo lo que no es expandedChild: children, separaciones y padding.
+  double get _fixedHeight {
+    var height = _beforeHeight + _afterHeight + AppTheme.paddingMd.vertical;
+
+    if (widget.expandedChild != null) {
+      if (_expandedIndex > 0) height += _gap;
+      if (_expandedIndex < widget.children.length) height += _gap;
+    }
+
+    return height;
   }
+
+  /// Altura en píxeles mientras se arrastra; null si no hay arrastre.
+  double? _dragHeight;
 
   @override
   void initState() {
     super.initState();
-    currentHeight = _nearestSnapPoint(widget.initialSnapPoint);
+    currentSnap = widget.initialSnap;
   }
 
-  double get minPoint => widget.snapPoints.reduce((a, b) => a < b ? a : b);
+  /// Alturas en píxeles de los 3 snaps.
+  List<double> get _snapHeights {
+    final maxHeight = _availableHeight * _maxFraction;
+    final expandedMin = widget.expandedChild == null
+        ? 0.0
+        : widget.expandedMinHeight;
 
-  double get maxPoint => widget.snapPoints.reduce((a, b) => a > b ? a : b);
+    // Si expandedChild va primero, el snap 0 lo muestra a él.
+    final first =
+        AppTheme.paddingMd.vertical +
+        (_expandedIndex == 0 ? expandedMin : _firstChildHeight);
 
-  double _nearestSnapPoint(double value) {
-    return widget.snapPoints.reduce(
-      (a, b) => (a - value).abs() < (b - value).abs() ? a : b,
+    final content = _fixedHeight + expandedMin;
+
+    return [
+      first.clamp(0.0, maxHeight),
+      content.clamp(0.0, maxHeight),
+      maxHeight,
+    ];
+  }
+
+  double get _currentHeight => _dragHeight ?? _snapHeights[currentSnap];
+
+  void animateTo(int snap) {
+    assert(snap >= 0 && snap <= 2);
+
+    setState(() {
+      _dragHeight = null;
+      currentSnap = snap;
+    });
+
+    widget.onSnap?.call(snap);
+  }
+
+  int _nearestSnap(double height) {
+    final heights = _snapHeights;
+    var nearest = 0;
+
+    for (var i = 1; i < heights.length; i++) {
+      if ((heights[i] - height).abs() < (heights[nearest] - height).abs()) {
+        nearest = i;
+      }
+    }
+
+    return nearest;
+  }
+
+  void _onDragStart(DragStartDetails details) {
+    setState(() => _dragHeight = _currentHeight);
+  }
+
+  void _onDragUpdate(DragUpdateDetails details) {
+    final heights = _snapHeights;
+
+    setState(() {
+      _dragHeight = (_currentHeight - details.delta.dy).clamp(
+        heights.first,
+        heights.last,
+      );
+    });
+  }
+
+  void _onDragEnd(DragEndDetails details) {
+    if (_availableHeight <= 0) return;
+
+    final heights = _snapHeights;
+    final height = _currentHeight;
+    final velocity = -details.velocity.pixelsPerSecond.dy / _availableHeight;
+
+    var target = _nearestSnap(height);
+
+    if (velocity > _flingVelocity) {
+      // Siguiente snap hacia arriba.
+      final next = heights.indexWhere((h) => h > height + 0.5);
+      if (next != -1) target = next;
+    } else if (velocity < -_flingVelocity) {
+      // Siguiente snap hacia abajo.
+      final previous = heights.lastIndexWhere((h) => h < height - 0.5);
+      if (previous != -1) target = previous;
+    }
+
+    animateTo(target);
+  }
+
+  void _onDragCancel() {
+    if (_dragHeight == null) return;
+    animateTo(_nearestSnap(_currentHeight));
+  }
+
+  void _onFirstChildHeight(double height) {
+    if (!mounted) return;
+    setState(() => _firstChildHeight = height);
+  }
+
+  void _onBeforeHeight(double height) {
+    if (!mounted) return;
+    setState(() => _beforeHeight = height);
+  }
+
+  void _onAfterHeight(double height) {
+    if (!mounted) return;
+    setState(() => _afterHeight = height);
+  }
+
+  /// Los children desde [start] hasta antes de [end].
+  Widget _buildGroup(int start, int end, ValueChanged<double> onHeight) {
+    return _MeasureHeight(
+      onChange: onHeight,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (int i = start; i < end; i++) ...[
+            if (i > start) SizedBox(height: _gap),
+            if (i == 0)
+              _MeasureHeight(
+                onChange: _onFirstChildHeight,
+                child: widget.children[i],
+              )
+            else
+              widget.children[i],
+          ],
+        ],
+      ),
     );
   }
 
-  void onDragStart(DragStartDetails details) {
-    setState(() {
-      isDragging = true;
-    });
-  }
+  Widget _buildContent(double panelHeight) {
+    final index = _expandedIndex;
+    final count = widget.children.length;
+    final remaining = panelHeight - _fixedHeight;
 
-  void onDragUpdate(DragUpdateDetails details) {
-    if (availableHeight <= 0) return;
-
-    setState(() {
-      currentHeight = (currentHeight - details.delta.dy / availableHeight)
-          .clamp(minPoint, maxPoint);
-    });
-  }
-
-  void onDragEnd(DragEndDetails details) {
-    if (availableHeight <= 0) return;
-
-    final velocity = -details.velocity.pixelsPerSecond.dy / availableHeight;
-
-    double target;
-
-    if (velocity.abs() > 0.5) {
-      final candidates = widget.snapPoints
-          .where(
-            (point) =>
-                velocity > 0 ? point > currentHeight : point < currentHeight,
-          )
-          .toList();
-
-      if (candidates.isNotEmpty) {
-        candidates.sort(
-          (a, b) =>
-              (a - currentHeight).abs().compareTo((b - currentHeight).abs()),
-        );
-
-        target = candidates.first;
-      } else {
-        target = _nearestSnapPoint(currentHeight);
-      }
-    } else {
-      target = _nearestSnapPoint(currentHeight);
-    }
-
-    setState(() {
-      isDragging = false;
-      currentHeight = target;
-    });
-
-    widget.onSnap?.call(target);
+    return Padding(
+      padding: AppTheme.paddingMd,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _buildGroup(0, index, _onBeforeHeight),
+          if (widget.expandedChild != null) ...[
+            if (index > 0) SizedBox(height: _gap),
+            SizedBox(
+              width: double.infinity,
+              height: remaining < widget.expandedMinHeight
+                  ? widget.expandedMinHeight
+                  : remaining,
+              child: widget.expandedChild,
+            ),
+            if (index < count) SizedBox(height: _gap),
+          ],
+          _buildGroup(index, count, _onAfterHeight),
+        ],
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        availableHeight = constraints.maxHeight;
+        _availableHeight = constraints.maxHeight;
 
         return Align(
           alignment: Alignment.bottomCenter,
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
-            onVerticalDragStart: onDragStart,
-            onVerticalDragUpdate: onDragUpdate,
-            onVerticalDragEnd: onDragEnd,
+            onVerticalDragStart: _onDragStart,
+            onVerticalDragUpdate: _onDragUpdate,
+            onVerticalDragEnd: _onDragEnd,
+            onVerticalDragCancel: _onDragCancel,
             child: AnimatedContainer(
-              duration: isDragging ? Duration.zero : widget.animationDuration,
+              duration: _dragHeight != null
+                  ? Duration.zero
+                  : widget.animationDuration,
               curve: Curves.easeOutQuad,
-              height: availableHeight * currentHeight,
+              height: _currentHeight,
               width: double.infinity,
               decoration: BoxDecoration(
                 color: AppTheme.background,
@@ -136,7 +265,6 @@ class PanelState extends State<Panel> {
               ),
               child: Stack(
                 children: [
-                  const SizedBox(height: 6),
                   Positioned(
                     top: 6,
                     left: 0,
@@ -152,41 +280,16 @@ class PanelState extends State<Panel> {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 4),
                   Positioned.fill(
                     child: ClipRect(
+                      // box.maxHeight es la altura animada del panel.
                       child: LayoutBuilder(
-                        builder: (context, box) {
-                          final minHeight = math.max(
-                            0.0,
-                            availableHeight * widget.initialSnapPoint - 15,
-                          );
-                          final height = math.max(box.maxHeight, minHeight);
-
-                          return OverflowBox(
-                            alignment: Alignment.topCenter,
-                            minHeight: height,
-                            maxHeight: height,
-                            child: Padding(
-                              padding: AppTheme.paddingMd,
-                              child: Column(
-                                children: [
-                                  for (
-                                    int i = 0;
-                                    i < widget.children.length;
-                                    i++
-                                  ) ...[
-                                    if (i > 0)
-                                      SizedBox(
-                                        height: AppTheme.paddingMd.vertical / 2,
-                                      ),
-                                    widget.children[i],
-                                  ],
-                                ],
-                              ),
-                            ),
-                          );
-                        },
+                        builder: (context, box) => OverflowBox(
+                          alignment: Alignment.topCenter,
+                          minHeight: 0,
+                          maxHeight: double.infinity,
+                          child: _buildContent(box.maxHeight),
+                        ),
                       ),
                     ),
                   ),
@@ -197,5 +300,43 @@ class PanelState extends State<Panel> {
         );
       },
     );
+  }
+}
+
+/// Avisa cada vez que cambia la altura de su hijo.
+class _MeasureHeight extends SingleChildRenderObjectWidget {
+  final ValueChanged<double> onChange;
+
+  const _MeasureHeight({required this.onChange, required super.child});
+
+  @override
+  RenderObject createRenderObject(BuildContext context) =>
+      _RenderMeasureHeight(onChange);
+
+  @override
+  void updateRenderObject(
+    BuildContext context,
+    _RenderMeasureHeight renderObject,
+  ) {
+    renderObject.onChange = onChange;
+  }
+}
+
+class _RenderMeasureHeight extends RenderProxyBox {
+  ValueChanged<double> onChange;
+  double? _lastHeight;
+
+  _RenderMeasureHeight(this.onChange);
+
+  @override
+  void performLayout() {
+    super.performLayout();
+
+    final height = size.height;
+    if (height == _lastHeight) return;
+    _lastHeight = height;
+
+    // No se puede llamar a setState durante el layout.
+    WidgetsBinding.instance.addPostFrameCallback((_) => onChange(height));
   }
 }

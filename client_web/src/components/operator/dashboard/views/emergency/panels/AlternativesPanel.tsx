@@ -1,6 +1,6 @@
 import { useDashboardContext } from "@/contexts/operator/DashboardContext";
 import Card from "@/components/ui/cards/Card";
-import { socket } from "@/lib/sockets/socket";
+//import { socket } from "@/lib/sockets/socket";
 import { useState, useEffect } from "react";
 
 const TYPE_LABELS: Record<string, string> = {
@@ -52,22 +52,26 @@ export default function AlternativesPanel({
       return;
     }
 
+    /*
     socket.emit("operator:response", {
       id: operator?.id,
       key: alternatives.key,
       response: selectedAmbulance,
     });
+    */
 
     removeAlternatives(assignment.id);
   };
 
   const handleRejectAll = () => {
     // Enviamos false para decirle al backend que rechazamos todas
+    /*
     socket.emit("operator:response", {
       id: operator?.id,
       key: alternatives.key,
       response: false,
     });
+    */
 
     removeAlternatives(assignment.id);
   };

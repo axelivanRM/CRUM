@@ -1,6 +1,6 @@
 import service from "../services/auth.service.js";
 
-async function authenticateSession(req, res, next) {
+async function session(req, res, next) {
   const token = req.headers.cookie?.split("=")[1];
 
   if (!token) {
@@ -29,7 +29,7 @@ async function authenticateSession(req, res, next) {
 function operator(req, res, next) {
   const role = req.user.role;
 
-  if (req.user.role !== "OPERATOR" && req.user.role !== "ADMIN") {
+  if (role !== "OPERATOR" && role !== "ADMIN") {
     return res.status(403).json({
       success: false,
       message: "Acceso solo a operadores.",
@@ -52,10 +52,6 @@ function ambulance(req, res, next) {
   next();
 }
 
-const middleware = {
-  authenticateSession,
-  operator,
-  ambulance,
-};
+const middleware = { session, operator, ambulance };
 
 export default middleware;

@@ -1,20 +1,22 @@
-import 'package:crum_mobile/providers/ambulance/data_provider.dart';
-import 'package:provider/provider.dart';
+import 'package:crum_mobile/services/api/api.dart';
+import 'package:flutter/widgets.dart';
+
+// Session
 import 'package:crum_mobile/services/auth/session.dart';
 
-import 'package:flutter/widgets.dart';
+// Providers
+import 'package:provider/provider.dart';
+import 'package:crum_mobile/providers/ambulance/data_provider.dart';
+
+// Widgets
 import 'package:crum_mobile/widgets/ui/chat/chat.dart';
 import 'package:crum_mobile/widgets/ui/cards/card_container.dart';
 
 class ChatCard extends StatelessWidget {
-  final ValueChanged<double> setPanel;
+  final ValueChanged<int> setPanel;
   final bool expanded;
 
-  const ChatCard({
-    super.key,
-    required this.setPanel,
-    required this.expanded,
-  });
+  const ChatCard({super.key, required this.setPanel, required this.expanded});
 
   static const List<FastMessages> fastMessages = [
     FastMessages(
@@ -65,28 +67,40 @@ class ChatCard extends StatelessWidget {
     final ambulanceDataProvider = context.watch<AmbulanceDataProvider>();
     final ambulanceData = ambulanceDataProvider.ambulanceData;
     final assignment = ambulanceData.activeAssignment;
+    final unreadMessagesCount = ambulanceDataProvider.unreadMessagesCount;
 
-    // ---------------- CHAT CARD ----------------
+    // ---------------- HANDLERS ----------------
     void handleExpand() {
-      setPanel(0.97);
-      debugPrint('Chat expandido, snap point: 0.97');
+      setPanel(2);
+      ambulanceDataProvider.setIsReading(true);
+      ambulanceDataProvider.setUnreadMessagesCount(0);
     }
 
     void handleCollapse() {
-      setPanel(0.48);
-      debugPrint('Chat colapsado, snap point: 0.48');
+      setPanel(1);
+      ambulanceDataProvider.setIsReading(false);
+    }
+
+    Future<void> handleSendMessage(String content) async {
+      final message = await api.sendMessage(
+        assignment!.id,
+        (Session.user?.id)!,
+        assignment.emergency.operatorId,
+        content,
+        DateTime.now(),
+      );
+
+      ambulanceDataProvider.addMessage(message);
     }
 
     return CardContainer(
       child: Chat(
         senderId: (Session.user?.id)!,
         messages: assignment?.messages ?? [],
-        unreadCount: 0,
+        unreadCount: unreadMessagesCount,
         context: assignment?.status ?? 'N/A',
         fastMessages: fastMessages,
-        onSendMessage: (content) async {
-          debugPrint('Enviando mensaje: $content');
-        },
+        onSendMessage: handleSendMessage,
         onExpanded: handleExpand,
         onCollapsed: handleCollapse,
         expanded: expanded,
