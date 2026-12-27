@@ -5,8 +5,8 @@ class Message {
   final int receiverId;
   final String content;
   final DateTime? sentAt;
-  final DateTime? receivedAt;
-  final DateTime? readAt;
+  DateTime? receivedAt;
+  DateTime? readAt;
   String status;
 
   Message({

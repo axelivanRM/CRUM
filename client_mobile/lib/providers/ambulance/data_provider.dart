@@ -1,3 +1,4 @@
+import 'package:crum_mobile/services/sockets/socket.dart';
 import 'package:flutter/material.dart';
 
 // Services
@@ -10,9 +11,11 @@ import 'package:crum_mobile/models/ambulance_data.dart';
 
 class AmbulanceDataProvider extends ChangeNotifier {
   AmbulanceData _ambulanceData = AmbulanceData();
+  final SocketService _socketService = SocketService();
 
   AmbulanceData get ambulanceData => _ambulanceData;
 
+  // ------------ INITIALIZATION ------------
   AmbulanceDataProvider() {
     _init();
   }
@@ -20,9 +23,11 @@ class AmbulanceDataProvider extends ChangeNotifier {
   Future<void> _init() async {
     _ambulanceData = (await api.getAmbulanceData());
     _ambulanceData.isLoading = false;
+    _setupSocket();
     notifyListeners();
   }
 
+  // ------------ METHODS ------------
   void setAssignment(Assignment assignment) {
     _ambulanceData.activeAssignment = assignment;
     notifyListeners();
@@ -52,14 +57,24 @@ class AmbulanceDataProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void updateMessage(int messageId, String status) {
+  void updateMessage(Map<String, dynamic> data) {
     if (_ambulanceData.activeAssignment == null) return;
 
     final message = _ambulanceData.activeAssignment!.messages.firstWhere(
-      (message) => message.id == messageId,
+      (message) => message.id == data['id'],
     );
 
-    message.status = status;
+    if (data.containsKey('receivedAt')) {
+      message.receivedAt = data['receivedAt'];
+    }
+
+    if (data.containsKey('readAt')) {
+      message.readAt = data['readAt'];
+    }
+
+    if (data.containsKey('status')) {
+      message.status = data['status'];
+    }
 
     notifyListeners();
   }
@@ -67,5 +82,24 @@ class AmbulanceDataProvider extends ChangeNotifier {
   void clearAssignment() {
     _ambulanceData.activeAssignment = null;
     notifyListeners();
+  }
+
+  // ------------ SOCKET EVENTS ------------
+  void _setupSocket() {
+    _socketService.socket.on('message', (payload) {
+      final data = payload is List ? payload[0] : payload;
+      final callback = payload is List ? payload[1] : null;
+
+      addMessage(Message.fromJson(data));
+      callback?.call({
+        'received': true,
+        'receivedAt': DateTime.now().toIso8601String(),
+      });
+    });
+
+    _socketService.socket.on('message.update', (payload) {
+      final data = payload is List ? payload[0] : payload;
+      updateMessage(data);
+    });
   }
 }

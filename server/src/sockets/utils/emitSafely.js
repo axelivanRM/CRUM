@@ -9,7 +9,7 @@ export default function emitSafely(
   const io = getIO();
 
   const room = `user:${recipientId}`;
-  const interval = 10_000; // Every 10 seconds
+  const interval = 5_000; // Every 10 seconds
   const maxDuration = 1 * 60 * 1000; // For 1 minute
 
   const startTime = Date.now();
