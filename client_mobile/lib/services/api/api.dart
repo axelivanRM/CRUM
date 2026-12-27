@@ -34,11 +34,9 @@ class Api {
         'senderId': senderId,
         'receiverId': receiverId,
         'content': content,
-        'sentAt': sentAt.toIso8601String(),
+        'sentAt': sentAt.toUtc().toIso8601String(),
       },
     );
-
-    print('Response from sendMessage: $response');
 
     if (response.success != true || response.data == null) {
       throw Exception(response.message);

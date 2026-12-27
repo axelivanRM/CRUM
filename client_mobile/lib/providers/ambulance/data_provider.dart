@@ -12,8 +12,24 @@ import 'package:crum_mobile/models/ambulance_data.dart';
 class AmbulanceDataProvider extends ChangeNotifier {
   AmbulanceData _ambulanceData = AmbulanceData();
   final SocketService _socketService = SocketService();
+  bool _isReading = false;
+  int _unreadMessagesCount = 0;
 
+  // ------------ SETTERS ------------
+  void setIsReading(bool isReading) {
+    _isReading = isReading;
+    notifyListeners();
+  }
+
+  void setUnreadMessagesCount(int count) {
+    _unreadMessagesCount = count;
+    notifyListeners();
+  }
+
+  // ------------ GETTERS ------------
   AmbulanceData get ambulanceData => _ambulanceData;
+  bool get isReading => _isReading;
+  int get unreadMessagesCount => _unreadMessagesCount;
 
   // ------------ INITIALIZATION ------------
   AmbulanceDataProvider() {
@@ -89,6 +105,10 @@ class AmbulanceDataProvider extends ChangeNotifier {
     _socketService.socket.on('message', (payload) {
       final data = payload is List ? payload[0] : payload;
       final callback = payload is List ? payload[1] : null;
+
+      if (!_isReading) {
+        _unreadMessagesCount++;
+      }
 
       addMessage(Message.fromJson(data));
       callback?.call({

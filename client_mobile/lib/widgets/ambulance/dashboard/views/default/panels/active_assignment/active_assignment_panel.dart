@@ -3,6 +3,10 @@ import 'package:crum_mobile/widgets/ambulance/dashboard/views/default/panels/act
 import 'package:crum_mobile/widgets/ui/panels/panel.dart';
 import 'package:material_ui/material_ui.dart';
 
+// Providers
+import 'package:provider/provider.dart';
+import 'package:crum_mobile/providers/ambulance/data_provider.dart';
+
 import './widgets/status_card.dart';
 
 class ActiveAssignmentPanel extends StatefulWidget {
@@ -16,7 +20,7 @@ class ActiveAssignmentPanel extends StatefulWidget {
 
 class _ActiveAssignmentPanelState extends State<ActiveAssignmentPanel> {
   final panelKey = GlobalKey<PanelState>();
-  double snapPoint = 0.48;
+  double snapPoint = 0;
   bool isExpanded = false;
 
   void setPanelSnapPoint(double value) {
@@ -25,22 +29,26 @@ class _ActiveAssignmentPanelState extends State<ActiveAssignmentPanel> {
     });
   }
 
-  void handleSnap(int point) {
-    if (point == 2) {
-      setState(() {
-        isExpanded = true;
-      });
-    }
-    if (point == 1 || point == 0) {
-      setState(() {
-        isExpanded = false;
-      });
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
+    final ambulanceDataProvider = context.watch<AmbulanceDataProvider>();
     final assignment = widget.assignment;
+
+    void handleSnap(int point) {
+      if (point == 2) {
+        setState(() {
+          isExpanded = true;
+        });
+        ambulanceDataProvider.setIsReading(true);
+        ambulanceDataProvider.setUnreadMessagesCount(0);
+      }
+      if (point == 1 || point == 0) {
+        setState(() {
+          isExpanded = false;
+        });
+        ambulanceDataProvider.setIsReading(false);
+      }
+    }
 
     return Panel(
       key: panelKey,

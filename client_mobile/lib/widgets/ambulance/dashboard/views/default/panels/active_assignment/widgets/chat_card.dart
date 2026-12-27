@@ -67,19 +67,21 @@ class ChatCard extends StatelessWidget {
     final ambulanceDataProvider = context.watch<AmbulanceDataProvider>();
     final ambulanceData = ambulanceDataProvider.ambulanceData;
     final assignment = ambulanceData.activeAssignment;
+    final unreadMessagesCount = ambulanceDataProvider.unreadMessagesCount;
 
     // ---------------- HANDLERS ----------------
     void handleExpand() {
       setPanel(2);
+      ambulanceDataProvider.setIsReading(true);
+      ambulanceDataProvider.setUnreadMessagesCount(0);
     }
 
     void handleCollapse() {
       setPanel(1);
+      ambulanceDataProvider.setIsReading(false);
     }
 
     Future<void> handleSendMessage(String content) async {
-      debugPrint('Message sent: $content');
-
       final message = await api.sendMessage(
         assignment!.id,
         (Session.user?.id)!,
@@ -95,7 +97,7 @@ class ChatCard extends StatelessWidget {
       child: Chat(
         senderId: (Session.user?.id)!,
         messages: assignment?.messages ?? [],
-        unreadCount: 2,
+        unreadCount: unreadMessagesCount,
         context: assignment?.status ?? 'N/A',
         fastMessages: fastMessages,
         onSendMessage: handleSendMessage,
