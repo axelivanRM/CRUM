@@ -1,5 +1,6 @@
 import 'package:crum_mobile/models/assignment.dart';
 import 'package:crum_mobile/widgets/ambulance/dashboard/views/default/panels/active_assignment/widgets/chat_card.dart';
+import 'package:crum_mobile/widgets/ui/buttons/dual_slide_button.dart';
 import 'package:crum_mobile/widgets/ui/buttons/slide_button.dart';
 import 'package:crum_mobile/widgets/ui/panels/panel.dart';
 import 'package:material_ui/material_ui.dart';
@@ -66,8 +67,22 @@ class _ActiveAssignmentPanelState extends State<ActiveAssignmentPanel> {
 
         SlideButton(
           label: 'Llegué',
-          onConfirmed: () {
+          onConfirmed: (reset) {
             debugPrint('SlideButton confirmed');
+            reset();
+          },
+        ),
+
+        DualSlideButton(
+          leftLabel: 'Hospitalizar',
+          rightLabel: 'Finalizar',
+          onLeftConfirmed: (reset) {
+            debugPrint('Hospitalizar confirmed');
+            reset();
+          },
+          onRightConfirmed: (reset) {
+            debugPrint('Finalizar confirmed');
+            reset();
           },
         ),
       ],

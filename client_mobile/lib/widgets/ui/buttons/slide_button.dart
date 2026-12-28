@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class SlideButton extends StatefulWidget {
-  final VoidCallback onConfirmed;
+  /// Recibe [reset] para cancelar la carga y regresar el botón.
+  final void Function(VoidCallback reset) onConfirmed;
   final String label;
   final Color startColor;
   final Color? startTextColor;
@@ -41,7 +42,14 @@ class _SlideButtonState extends State<SlideButton>
     await _progress.animateTo(1, curve: Curves.easeOut);
     if (!mounted) return;
     setState(() => _loading = true);
-    widget.onConfirmed();
+    widget.onConfirmed(_reset);
+  }
+
+  Future<void> _reset() async {
+    if (!mounted || !_loading) return;
+    setState(() => _loading = false);
+    await _progress.animateBack(0, curve: Curves.easeOutCubic);
+    _done = false; // permite volver a deslizar
   }
 
   void _release() {
@@ -62,7 +70,7 @@ class _SlideButtonState extends State<SlideButton>
   @override
   Widget build(BuildContext context) {
     final padding = AppTheme.paddingSm.horizontal;
-    final thumbSize = _iconSize;
+    final thumbSize = _iconSize + (AppTheme.paddingSm * 1.625).horizontal;
 
     return Semantics(
       button: true,
@@ -87,7 +95,7 @@ class _SlideButtonState extends State<SlideButton>
                     // Base shadow
                     AppTheme.shadow.first.copyWith(
                       color: AppTheme.shadow.first.color.withValues(
-                        alpha: 0.25 * (1 - t * 2),
+                        alpha: 0.25 * (1 - t * 2).clamp(0.0, 1.0),
                       ),
                     ),
                     // Glow effect
@@ -125,7 +133,7 @@ class _SlideButtonState extends State<SlideButton>
                         onHorizontalDragEnd: (_) => _release(),
                         onHorizontalDragCancel: _release,
                         child: Container(
-                          padding: AppTheme.paddingSm,
+                          padding: AppTheme.paddingSm * 1.625,
                           decoration: const BoxDecoration(
                             color: AppTheme.cardBackground,
                             shape: BoxShape.circle,
@@ -135,10 +143,10 @@ class _SlideButtonState extends State<SlideButton>
                             child: _loading
                                 ? const CircularProgressIndicator(
                                     strokeWidth: 2.5,
-                                    color: Color(0xFF1C1B1F),
+                                    color: AppTheme.cardForeground,
                                   )
                                 : Padding(
-                                    padding: EdgeInsets.only(left: 2),
+                                    padding: const EdgeInsets.only(left: 2),
                                     child: FaIcon(
                                       FontAwesomeIcons.chevronRight,
                                       size: _iconSize,

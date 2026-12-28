@@ -27,8 +27,8 @@ abstract final class AppTheme {
 
   static const enRouteColor = Color(0xFF4577CE);
   static const onSceneColor = Color(0xFFCE4545);
-  static const hospitalRequestColor = Color(0xFFCE45C7);
-  static const onHospitalColor = Color(0xFFCE45C7);
+  static const hospitalRequestColor = Color(0xFFDC85D8);
+  static const onHospitalColor = Color(0xFFDC85D8);
   static const connectionLostColor = Color(0xFF888888);
 
   // ---------------- TEXT ----------------
