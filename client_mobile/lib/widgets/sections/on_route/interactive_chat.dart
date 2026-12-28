@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../ui/base_card.dart'; // Ajusta tus rutas
 import '../../ui/cards/card_container.dart'; // Asumo que este es tu componente para las cajitas
 import '../../../services/sockets/socket_service.dart';

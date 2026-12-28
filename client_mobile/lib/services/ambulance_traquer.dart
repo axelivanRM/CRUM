@@ -16,7 +16,7 @@ Timer? _timer;
         final payload = provider.ambulancePayload(0.0, 0.0);
         _socketService.socket.emit("ambulance:data.update", payload);
         print('📤 Ubicación enviada cada 10s');
-        print('ambulance:${payload}');
+        print('ambulance:$payload');
       }
     });
  }

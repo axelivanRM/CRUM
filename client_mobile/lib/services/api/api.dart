@@ -10,12 +10,21 @@ class Api {
   Future<AmbulanceData> getAmbulanceData() async {
     final response = await client.request('GET', '/ambulance/data');
 
-    if (response.success != true || response.data == null) {
-      throw Exception(response.message);
-    }
+  if (response.success != true) {
+    throw Exception(response.message);
+  }
+
+  // Si no hay asignación activa, el backend manda data: null
+  if (response.data == null) {
+    return AmbulanceData(activeAssignment: null);
+  }
+
+    final activeRaw = response.data!['activeAssignment'];
 
     return AmbulanceData(
-      activeAssignment: Assignment.fromJson(response.data!['activeAssignment']),
+      activeAssignment: activeRaw is Map
+       ? Assignment.fromJson(Map<String, dynamic>.from(activeRaw))
+       : null
     );
   }
 

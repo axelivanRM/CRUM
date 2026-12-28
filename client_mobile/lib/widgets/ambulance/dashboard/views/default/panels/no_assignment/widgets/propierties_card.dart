@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../../ui/base_card.dart';
+import '../../../../../../../ui/base_card.dart';
 
 class PropiertiesCard extends StatelessWidget{
 
@@ -10,6 +10,7 @@ class PropiertiesCard extends StatelessWidget{
 
   const PropiertiesCard({super.key, required this.title, required this.value, required this.subtitle});
 
+  @override
   Widget build(BuildContext context){
     return BaseCard(
       child: Column(

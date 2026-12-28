@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../widgets/sections/chat_panel/message_container.dart';
 import '../widgets/sections/chat_panel/message_input_bar.dart';
 
@@ -40,7 +40,7 @@ class _ChatPanelState extends State<ChatPanel> {
     return Column(
       children: [
         // 1. El área de mensajes
-        Container(
+        SizedBox(
           height: 250,
           child: widget.messages.isEmpty
               ? const Center(child: Text('Envía un mensaje para empezar'))

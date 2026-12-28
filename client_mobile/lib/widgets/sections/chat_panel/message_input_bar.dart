@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../sections/chat_panel/button_send.dart';
 
 class MessageInputBar extends StatelessWidget{

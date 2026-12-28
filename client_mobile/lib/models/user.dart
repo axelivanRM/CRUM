@@ -12,7 +12,7 @@ class User {
       username: json['username'], 
       role: json['role'],
       details: json['details'] is Map
-      ?Map<String, dynamic>.from(json['details'])
+      ? Map<String, dynamic>.from(json['details'])
       :null
       );
   }

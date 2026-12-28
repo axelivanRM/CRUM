@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../ui/base_card.dart';
 
@@ -8,6 +8,7 @@ class EmergencyCard extends StatelessWidget{
 
    const EmergencyCard({super.key, required this.emergency});
 
+  @override
   Widget build(BuildContext Context){
     return BaseCard(
       child: Text(

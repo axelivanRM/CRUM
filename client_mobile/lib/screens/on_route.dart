@@ -13,7 +13,7 @@ class OnRoute extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<AmbulanceProvider>(context);
-    final SocketService _socketService = SocketService();
+    final SocketService socketService = SocketService();
 
     if (!provider.isOnRoute) {
       return const Scaffold(
@@ -59,55 +59,53 @@ class OnRoute extends StatelessWidget {
             right: 0,
             child: SafeArea(
               top: false, // Solo nos importa el área de abajo
-              child: Container(
-                child: Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min, // <-- ¡VITAL!
-                    children: [
-                      EmergencyState(
-                        title: 'En trayecto',
-                        value: '4:32',
-                        subtitle: '',
-                      ),
-                      const SizedBox(height: 12),
-                      InteractiveChat(unreadMessages: 2),
-                      const SizedBox(height: 12),
-                      SizedBox(
-                        width: double.infinity,
-                        height: 50,
-                        child: ElevatedButton(
-                          onPressed: () {
-                            final currentProvider =
-                                Provider.of<AmbulanceProvider>(
-                                  context,
-                                  listen: false,
-                                );
-                            _socketService.alertOperator(
-                              provider: currentProvider,
-                              action: 'ARRIVED',
-                            );
-
-                            // Lógica de finalizar
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF6750A4),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(16),
-                            ),
+              child: Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min, // <-- ¡VITAL!
+                  children: [
+                    EmergencyState(
+                      title: 'En trayecto',
+                      value: '4:32',
+                      subtitle: '',
+                    ),
+                    const SizedBox(height: 12),
+                    InteractiveChat(unreadMessages: 2),
+                    const SizedBox(height: 12),
+                    SizedBox(
+                      width: double.infinity,
+                      height: 50,
+                      child: ElevatedButton(
+                        onPressed: () {
+                          final currentProvider =
+                              Provider.of<AmbulanceProvider>(
+                                context,
+                                listen: false,
+                              );
+                          socketService.alertOperator(
+                            provider: currentProvider,
+                            action: 'ARRIVED',
+                          );
+              
+                          // Lógica de finalizar
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFF6750A4),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
                           ),
-                          child: const Text(
-                            'Llegué',
-                            style: TextStyle(
-                              fontSize: 16,
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                            ),
+                        ),
+                        child: const Text(
+                          'Llegué',
+                          style: TextStyle(
+                            fontSize: 16,
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
                           ),
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             ),

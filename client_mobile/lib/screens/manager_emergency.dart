@@ -1,19 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../widgets/ui/header/header.dart';
-import '../widgets/sections/manager_emergency/propierties_card.dart';
-import '../widgets/sections/manager_emergency/status_toggle.dart';
-import '../services/api/client.dart';
-import '../models/ambulance_model.dart';
-import '../providers/ambulance_provider.dart';
 
-import 'package:provider/provider.dart';
 
-import '../services/ambulance_traquer.dart';
-import '../services/sockets/socket_service.dart';
-import '../widgets/sections/manager_emergency/card_emergency.dart';
-import '../widgets/sections/manager_emergency/button_decide.dart';
-import '../screens/on_route.dart';
+
 
 class ManagerEmergency extends StatefulWidget {
   const ManagerEmergency({super.key});

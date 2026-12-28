@@ -59,9 +59,9 @@ async function login({ username, password }) {
       id: resultQueryUsers.rows[0].user_id,
       username: resultQueryUsers.rows[0].username,
       role: resultQueryUsers.rows[0].role,
+      details
     },
     session: { token, expiresAt },
-    details
   };
 }
 
@@ -101,12 +101,12 @@ async function validateToken(token) {
       id: resultQuery.rows[0].user_id,
       username: resultQuery.rows[0].username,
       role: resultQuery.rows[0].role,
+      details
     },
     session: {
       token,
       expiresAt: resultQuery.rows[0].expires_at,
     },
-    details
   };
 }
 
