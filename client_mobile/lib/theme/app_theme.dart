@@ -60,6 +60,9 @@ abstract final class AppTheme {
   static final shadowTop = [
     BoxShadow(color: Color(0x15000000), offset: Offset(0, -4), blurRadius: 8),
   ];
+  static final glow = [
+    BoxShadow(color: Color(0x156750A4), blurRadius: 8, spreadRadius: 2),
+  ];
 
   // ---------------- PADDING ----------------
   static const paddingSm = EdgeInsets.all(_rem * 0.5);

@@ -21,9 +21,7 @@ class AmbulanceLayout extends StatelessWidget {
           create: (_) => AmbulanceDataProvider(),
         ),
       ],
-      child: LocationGuard(
-        child: Container(child: child),
-      ),
+      child: LocationGuard(child: child),
     );
   }
 }
