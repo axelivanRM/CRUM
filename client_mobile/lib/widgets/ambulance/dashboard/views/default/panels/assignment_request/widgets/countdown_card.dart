@@ -23,11 +23,8 @@ class _CountdownCardState extends State<CountdownCard>
 
   late int _remainingSeconds;
 
-  static const Color _criticalColor = Color(0xFFE53935);
-  static const Color _normalColor = Color(0xFF999999);
-
   bool get isCritical =>
-      _remainingSeconds > 0 && _remainingSeconds <= widget.seconds / 3;
+      _remainingSeconds > 0 && _remainingSeconds <= widget.seconds * 2 / 5;
 
   @override
   void initState() {

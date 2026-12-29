@@ -1,6 +1,7 @@
 import 'package:crum_mobile/models/assignment.dart';
 import 'package:crum_mobile/theme/app_theme.dart';
 import 'package:crum_mobile/widgets/ambulance/dashboard/views/default/panels/assignment_request/widgets/countdown_card.dart';
+import 'package:crum_mobile/widgets/ambulance/dashboard/views/default/panels/assignment_request/widgets/description_card.dart';
 import 'package:crum_mobile/widgets/ui/buttons/dual_slide_button.dart';
 import 'package:crum_mobile/widgets/ui/buttons/slide_button.dart';
 import 'package:crum_mobile/widgets/ui/panels/panel.dart';
@@ -23,7 +24,10 @@ class _AssignmentRequestPanelState extends State<AssignmentRequestPanel> {
     return Panel(
       disableFullSnap: true,
       children: [
-        CountdownCard(seconds: 10),
+        CountdownCard(seconds: 15),
+        DescriptionCard(
+          description: 'Paciente masculino de 45 años, presenta dolor torácico intenso y dificultad para respirar. Se requiere atención médica inmediata.',
+        ),
         DualSlideButton(
           leftLabel: 'Rechazar',
           rightLabel: 'Aceptar',
