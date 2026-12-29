@@ -159,7 +159,7 @@ class _DualSlideButtonState extends State<DualSlideButton>
                   ),
                   // Glow effect
                   BoxShadow(
-                    color: color.withValues(alpha: t * 0.72),
+                    color: color.withValues(alpha: t * 0.64),
                     blurRadius: t * 11,
                     spreadRadius: t * 7,
                   ),

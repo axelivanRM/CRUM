@@ -133,8 +133,8 @@ class _StatusCardState extends State<StatusCard>
             // Timer icon and elapsed time
             FaIcon(
               FontAwesomeIcons.clock,
-              size: 22,
-              color: const Color(0xFF999999),
+              size: AppTheme.title.fontSize,
+              color: AppTheme.subtitle.color,
             ),
             const SizedBox(width: 8),
             Text(elapsedTime, style: AppTheme.subtitle),

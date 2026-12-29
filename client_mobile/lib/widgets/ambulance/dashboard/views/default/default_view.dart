@@ -1,5 +1,6 @@
 import 'package:crum_mobile/providers/ambulance/data_provider.dart';
 import 'package:crum_mobile/widgets/ambulance/dashboard/views/default/panels/active_assignment/active_assignment_panel.dart';
+import 'package:crum_mobile/widgets/ambulance/dashboard/views/default/panels/assignment_request/assignment_request_panel.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -13,12 +14,12 @@ class DefaultView extends StatelessWidget {
     final ambulanceData = ambulanceDataProvider.ambulanceData;
 
     // ---------------- UI ----------------
-    if (ambulanceData.isLoading) {
-      return const Center(child: CircularProgressIndicator());
-    }
-
     if (ambulanceData.activeAssignment != null) {
       return ActiveAssignmentPanel(assignment: ambulanceData.activeAssignment!);
+    }
+
+    if (ambulanceData.emergencyRequest != null) {
+      return AssignmentRequestPanel();
     }
 
     return Container();
