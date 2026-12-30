@@ -19,13 +19,16 @@ class LocationGuard extends StatefulWidget {
   State<LocationGuard> createState() => _LocationGuardState();
 }
 
-class _LocationGuardState extends State<LocationGuard> {
+class _LocationGuardState extends State<LocationGuard> with WidgetsBindingObserver{
 
   StreamSubscription<ServiceStatus>? _serviceStatusSubscription;
+  bool _isChecking = false;
 
   @override
   void initState() {
     super.initState();
+
+    WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       print('🟡 [LocationGuard] postFrameCallback → verificación inicial');
       _requestLocationPermission();
@@ -47,8 +50,17 @@ class _LocationGuardState extends State<LocationGuard> {
   @override
   void dispose() {
     print('🟡 [LocationGuard] dispose → cancelando suscripción');
+    WidgetsBinding.instance.removeObserver(this);
     _serviceStatusSubscription?.cancel();
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      print('🟡 [LocationGuard] app resumed → re-verificando permisos');
+      _requestLocationPermission();
+    }
   }
 
   void _handleServiceStatusChange(ServiceStatus status){
@@ -66,6 +78,11 @@ class _LocationGuardState extends State<LocationGuard> {
   }
   
     Future<void> _requestLocationPermission() async {
+
+     if (_isChecking) return;
+
+     _isChecking = true;
+
   try {
     final granted =
         await LocationPermissionService.ensureLocationPermission(context);
@@ -74,10 +91,10 @@ class _LocationGuardState extends State<LocationGuard> {
 
     if(granted){
       print('🟡 [LocationGuard] Permiso OK → obteniendo posición...');
-      await context.read<AmbulanceDataProvider>().getPosition();
-      print('🟡 [LocationGuard] getPosition terminó');
       print('🟡 [LocationGuard] Permiso concedido');
       context.read<AmbulanceDataProvider>().setLocationPermissionStatus(LocationPermissionStatus.granted);
+      await context.read<AmbulanceDataProvider>().getPosition();
+      print('🟡 [LocationGuard] getPosition terminó');
     }else{
         context.read<AmbulanceDataProvider>().setLocationPermissionStatus(LocationPermissionStatus.denied);   
         print('🟡 [LocationGuard] Permiso denegado');  
@@ -85,6 +102,8 @@ class _LocationGuardState extends State<LocationGuard> {
   } catch (e, st) {
     print('🔴 [LocationGuard] ERROR: $e');
     print(st);
+  } finally{
+    _isChecking = false;
   }
 }
 

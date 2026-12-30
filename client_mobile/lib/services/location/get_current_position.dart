@@ -33,17 +33,17 @@ class LocationService {
       _accuracy = position.accuracy;
       _lastUpdate = DateTime.now();
 
-          try{
-            final h3Factory = await const H3Factory().load();
-            // Get hexagons in specified triangle.
-              final hexagons = h3Factory.geoToCell(
-                GeoCoord(lat: position.latitude, lon: position.longitude),
-                9,
+        try {
+              final h3 = await const H3Factory().load();
+              final cell = h3.geoToCell(
+              GeoCoord(lat: position.latitude, lon: position.longitude),
+              9,
               );
+              _h3Index = cell.toRadixString(16); // Convertir BigInt a string hexadecimal
             } catch (e) {
-            print('🔴 [LocationService] Error calculando H3: $e');
-            _h3Index = null;
-          }
+                print('🔴 [LocationService] Error calculando H3: $e');
+               _h3Index = null;
+              }
       print('🟢 [LocationService] posición: lat=$_latitude, lng=$_longitude, acc=$_accuracy, h3=$_h3Index');
       return true;
     }catch(e, st){
@@ -51,6 +51,24 @@ class LocationService {
       print(st);
       return false;
     }
+  }
 
+  Future<void> updateFromPosition(Position position) async {
+    _latitude = position.latitude;
+    _longitude = position.longitude;
+    _accuracy = position.accuracy;
+    _lastUpdate = DateTime.now();
+
+    try {
+      final h3 = await const H3Factory().load();
+      final cell = h3.geoToCell(
+      GeoCoord(lat: position.latitude, lon: position.longitude),
+              9,
+      );
+      _h3Index = cell.toRadixString(16); // Convertir BigInt a string hexadecimal
+      } catch (e) {
+      print('🔴 [LocationService] Error calculando H3: $e');
+      _h3Index = null;
+      }
   }
 }

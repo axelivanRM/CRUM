@@ -5,8 +5,37 @@ import 'package:crum_mobile/widgets/ambulance/dashboard/views/default/panels/no_
 import 'package:crum_mobile/widgets/ambulance/dashboard/views/default/panels/no_assignment/widgets/status_toggle.dart';
 import 'package:provider/provider.dart';
 
-class NoActiveAssignmentPanel extends StatelessWidget {
+class NoActiveAssignmentPanel extends StatefulWidget {
   const NoActiveAssignmentPanel({super.key});
+  
+  @override
+  State<NoActiveAssignmentPanel> createState() => NoActiveAssignmentPanelState();
+
+}
+
+class NoActiveAssignmentPanelState extends State<NoActiveAssignmentPanel> {
+
+  @override
+    void initState() {
+      super.initState();
+       WidgetsBinding.instance.addPostFrameCallback((_) {
+      final provider = context.read<AmbulanceDataProvider>();
+      print('🟢 [NoActiveAssignmentPanel] montado → enviando datos por socket');
+      if(provider.isReceivingAssignments && provider.status == "AVAILABLE"){
+        print('🟢 [NoActiveAssignmentPanel] montado isReceiving ${provider.isReceivingAssignments}');
+        print('🟢 [NoActiveAssignmentPanel] montado ${provider.status}');
+        provider.startTracking();
+      }
+     });
+    }
+
+  @override
+    void dispose() {
+      context.read<AmbulanceDataProvider>().stopTracking();
+      super.dispose();
+    }
+
+
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<AmbulanceDataProvider>();
@@ -18,6 +47,14 @@ class NoActiveAssignmentPanel extends StatelessWidget {
            isAvailable: provider.isReceivingAssignments,
            onChanged: (value) {
             provider.setReceivingAssignments(value);
+            provider.setStatus(value ? "AVAILABLE" : "UNAVAILABLE");
+            print('🟢 [NoActiveAssignmentPanel] montado isReceiving ${provider.isReceivingAssignments}');
+            print('🟢 [NoActiveAssignmentPanel] montado ${provider.status}');
+            if (value) {
+              provider.startTracking();
+            } else {
+              provider.stopTracking();
+            }
           },
          ),
          Row(

@@ -5,8 +5,9 @@ import 'logo.dart';
 
 class Header extends StatelessWidget {
   final String subtitle;
+  final Widget? trailing;
 
-  const Header({super.key, required this.subtitle});
+  const Header({super.key, required this.subtitle,  this.trailing});
 
   @override
   Widget build(BuildContext context) {
@@ -16,13 +17,27 @@ class Header extends StatelessWidget {
         boxShadow: AppTheme.shadow,
       ),
       child: SafeArea(
-        child: Column(
+        child: Stack(
           children: [
-            const CrumLogo(width: 140),
-            Text(subtitle, style: AppTheme.subtitle),
+            Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const CrumLogo(width: 140),
+                  Text(subtitle, style: AppTheme.subtitle),
           ],
         ),
       ),
-    );
-  }
+      if (trailing != null)
+        Positioned(
+          right: 12,
+          top: 0,
+          bottom: 0,
+          child: Center(child: trailing!),
+        )
+       ],
+      ),
+    )
+  );
+}
 }
