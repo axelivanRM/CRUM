@@ -3,7 +3,7 @@ import 'package:crum_mobile/models/emergency.dart';
 
 class AmbulanceData {
   Assignment? activeAssignment;
-  Emergency? emergencyRequest;
+  Emergency? assignmentRequest;
 
   AmbulanceData({this.activeAssignment});
 }

@@ -9,8 +9,8 @@
   padding: var(--padding-sm);
 
   color: var(--background-card-foreground);
-  font-size: var(--text-title);
-  font-weight: var(--font-bold);
+  font-size: var(--text-title-size);
+  font-weight: var(--text-title-weight);
 
   box-shadow: var(--shadow);
 }

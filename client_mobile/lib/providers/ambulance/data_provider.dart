@@ -45,10 +45,10 @@ class AmbulanceDataProvider extends ChangeNotifier {
   }
 
   Future<void> _init() async {
-    //_ambulanceData = (await api.getAmbulanceData());
+    _ambulanceData = (await api.getAmbulanceData());
     _setupSocket();
     notifyListeners();
-    _ambulanceData.emergencyRequest = Emergency(
+    _ambulanceData.assignmentRequest = Emergency(
       operatorId: 734,
       emergencyType: "HIGH",
       status: "ACTIVE",

@@ -24,26 +24,26 @@
   padding: var(--padding-sm) var(--padding-md);
   max-width: 70%;
   word-wrap: break-word;
-  font-size: var(--text-base);
-  font-weight: var(--font-regular);
+  font-size: var(--text-base-size);
+  font-weight: var(--text-base-weight);
 }
 
 .receivedMessage {
   align-self: flex-start;
-  background-color: var(--color-terciary);
-  color: var(--color-terciary-foreground);
+  background-color: var(--color-tertiary);
+  color: var(--color-tertiary-foreground);
   border-radius: var(--radius-md);
   padding: var(--padding-sm) var(--padding-md);
   max-width: 70%;
   word-wrap: break-word;
-  font-size: var(--text-base);
-  font-weight: var(--font-regular);
+  font-size: var(--text-base-size);
+  font-weight: var(--text-base-weight);
 }
 
 .messageStatus {
   align-self: inherit;
-  font-size: var(--text-base);
-  font-weight: var(--font-regular);
+  font-size: var(--text-base-size);
+  font-weight: var(--text-base-weight);
   color: var(--color-tertiary-foreground);
 }
 
@@ -70,8 +70,8 @@
 }
 
 .sendButton {
-  min-width: calc(var(--text-base) + var(--padding-sm) * 2);
-  max-height: calc(var(--text-base) + var(--padding-sm) * 2);
+  min-width: calc(var(--text-base-size) + var(--padding-sm) * 2);
+  max-height: calc(var(--text-base-size) + var(--padding-sm) * 2);
   flex-shrink: 1;
 }
 
@@ -89,8 +89,8 @@
   border-radius: var(--radius-md);
   background-color: var(--color-primary);
   color: var(--color-primary-foreground);
-  font-size: var(--text-base);
-  font-weight: var(--font-regular);
+  font-size: var(--text-base-size);
+  font-weight: var(--text-base-weight);
   cursor: pointer;
   transition:
     background 150ms ease,

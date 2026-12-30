@@ -1,9 +1,9 @@
 .container {
-  font-size: var(--text-title);
+  font-size: var(--text-title-size);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: var(--text-base);
+  font-size: var(--text-base-size);
 
   aspect-ratio: 1 / 1;
   height: 100%;
@@ -25,5 +25,5 @@
 }
 
 .icon{
-  margin-top: var(--text-padding-y);
+  margin-top: var(--padding-text-vertical);
 }

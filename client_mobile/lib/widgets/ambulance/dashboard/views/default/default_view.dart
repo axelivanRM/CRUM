@@ -18,7 +18,7 @@ class DefaultView extends StatelessWidget {
       return ActiveAssignmentPanel(assignment: ambulanceData.activeAssignment!);
     }
 
-    if (ambulanceData.emergencyRequest != null) {
+    if (ambulanceData.assignmentRequest != null) {
       return AssignmentRequestPanel();
     }
 

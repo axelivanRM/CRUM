@@ -4,8 +4,8 @@
   justify-content: center;
   width: 100%;
   border-radius: var(--radius-sm);
-  background: var(--color-terciary);
-  color: var(--color-terciary-foreground);
+  background: var(--color-tertiary);
+  color: var(--color-tertiary-foreground);
   overflow: hidden;
   padding: var(--padding-sm);
 }
@@ -19,8 +19,8 @@
   background: none;
   width: 100%;
   border: none;
-  font-size: var(--text-base);
-  font-weight: var(--font-regular);
+  font-size: var(--text-base-size);
+  font-weight: var(--text-base-weight);
   resize: none;
   field-sizing: content;
 }

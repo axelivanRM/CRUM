@@ -10,8 +10,8 @@
   border-radius: var(--radius-md);
   box-shadow: var(--shadow);
 
-  font-size: var(--text-title);
-  font-weight: var(--font-bold);
+  font-size: var(--text-title-size);
+  font-weight: var(--text-title-weight);
 }
 
 .container:hover {
@@ -23,5 +23,5 @@
 }
 
 .content {
-  padding: var(--text-padding-y) 0;
+  padding: var(--padding-text-vertical) 0;
 }

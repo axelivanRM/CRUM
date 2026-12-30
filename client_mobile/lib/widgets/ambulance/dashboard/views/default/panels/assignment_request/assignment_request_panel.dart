@@ -50,7 +50,7 @@ class _AssignmentRequestPanelState extends State<AssignmentRequestPanel> {
     return Panel(
       disableFullSnap: true,
       children: [
-        CountdownCard(seconds: 15),
+        CountdownCard(seconds: 20),
 
         DescriptionCard(
           description: 'Paciente masculino de 45 años, presenta dolor torácico intenso y dificultad para respirar. Se requiere atención médica inmediata.',

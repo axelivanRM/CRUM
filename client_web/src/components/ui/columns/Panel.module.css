@@ -24,7 +24,7 @@
 }
 
 .header {
-  --title-height: calc(1lh + 2 * var(--pading-sm) + 2 * var(--text-padding-y));
+  --title-height: calc(1lh + 2 * var(--pading-sm) + 2 * var(--padding-text-vertical));
 
   padding: var(--padding-md);
   display: flex;
@@ -44,11 +44,11 @@
 }
 
 .text {
-  padding: var(--text-padding-y) var(--text-padding-x);
+  padding: var(--padding-text-vertical) var(--padding-text-horizontal);
 }
 
 .closeButton {
-  font-size: var(--text-title);
+  font-size: var(--text-title-size);
 
   display: flex;
   align-items: center;
