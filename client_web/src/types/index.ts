@@ -5,5 +5,6 @@ export * from "./ambulance";
 export * from "./tracking";
 export * from "./emergencie";
 export * from "./hospital";
-export * from "./response";
+export * from "./apiResponse";
 export * from "./alternatives";
+export * from "./operatorData";

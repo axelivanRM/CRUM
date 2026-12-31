@@ -1,11 +1,15 @@
 .container {
   display: flex;
-  width: 100%;
+  /* Takes only what its columns need, the sibling fills the rest */
+  flex: 0 1 auto;
   max-width: 100%;
   min-width: 0;
   height: 100%;
-  overflow-x: auto;
   box-sizing: border-box;
+
+  /* Paints the shadows above the sibling */
+  position: relative;
+  z-index: 1;
 }
 
 .column {
@@ -15,17 +19,6 @@
   width: min-content;
   min-width: min-content;
   box-sizing: border-box;
-}
-
-/* The last column fills whatever the others don't use */
-.column:last-child {
-  flex: 1 1 0;
-  width: auto;
-  min-width: 0;
-}
-
-.column:last-child .handle {
-  display: none;
 }
 
 .handle {

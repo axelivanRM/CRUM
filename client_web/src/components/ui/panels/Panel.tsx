@@ -6,7 +6,7 @@ import Card from "../cards/Card";
 
 interface PanelProps {
   children?: ReactNode;
-  title?: string;
+  title?: string | ReactNode;
   minWidth?: number;
   onClose?: () => void;
   hidden?: boolean;
@@ -27,10 +27,13 @@ export default function Panel({
     >
       <div className={styles.header}>
         <div className={styles.title}>
-          <Card>
-            <div className={styles.text}>{title}</div>
-          </Card>
+          {title && (
+            <Card>
+              <div className={styles.text}>{title}</div>
+            </Card>
+          )}
         </div>
+
         <button className={styles.closeButton} onClick={onClose}>
           <svg
             width="20"
@@ -47,9 +50,7 @@ export default function Panel({
           </svg>
         </button>
       </div>
-      <div className={styles.scroll}>
-        <div className={styles.content}>{children}</div>
-      </div>
+      <div className={styles.content}>{children}</div>
       <div className={styles.resizeHandle} aria-hidden="true">
         <svg
           className={styles.resizeBar}

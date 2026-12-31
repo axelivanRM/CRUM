@@ -23,6 +23,7 @@
   font-weight: var(--text-base-weight);
   resize: none;
   field-sizing: content;
+  overflow-wrap: anywhere;
 }
 
 .input::placeholder {

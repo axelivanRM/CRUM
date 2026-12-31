@@ -7,7 +7,7 @@ interface EmergencyButtonProps {
 }
 
 export default function EmergencyButton({ emergencyId }: EmergencyButtonProps) {
-  const { isActive, openView } = useDashboardContext();
+  const { isActiveView: isActive, openView } = useDashboardContext();
 
   const handleClick = () => {
     openView(`emergency:${emergencyId}`);

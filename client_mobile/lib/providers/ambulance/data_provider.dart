@@ -45,7 +45,7 @@ class AmbulanceDataProvider extends ChangeNotifier {
   }
 
   Future<void> _init() async {
-    //_ambulanceData = (await api.getAmbulanceData());
+    _ambulanceData = (await api.getAmbulanceData());
     _setupSocket();
     notifyListeners();
     _ambulanceData.assignmentRequest = Emergency(
@@ -196,6 +196,7 @@ class AmbulanceDataProvider extends ChangeNotifier {
       }
 
       addMessage(Message.fromJson(data));
+      
       callback?.call({
         'received': true,
         'receivedAt': DateTime.now().toIso8601String(),

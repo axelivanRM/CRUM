@@ -37,14 +37,6 @@ function measureMinWidth(element: HTMLElement) {
   return width;
 }
 
-function measureAvailableWidth(element: HTMLElement) {
-  const previousStyle = element.style.cssText;
-  element.style.width = "100%";
-  const width = element.clientWidth;
-  element.style.cssText = previousStyle;
-  return width;
-}
-
 export default function Columns({
   children,
   gap = 12,
@@ -65,46 +57,51 @@ export default function Columns({
       items.length,
     ) as HTMLDivElement[];
     const currentWidths = columns.map((el) => el.getBoundingClientRect().width);
-    const container = containerRef.current!;
-    let freeSpace = Math.max(
-      0,
-      measureAvailableWidth(container) - container.scrollWidth,
-    );
     const minWidths = columns.map(measureMinWidth);
 
-    // The last column counts as free space
-    const last = columns.length - 1;
-    if (index < last) {
-      freeSpace += currentWidths[last] - minWidths[last];
-      minWidths[last] = currentWidths[last];
-    }
+    // The free space is whatever the next sibling can give up
+    const sibling = containerRef.current!
+      .nextElementSibling as HTMLElement | null;
+    const freeSpace = sibling
+      ? Math.max(
+          0,
+          sibling.getBoundingClientRect().width - measureMinWidth(sibling),
+        )
+      : 0;
 
     return { index, startX, widths: currentWidths, minWidths, freeSpace };
   }
 
   function resize(drag: DragState, deltaX: number) {
     const { index, widths, minWidths, freeSpace } = drag;
-
-    // How much the columns on the right can give up
-    const shrinkable = widths.reduce(
-      (total, width, i) =>
-        i > index ? total + Math.max(0, width - minWidths[i]) : total,
-      0,
-    );
-    const growth = Math.max(
-      minWidths[index] - widths[index],
-      Math.min(deltaX, freeSpace + shrinkable),
-    );
-
     const nextWidths = [...widths];
-    nextWidths[index] += growth;
+    const available = (i: number) => Math.max(0, widths[i] - minWidths[i]);
 
-    // Use the empty space first, then take from each neighbor in order
-    let deficit = growth - freeSpace;
-    for (let i = index + 1; i < nextWidths.length && deficit > 0; i++) {
-      const taken = Math.min(deficit, Math.max(0, widths[i] - minWidths[i]));
-      nextWidths[i] -= taken;
-      deficit -= taken;
+    if (deltaX < 0) {
+      // Shrink this column first, then each one to its left
+      let remaining = -deltaX;
+      for (let i = index; i >= 0 && remaining > 0; i--) {
+        const taken = Math.min(remaining, available(i));
+        nextWidths[i] -= taken;
+        remaining -= taken;
+      }
+    } else {
+      // How much the columns on the right can give up
+      let shrinkable = 0;
+      for (let i = index + 1; i < widths.length; i++) {
+        shrinkable += available(i);
+      }
+
+      const growth = Math.min(deltaX, freeSpace + shrinkable);
+      nextWidths[index] += growth;
+
+      // Use the empty space first, then take from each neighbor in order
+      let deficit = growth - freeSpace;
+      for (let i = index + 1; i < nextWidths.length && deficit > 0; i++) {
+        const taken = Math.min(deficit, available(i));
+        nextWidths[i] -= taken;
+        deficit -= taken;
+      }
     }
 
     setWidths(nextWidths);

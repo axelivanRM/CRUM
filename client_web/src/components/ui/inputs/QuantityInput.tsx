@@ -48,6 +48,7 @@ export default function QuantityInput({
         <button
           className={styles.quantityButton}
           onClick={handleSubtractButtonClick}
+          type="button"
         >
           <FontAwesomeIcon className={styles.icon} icon={faMinus} />
         </button>
@@ -55,6 +56,7 @@ export default function QuantityInput({
         <button
           className={styles.quantityButton}
           onClick={handleAddButtonClick}
+          type="button"
         >
           <FontAwesomeIcon className={styles.icon} icon={faPlus} />
         </button>

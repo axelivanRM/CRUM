@@ -5,5 +5,11 @@ const URL = process.env.NEXT_PUBLIC_API_URL?.replace(/\/api\/?$/, "");
 
 export const socket = io(URL, {
   withCredentials: true,
-  autoConnect: false,
+  autoConnect: typeof window !== "undefined", // conecta solo en el navegador
 });
+
+socket.on("connect", () => console.log("Conectado:", socket.id));
+socket.on("disconnect", (reason) => console.log("Desconectado:", reason));
+socket.on("connect_error", (error) =>
+  console.error("Error de conexión:", error.message),
+);

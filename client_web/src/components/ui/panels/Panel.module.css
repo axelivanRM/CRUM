@@ -4,6 +4,7 @@
   position: relative;
   width: 100%;
   height: 100%;
+  min-height: 0;
 
   min-width: var(--width-column);
 
@@ -11,6 +12,9 @@
   border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
   box-shadow: var(--shadow-right);
 
+  padding: var(--padding-md);
+  gap: var(--padding-md);
+  
   overflow: hidden;
 }
 
@@ -25,16 +29,12 @@
 }
 
 .header {
-  --title-height: calc(
-    1lh + 2 * var(--pading-sm) + 2 * var(--padding-text-vertical)
-  );
-
-  padding: var(--padding-md);
   display: flex;
-  align-items: stretch;
   justify-content: space-between;
+  align-items: flex-start;
   width: 100%;
   gap: var(--padding-md);
+  flex-shrink: 0;
 }
 
 .title {
@@ -58,25 +58,21 @@
   justify-content: center;
 
   aspect-ratio: 1/1;
-  flex: 0 0 var(--title-height);
-  max-height: var(--title-height);
+  flex: 0 0 calc(var(--padding-md) * 2 + var(--text-title-size));
+  max-height: calc(var(--padding-md) * 2 + var(--text-title-size));
 
   border: none;
   border-radius: var(--radius-full);
 
-  background: #ffffff;
-  color: #171717;
+  background: var(--background-card);
+  color: var(--background-card-foreground);
 
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--shadow);
 
   cursor: pointer;
   transition:
-    background 150ms ease,
-    transform 150ms ease;
-}
-
-.closeButton:hover {
-  background: #f0f0f0;
+    background 200ms ease,
+    transform 200ms ease;
 }
 
 .closeButton:active {
@@ -94,6 +90,20 @@
   flex-direction: column;
 
   gap: var(--padding-md);
+
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+
+  /* margin for shadows without moving the content */
+  margin: calc(-1 * var(--padding-md));
+  padding: var(--padding-md);
+
+  scrollbar-width: none;
+}
+
+.content > * {
+  flex-shrink: 0; /* children maintain their height and a scroll is made */
 }
 
 .resizeHandle {
@@ -116,13 +126,12 @@
 }
 
 .scroll {
-  padding: var(--padding-md);
   overflow-y: auto;
+  overflow-x: auto;
   max-height: 100%;
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* Legacy Edge */
+  scrollbar-width: none;
 }
 
 .scroll::-webkit-scrollbar {
-  display: none; /* Chrome, Edge and Safari */
+  display: none;
 }

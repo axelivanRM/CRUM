@@ -15,18 +15,17 @@
 }
 
 .input {
+  width: 100%;
   outline: none;
   background: none;
-  width: 100%;
   border: none;
   font-size: var(--text-base-size);
   font-weight: var(--text-base-weight);
   resize: none;
   field-sizing: content;
+  overflow-wrap: anywhere;
 }
 
-.input::placeholder {
-}
 .error {
-  border-color: var(--color-error);
+  outline: var(--border-size) solid var(--color-error);
 }

@@ -1,32 +1,35 @@
 import { ApiResponse } from "@/types";
 
-async function post(endpoint: string, data: Object): Promise<ApiResponse> {
-  const response = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}${endpoint}`,
-    {
-      method: "POST",
+type HttpMethod = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
+
+async function request<T = unknown>(
+  method: HttpMethod,
+  path: string,
+  body?: object,
+): Promise<ApiResponse<T>> {
+  const errorResponse: ApiResponse<T> = {
+    success: false,
+    message: "Error de conexión con el servidor",
+  };
+
+  try {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}${path}`, {
+      method,
       credentials: "include",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(data),
-    },
-  );
+      headers: body ? { "Content-Type": "application/json" } : undefined,
+      body: body ? JSON.stringify(body) : undefined,
+    });
 
-  if (!response.ok) {
-    return {
-      success: false,
-      message: "Error de conexión con el servidor",
-    };
+    if (!response.ok) return errorResponse;
+
+    return await response.json();
+  } catch {
+    return errorResponse;
   }
-
-  const responseData = await response.json();
-
-  return responseData;
 }
 
 const client = {
-  post,
+  request,
 };
 
 export default client;

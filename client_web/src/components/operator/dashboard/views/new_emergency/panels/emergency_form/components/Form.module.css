@@ -1,0 +1,6 @@
+.quantityInputContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-sm);
+  width: 100%;
+}

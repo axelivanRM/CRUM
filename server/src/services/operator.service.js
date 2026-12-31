@@ -2,16 +2,26 @@ import { query } from "../config/database.config.js";
 import emitSafely from "../sockets/utils/emitSafely.js";
 
 async function getData(id) {
+  const activeEmergencies = await getActiveEmergencies(id);
+  const hospitals = await getHospitals();
+
+  return {
+    activeEmergencies,
+    hospitals,
+  };
+}
+
+async function getActiveEmergencies(operatorId) {
   // Retrieve active emergencies for the operator
-  const emergencies = (
+  const activeEmergencies = (
     await query(
       "SELECT emergency_id, contact_phone, emergency_type, status, description, latitude, longitude FROM emergencies WHERE operator_id = $1 AND status = 'ACTIVE'",
-      [id],
+      [operatorId],
     )
   ).rows;
 
   // For each emergency, retrieve its assignments and attach them to the emergency object
-  for (const emergency of emergencies) {
+  for (const emergency of activeEmergencies) {
     emergency.id = emergency.emergency_id;
     delete emergency.emergency_id;
     emergency.contactPhone = emergency.contact_phone;
@@ -48,24 +58,6 @@ async function getData(id) {
     }));
 
     for (const assignment of emergency.assignments) {
-      /*
-      const tracking = (
-        await query(
-          "SELECT tracking_id, timestamp, event, data FROM tracking WHERE assignment_id = $1",
-          [assignment.id],
-        )
-      ).rows;
-      assignment.tracking =
-        tracking.length > 0
-          ? tracking.map((track) => ({
-              id: track.tracking_id,
-              timestamp: track.timestamp,
-              event: track.event,
-              data: track.data,
-            }))
-          : [];
-      */
-
       const messages = (
         await query(
           "SELECT message_id, assignment_id, sender_id, receiver_id, content, received_at, read_at, status FROM messages WHERE assignment_id = $1",
@@ -88,7 +80,30 @@ async function getData(id) {
     }
   }
 
-  return emergencies;
+  return activeEmergencies;
+}
+
+async function getHospitals() {
+  const hospitals = (
+    await query(
+      "SELECT hospital_id, name, address, contact_phone, latitude, longitude FROM hospitals",
+    )
+  ).rows;
+
+  for (const hospital of hospitals) {
+    hospital.id = hospital.hospital_id;
+    delete hospital.hospital_id;
+    hospital.contactPhone = hospital.contact_phone;
+    delete hospital.contact_phone;
+    hospital.location = {
+      latitude: hospital.latitude,
+      longitude: hospital.longitude,
+    };
+    delete hospital.latitude;
+    delete hospital.longitude;
+  }
+
+  return hospitals;
 }
 
 /*

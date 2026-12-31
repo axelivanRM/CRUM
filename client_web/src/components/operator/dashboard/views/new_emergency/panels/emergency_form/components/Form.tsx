@@ -5,8 +5,9 @@ import QuantityInput from "@/components/ui/inputs/QuantityInput";
 import SearchInput from "@/components/ui/inputs/SearchInput";
 import TextInput from "@/components/ui/inputs/TextInput";
 import Selector, { Option } from "@/components/ui/selectors/Selector";
+import styles from "./Form.module.css";
 
-export default function NewEmergency() {
+export default function Form() {
   const emergencyTypes: Option[] = [
     {
       value: "3",
@@ -38,10 +39,12 @@ export default function NewEmergency() {
       </Card>
       <Card>
         <Label>Ambulancias requeridas</Label>
-        <QuantityInput text="De traslado" />
-        <QuantityInput text="Urgencias básicas" />
-        <QuantityInput text="Urgencias avanzadas" />
-        <QuantityInput text="Cuidados intensivos" />
+        <div className={styles.quantityInputContainer}>
+          <QuantityInput text="De traslado" />
+          <QuantityInput text="Urgencias básicas" />
+          <QuantityInput text="Urgencias avanzadas" />
+          <QuantityInput text="Cuidados intensivos" />
+        </div>
       </Card>
       <Button>Confirmar emergencia</Button>
     </>
