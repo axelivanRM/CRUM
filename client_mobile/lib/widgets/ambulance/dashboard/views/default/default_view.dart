@@ -14,7 +14,9 @@ class DefaultView extends StatelessWidget {
     final ambulanceDataProvider = context.watch<AmbulanceDataProvider>();
     final ambulanceData = ambulanceDataProvider.ambulanceData;
 
-     print('🟢 [DefaultView] build. isLoading=${ambulanceData.isLoading}, activeAssignment=${ambulanceData.activeAssignment}');
+    print(
+      '🟢 [DefaultView] build. activeAssignment=${ambulanceData.activeAssignment}',
+    );
 
     // ---------------- UI ----------------
     if (ambulanceData.activeAssignment != null) {
@@ -25,7 +27,9 @@ class DefaultView extends StatelessWidget {
       return AssignmentRequestPanel();
     }
 
-    print('🟢 [DefaultView] sin asignación → mostrando NoActiveAssignmentPanel');
+    print(
+      '🟢 [DefaultView] sin asignación → mostrando NoActiveAssignmentPanel',
+    );
 
     return NoActiveAssignmentPanel();
   }
