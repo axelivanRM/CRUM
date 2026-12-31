@@ -110,6 +110,13 @@ async function validateToken(token) {
   };
 }
 
-const service = { login, validateToken };
+export async function logout(token){
+  const expiresAt = new Date();
+  const tokenHashed = crypto.createHash("sha256").update(token).digest("hex")
+  const result = await query(`UPDATE sessions SET expires_at = $1 WHERE token = $2`, [expiresAt, tokenHashed]);
+  return result.rows[0];
+}
+
+const service = { login, validateToken, logout };
 
 export default service;

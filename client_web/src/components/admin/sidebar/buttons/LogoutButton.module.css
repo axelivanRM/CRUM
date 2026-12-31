@@ -1,0 +1,26 @@
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: 9999px;
+  background: #ece6f7;
+  color: #473578;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  margin-top: 2rem;
+}
+
+.button:hover {
+  background: #e0d4f5;
+}
+
+.icon {
+  width: 0.9rem;
+  height: 0.9rem;
+}

@@ -4,6 +4,7 @@ import UserButton from "./buttons/UserButton";
 import HospitalButton from "./buttons/HospitalButton";
 import EmergencyButton from "@/components/admin/sidebar/buttons/EmergencyButton";
 import AssignmentButton from "./buttons/AssignmentButton";
+import LogoutButton from "./buttons/LogoutButton";
 
 export default function SidebarAdmin() {
   return (
@@ -13,6 +14,7 @@ export default function SidebarAdmin() {
       <HospitalButton/>
       <EmergencyButton />
       <AssignmentButton />
+      <LogoutButton />
     </SidebarUI>
   );
 }
