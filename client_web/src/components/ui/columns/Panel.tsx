@@ -1,15 +1,12 @@
 "use client";
 
-import { useState, useRef } from "react";
-import type { ReactNode, MouseEvent } from "react";
+import type { ReactNode } from "react";
 import styles from "./Panel.module.css";
 import Card from "../cards/Card";
 
 interface PanelProps {
   children?: ReactNode;
-  position: number;
   title?: string;
-  defaultWidth?: number;
   minWidth?: number;
   onClose?: () => void;
   hidden?: boolean;
@@ -17,45 +14,14 @@ interface PanelProps {
 
 export default function Panel({
   children,
-  position = 0,
   title,
-  defaultWidth = 350,
-  minWidth = 350,
   onClose,
   hidden = false,
 }: PanelProps) {
-  const [width, setWidth] = useState(defaultWidth);
-
-  const panelRef = useRef<HTMLDivElement>(null);
-
-  const handleResize = (event: MouseEvent<HTMLDivElement>) => {
-    const startX = event.clientX;
-    const startWidth = panelRef.current!.getBoundingClientRect().width;
-
-    const handleMouseMove = (event: globalThis.MouseEvent) => {
-      setWidth(Math.max(minWidth, startWidth + event.clientX - startX));
-    };
-
-    const handleMouseUp = () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("mouseup", handleMouseUp);
-      setWidth(panelRef.current!.getBoundingClientRect().width);
-    };
-
-    window.addEventListener("mousemove", handleMouseMove);
-    window.addEventListener("mouseup", handleMouseUp);
-
-    event.preventDefault();
-  };
-
   return (
     <section
-      ref={panelRef}
       className={styles.container}
       style={{
-        zIndex: 100 - position,
-        width,
-        minWidth,
         ...(hidden && { display: "none" }),
       }}
     >
@@ -84,8 +50,7 @@ export default function Panel({
       <div className={styles.scroll}>
         <div className={styles.content}>{children}</div>
       </div>
-
-      <div className={styles.resizeHandle} onMouseDown={handleResize}>
+      <div className={styles.resizeHandle} aria-hidden="true">
         <svg
           className={styles.resizeBar}
           strokeWidth="100%"

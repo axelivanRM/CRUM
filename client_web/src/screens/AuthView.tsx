@@ -2,25 +2,25 @@
 
 import { useAuth } from "@/contexts/auth/AuthContext";
 
-import LoginView from "./LoginView";
-import OperatorView from "./OperatorView";
+import LoginScreen from "./LoginScreen";
+import OperatorScreen from "./OperatorScreen";
 import AdminView from "./AdminView";
 
 export default function AuthView() {
   const { user } = useAuth();
 
   if (!user) {
-    return <LoginView />;
+    return <LoginScreen />;
   }
 
   switch (user.role) {
     case "OPERATOR":
-      return <OperatorView />;
+      return <OperatorScreen />;
 
     case "ADMIN":
       return <AdminView />;
 
     default:
-      return <LoginView />;
+      return <LoginScreen />;
   }
 }
