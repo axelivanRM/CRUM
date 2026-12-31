@@ -6,5 +6,6 @@ const router = Router();
 //controller
 router.post("/login", controller.login);
 router.get("/verify-token", controller.verifyToken);
+router.post("/logout", controller.logOut);
 
 export default router;

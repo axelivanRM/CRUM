@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useState, ReactNode } from "react";
+import {logout} from "../../services/auth/logout";
 
 interface User {
   id: number;
@@ -11,6 +12,7 @@ interface User {
 interface AuthContextType {
   user: User | null;
   setUser: (user: User | null) => void;
+  logoutUser: ()=> Promise<{ success: boolean; message?: string }>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -24,8 +26,10 @@ export function AuthContextProvider({
 }) {
   const [user, setUser] = useState<User | null>(initialUser);
 
+  const logoutUser = async()=> await logout(setUser)
+
   return (
-    <AuthContext.Provider value={{ user, setUser }}>
+    <AuthContext.Provider value={{ user, setUser, logoutUser }}>
       {children}
     </AuthContext.Provider>
   );

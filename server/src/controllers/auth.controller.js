@@ -57,5 +57,29 @@ export async function verifyToken(req, res) {
   });
 }
 
-const controller = { login, verifyToken };
+export async function logOut(req, res) {
+
+  const token = req.headers.cookie?.split("=")[1];
+  try{
+    const result = await service.logout(token);
+
+    res.clearCookie("token", {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/",
+    });
+    
+    return res.status(200).json({ success: true, message: "Sesión cerrada", data: result });
+    
+  }catch(error){
+    console.error("Logout error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "No se pudo cerrar la sesión. Intenta de nuevo.",
+    });
+  }
+}
+
+const controller = { login, verifyToken, logOut };
 export default controller;

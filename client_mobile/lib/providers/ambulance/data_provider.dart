@@ -1,12 +1,13 @@
 import 'package:crum_mobile/models/emergency.dart';
 import 'package:crum_mobile/models/location.dart';
 import 'package:crum_mobile/services/sockets/socket.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Services
 import 'package:crum_mobile/services/api/api.dart';
 import 'package:crum_mobile/services/location/get_current_position.dart';
-import 'package:crum_mobile/services/auth/session.dart';
+import 'package:crum_mobile/services/location/traking_service.dart';
+
 
 // Models
 import 'package:crum_mobile/models/assignment.dart';
@@ -155,35 +156,24 @@ class AmbulanceDataProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  //Properties - Ambulance
+  //Tracking - Sending ambulance data to backedn by time or distance
 
-  Map<String, dynamic>? buildAmbulancePayload() {
-    if (!hasLocationPermission) return null;
-    if (!locationService.hasLocation) return null;
-
-    final user = Session.user;
-    if (user == null) return null;
-
-    final details = user.details;
-    if (details == null) return null;
-
-    return {
-      'data': {
-        'id': user.id,
-        'licensePlate': details['license_plate'],
-        'ambulanceType': details['ambulance_type'],
-        'operationalBase': details['operational_base'],
-        'status': _status,
-        'isReceivingAssignments': _isReceivingAssignments,
-        'location': {
-          'latitude': locationService.latitude,
-          'longitude': locationService.longitude,
-          'h3Index': locationService.h3Index,
-        },
-      },
-      'timestamp': DateTime.now().toUtc().toIso8601String(),
-    };
+  void startTracking({
+  Duration interval = const Duration(seconds: 40),
+  double distance = 5,
+  }){
+      TrakingService.startTimer(
+      interval: interval,
+      distance: distance,
+      provider: this,
+      socketService: _socketService,
+    );
   }
+
+  void stopTracking() {
+  TrakingService.stopTimer();
+  }
+
 
   // ------------ SOCKET EVENTS ------------
   void _setupSocket() {

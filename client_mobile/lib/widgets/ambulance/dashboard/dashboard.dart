@@ -1,6 +1,6 @@
 import 'package:crum_mobile/theme/app_theme.dart';
 import 'package:crum_mobile/widgets/ui/map/map.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:crum_mobile/widgets/ambulance/dashboard/views/default/default_view.dart';
 
 class Dashboard extends StatefulWidget {
@@ -21,7 +21,6 @@ class _DashboardState extends State<Dashboard> {
         child: Stack(
           children: [
             const Positioned.fill(child: GoogleMapView()),
-
             const DefaultView(),
           ],
         ),
