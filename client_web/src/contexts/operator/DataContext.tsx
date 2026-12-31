@@ -84,7 +84,7 @@ export function OperatorDataContextProvider({
   const emergencies = operatorData?.activeEmergencies ?? [];
   const hospitals = operatorData?.hospitals ?? [];
 
-  // Actualiza solo data.emergencies, con la misma firma que un setter de useState
+  // Actualiza solo data.activeEmergencies, con la misma firma que un setter de useState
   const setEmergencies: Dispatch<SetStateAction<Emergencie[]>> = useCallback(
     (action) => {
       setOperatorData((prev) => {
