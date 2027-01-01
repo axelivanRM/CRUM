@@ -19,6 +19,7 @@ export default function AdminDashboard() {
         {activeSection === "emergencies" && <EmergencyPanel/>}
         {activeSection === "assignments" && <AssignmentPanel/>}
         {activeSection === "hospitals" && <HospitalPanel/>}
+        {activeSection === "params" && <p>Parametros configurables</p>}
       </main>
     </div>
   );

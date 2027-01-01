@@ -7,7 +7,8 @@ export type AdminSection =
   | "users"
   | "emergencies"
   | "assignments"
-  | "hospitals";
+  | "hospitals"
+  | "params";
 
 
 interface AdminContextType {
