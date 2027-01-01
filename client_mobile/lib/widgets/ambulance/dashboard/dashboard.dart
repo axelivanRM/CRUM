@@ -1,5 +1,5 @@
 import 'package:crum_mobile/theme/app_theme.dart';
-import 'package:crum_mobile/widgets/ambulance/dashboard/map/map.dart';
+import 'package:crum_mobile/widgets/ui/map/map.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:crum_mobile/widgets/ambulance/dashboard/views/default/default_view.dart';
 

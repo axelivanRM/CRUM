@@ -6,7 +6,6 @@ import 'package:crum_mobile/layouts/ambulance/ambulance_layout.dart';
 import 'package:crum_mobile/widgets/ambulance/header/ambulance_header.dart';
 import 'package:crum_mobile/widgets/ambulance/dashboard/dashboard.dart';
 
-
 class AmbulanceScreen extends StatelessWidget {
   const AmbulanceScreen({super.key});
 

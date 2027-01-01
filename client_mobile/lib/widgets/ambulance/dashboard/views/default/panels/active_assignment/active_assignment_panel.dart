@@ -1,5 +1,8 @@
 import 'package:crum_mobile/models/assignment.dart';
+import 'package:crum_mobile/theme/app_theme.dart';
 import 'package:crum_mobile/widgets/ambulance/dashboard/views/default/panels/active_assignment/widgets/chat_card.dart';
+import 'package:crum_mobile/widgets/ui/buttons/dual_slide_button.dart';
+import 'package:crum_mobile/widgets/ui/buttons/slide_button.dart';
 import 'package:crum_mobile/widgets/ui/panels/panel.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -52,7 +55,6 @@ class _ActiveAssignmentPanelState extends State<ActiveAssignmentPanel> {
 
     return Panel(
       key: panelKey,
-      initialSnap: 1,
       onSnap: handleSnap,
       expandedIndex: 1,
       expandedMinHeight: 178,
@@ -63,7 +65,29 @@ class _ActiveAssignmentPanelState extends State<ActiveAssignmentPanel> {
       children: [
         StatusCard(status: assignment.status, startedAt: assignment.assignedAt),
 
-        StatusCard(status: assignment.status, startedAt: assignment.assignedAt),
+        SlideButton(
+          label: 'Llegué',
+          endColor: AppTheme.arrivedColor,
+          onConfirmed: (reset) {
+            debugPrint('SlideButton confirmed');
+            reset();
+          },
+        ),
+
+        DualSlideButton(
+          leftLabel: 'Hospitalizar',
+          rightLabel: 'Finalizar',
+          leftColor: AppTheme.hospitalRequestColor,
+          rightColor: AppTheme.finishedColor,
+          onLeftConfirmed: (reset) {
+            debugPrint('Hospitalizar confirmed');
+            reset();
+          },
+          onRightConfirmed: (reset) {
+            debugPrint('Finalizar confirmed');
+            reset();
+          },
+        ),
       ],
     );
   }

@@ -1,5 +1,5 @@
 .container {
-  width: 350px;
+  width: var(--width-column);
   flex-shrink: 0;
   background: var(--background-card);
   color: var(--background-card-foreground);

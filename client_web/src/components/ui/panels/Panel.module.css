@@ -1,0 +1,137 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+
+  min-width: var(--width-column);
+
+  background: var(--background);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  box-shadow: var(--shadow-right);
+
+  padding: var(--padding-md);
+  gap: var(--padding-md);
+  
+  overflow: hidden;
+}
+
+.container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(-1 * var(--radius-lg));
+  right: 100%;
+  background: inherit;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  gap: var(--padding-md);
+  flex-shrink: 0;
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  white-space: normal;
+}
+
+.text {
+  padding: var(--padding-text-vertical) var(--padding-text-horizontal);
+}
+
+.closeButton {
+  font-size: var(--text-title-size);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  aspect-ratio: 1/1;
+  flex: 0 0 calc(var(--padding-md) * 2 + var(--text-title-size));
+  max-height: calc(var(--padding-md) * 2 + var(--text-title-size));
+
+  border: none;
+  border-radius: var(--radius-full);
+
+  background: var(--background-card);
+  color: var(--background-card-foreground);
+
+  box-shadow: var(--shadow);
+
+  cursor: pointer;
+  transition:
+    background 200ms ease,
+    transform 200ms ease;
+}
+
+.closeButton:active {
+  transform: scale(0.95);
+}
+
+.closeButton svg {
+  display: block;
+  width: 50%;
+  height: 50%;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--padding-md);
+
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+
+  /* margin for shadows without moving the content */
+  margin: calc(-1 * var(--padding-md));
+  padding: var(--padding-md);
+
+  scrollbar-width: none;
+}
+
+.content > * {
+  flex-shrink: 0; /* children maintain their height and a scroll is made */
+}
+
+.resizeHandle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: calc(4 * var(--padding-md) / 7);
+  height: 100%;
+  pointer-events: none;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.resizeBar {
+  width: calc(var(--padding-md) / 4);
+  height: calc(2.5 * var(--padding-md));
+  border-radius: var(--radius-full);
+}
+
+.scroll {
+  overflow-y: auto;
+  overflow-x: auto;
+  max-height: 100%;
+  scrollbar-width: none;
+}
+
+.scroll::-webkit-scrollbar {
+  display: none;
+}

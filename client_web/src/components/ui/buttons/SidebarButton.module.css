@@ -5,14 +5,14 @@
   cursor: pointer;
   padding: var(--padding-md);
 
-  font-size: var(--text-title);
+  font-size: var(--text-title-size);
 }
 
 .default {
   background: var(--background-card);
   color: var(--background-card-foreground);
 
-  font-weight: var(--font-regular);
+  font-weight: var(--text-base-weight);
 
   transition: var(--transiton);
 }
@@ -25,7 +25,7 @@
   background: var(--color-primary);
   color: var(--color-primary-foreground);
 
-  font-weight: var(--font-bold);
+  font-weight: var(--text-title-weight);
   
   transition: var(--transition);
 }

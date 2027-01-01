@@ -2,7 +2,6 @@ import styles from "./TextInput.module.css";
 
 interface TextInputProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
   error?: boolean;
-  ref?: React.Ref<HTMLTextAreaElement>;
 }
 
 export default function TextInput({ error, ...props }: TextInputProps) {

@@ -5,15 +5,15 @@ import SidebarButton from "@/components/ui/buttons/SidebarButton";
 import { faCirclePlus } from "@fortawesome/free-solid-svg-icons";
 
 export default function NewEmergency() {
-  const { isActive, openView } = useDashboardContext();
+  const { openView, activeView } = useDashboardContext();
 
   const handleClick = () => {
-    openView("new_emergency");
+    openView("NEW_EMERGENCY");
   };
 
   return (
     <SidebarButton
-      isSelected={isActive("new_emergency")}
+      isSelected={activeView === "NEW_EMERGENCY"}
       icon={faCirclePlus}
       onClick={handleClick}
     >

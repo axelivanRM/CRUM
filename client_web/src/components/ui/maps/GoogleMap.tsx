@@ -37,7 +37,7 @@ export default function GoogleMap() {
   return (
     <APIProvider apiKey={apiKey}>
       <div className={styles.container}>
-        <Map
+        <Map className={styles.map}
           defaultCenter={center}
           defaultZoom={12}
           mapId="DEMO_MAP_ID"

@@ -4,8 +4,8 @@
   border-radius: var(--radius-sm);
   padding: calc(var(--padding-md) / 2);
 
-  font-size: var(--text-base);
-  font-weight: var(--font-regular);
+  font-size: var(--text-base-size);
+  font-weight: var(--text-base-weight);
 }
 
 .primary {

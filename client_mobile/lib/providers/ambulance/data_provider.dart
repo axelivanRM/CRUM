@@ -1,3 +1,5 @@
+import 'package:crum_mobile/models/emergency.dart';
+import 'package:crum_mobile/models/location.dart';
 import 'package:crum_mobile/services/sockets/socket.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -12,9 +14,8 @@ import 'package:crum_mobile/models/assignment.dart';
 import 'package:crum_mobile/models/message.dart';
 import 'package:crum_mobile/models/ambulance_data.dart';
 
-
 //Location - permision
-  enum LocationPermissionStatus { unknown, granted, denied }
+enum LocationPermissionStatus { unknown, granted, denied }
 
 //principal class provider
 class AmbulanceDataProvider extends ChangeNotifier {
@@ -46,9 +47,15 @@ class AmbulanceDataProvider extends ChangeNotifier {
 
   Future<void> _init() async {
     _ambulanceData = (await api.getAmbulanceData());
-    _ambulanceData.isLoading = false;
     _setupSocket();
     notifyListeners();
+    _ambulanceData.assignmentRequest = Emergency(
+      operatorId: 734,
+      emergencyType: "HIGH",
+      status: "ACTIVE",
+      description: "Paciente herido",
+      location: Location(latitude: 19.51020180, longitude: -99.12588840),
+    );
   }
 
   // ------------ METHODS ------------
@@ -110,11 +117,14 @@ class AmbulanceDataProvider extends ChangeNotifier {
 
   // Location - permision
 
-  LocationPermissionStatus _locationPermissionStatus = LocationPermissionStatus.unknown;
-  LocationPermissionStatus get locationPermissionStatus => _locationPermissionStatus;
-  bool get hasLocationPermission =>_locationPermissionStatus == LocationPermissionStatus.granted;
-  
-  void setLocationPermissionStatus(LocationPermissionStatus status){
+  LocationPermissionStatus _locationPermissionStatus =
+      LocationPermissionStatus.unknown;
+  LocationPermissionStatus get locationPermissionStatus =>
+      _locationPermissionStatus;
+  bool get hasLocationPermission =>
+      _locationPermissionStatus == LocationPermissionStatus.granted;
+
+  void setLocationPermissionStatus(LocationPermissionStatus status) {
     _locationPermissionStatus = status;
     notifyListeners();
   }
@@ -123,8 +133,7 @@ class AmbulanceDataProvider extends ChangeNotifier {
 
   final LocationService _locationService = LocationService();
   LocationService get locationService => _locationService;
-
-  Future<void> getPosition() async{
+  Future<void> getPosition() async {
     await _locationService.getCurrentPosition();
     notifyListeners();
   }
@@ -134,17 +143,17 @@ class AmbulanceDataProvider extends ChangeNotifier {
   String get status => _status;
 
   void setStatus(String value) {
-  _status = value;
-  notifyListeners();
+    _status = value;
+    notifyListeners();
   }
 
-//Properties - isAvailable
+  //Properties - isAvailable
   bool _isReceivingAssignments = true;
   bool get isReceivingAssignments => _isReceivingAssignments;
 
   void setReceivingAssignments(bool value) {
-  _isReceivingAssignments = value;
-  notifyListeners();
+    _isReceivingAssignments = value;
+    notifyListeners();
   }
 
   //Tracking - Sending ambulance data to backedn by time or distance
@@ -177,6 +186,7 @@ class AmbulanceDataProvider extends ChangeNotifier {
       }
 
       addMessage(Message.fromJson(data));
+      
       callback?.call({
         'received': true,
         'receivedAt': DateTime.now().toIso8601String(),

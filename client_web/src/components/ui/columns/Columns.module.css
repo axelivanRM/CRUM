@@ -1,5 +1,36 @@
 .container {
-  display: inline-flex;
-  width: 100%;
+  display: flex;
+  /* Takes only what its columns need, the sibling fills the rest */
+  flex: 0 1 auto;
+  max-width: 100%;
+  min-width: 0;
   height: 100%;
+  box-sizing: border-box;
+
+  /* Paints the shadows above the sibling */
+  position: relative;
+  z-index: 1;
+}
+
+.column {
+  position: relative;
+  /* Does not grow on its own, but shrinks with the screen */
+  flex: 0 1 auto;
+  width: min-content;
+  min-width: min-content;
+  box-sizing: border-box;
+}
+
+.handle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: calc(4 * var(--padding-md) / 7);
+  z-index: 1001;
+  display: flex;
+  justify-content: center;
+  cursor: w-resize;
+  touch-action: none;
+  user-select: none;
 }

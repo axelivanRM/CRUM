@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useDashboardContext } from "@/contexts/operator/DashboardContext";
-import Panel from "@/components/ui/columns/Panel";
+import Panel from "@/components/ui/panels/Panel";
 import Columns from "@/components/ui/columns/Columns";
 import AmbulancesPanel from "./panels/AmbulancesPanel";
 import AssignmentPanel from "./panels/AssignmentPanel";

@@ -2,26 +2,24 @@ import 'package:crum_mobile/theme/app_theme.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 
-/// Panel inferior con 3 snaps:
-///   0 -> solo se ve el primer hijo
-///   1 -> se ven todos los hijos
-///   2 -> ocupa el 97% de la altura disponible
 class Panel extends StatefulWidget {
   final List<Widget> children;
 
-  /// Ocupa el espacio sobrante, así que
-  /// por dentro puede usar Expanded o ListView.
   final Widget? expandedChild;
 
-  /// Posición de [expandedChild] entre [children]: 0 es antes del primero.
-  /// Si es null, va al final.
+  /// Position of [expandedChild] between [children]: 0 is before the first child.
+  /// If null, it goes at the end.
   final int? expandedIndex;
 
-  /// Altura mínima de [expandedChild].
+  /// Minimum height of [expandedChild].
   final double expandedMinHeight;
 
-  /// Índice del snap inicial: 0, 1 o 2.
+  /// Initial snap index: 0, 1 o 2.
   final int initialSnap;
+
+  /// If true, the full snap (index 2) is disabled.
+  final bool disableFullSnap;
+
   final Duration animationDuration;
   final ValueChanged<int>? onSnap;
 
@@ -31,11 +29,13 @@ class Panel extends StatefulWidget {
     this.expandedChild,
     this.expandedIndex,
     this.expandedMinHeight = 200,
-    this.initialSnap = 0,
+    this.initialSnap = 1,
+    this.disableFullSnap = false,
     this.animationDuration = const Duration(milliseconds: 300),
     this.onSnap,
   }) : assert(children.length > 0),
        assert(initialSnap >= 0 && initialSnap <= 2),
+       assert(!disableFullSnap || initialSnap < 2),
        assert(
          expandedIndex == null ||
              (expandedIndex >= 0 && expandedIndex <= children.length),
@@ -53,16 +53,17 @@ class PanelState extends State<Panel> {
 
   double _availableHeight = 0;
   double _firstChildHeight = 0;
-  double _beforeHeight = 0; // children antes de expandedChild
-  double _afterHeight = 0; // children después de expandedChild
+  double _beforeHeight = 0;
+  double _afterHeight = 0;
 
   double get _gap => AppTheme.paddingMd.vertical / 2;
+
+  int get _maxSnap => widget.disableFullSnap ? 1 : 2;
 
   int get _expandedIndex => widget.expandedChild == null
       ? widget.children.length
       : widget.expandedIndex ?? widget.children.length;
 
-  /// Todo lo que no es expandedChild: children, separaciones y padding.
   double get _fixedHeight {
     var height = _beforeHeight + _afterHeight + AppTheme.paddingMd.vertical;
 
@@ -74,7 +75,6 @@ class PanelState extends State<Panel> {
     return height;
   }
 
-  /// Altura en píxeles mientras se arrastra; null si no hay arrastre.
   double? _dragHeight;
 
   @override
@@ -83,14 +83,26 @@ class PanelState extends State<Panel> {
     currentSnap = widget.initialSnap;
   }
 
-  /// Alturas en píxeles de los 3 snaps.
+  @override
+  void didUpdateWidget(Panel oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    if (currentSnap > _maxSnap) {
+      currentSnap = _maxSnap;
+      _dragHeight = null;
+
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) widget.onSnap?.call(currentSnap);
+      });
+    }
+  }
+
   List<double> get _snapHeights {
     final maxHeight = _availableHeight * _maxFraction;
     final expandedMin = widget.expandedChild == null
         ? 0.0
         : widget.expandedMinHeight;
 
-    // Si expandedChild va primero, el snap 0 lo muestra a él.
     final first =
         AppTheme.paddingMd.vertical +
         (_expandedIndex == 0 ? expandedMin : _firstChildHeight);
@@ -100,7 +112,7 @@ class PanelState extends State<Panel> {
     return [
       first.clamp(0.0, maxHeight),
       content.clamp(0.0, maxHeight),
-      maxHeight,
+      if (!widget.disableFullSnap) maxHeight,
     ];
   }
 
@@ -108,13 +120,14 @@ class PanelState extends State<Panel> {
 
   void animateTo(int snap) {
     assert(snap >= 0 && snap <= 2);
+    final target = snap > _maxSnap ? _maxSnap : snap;
 
     setState(() {
       _dragHeight = null;
-      currentSnap = snap;
+      currentSnap = target;
     });
 
-    widget.onSnap?.call(snap);
+    widget.onSnap?.call(target);
   }
 
   int _nearestSnap(double height) {
@@ -155,11 +168,9 @@ class PanelState extends State<Panel> {
     var target = _nearestSnap(height);
 
     if (velocity > _flingVelocity) {
-      // Siguiente snap hacia arriba.
       final next = heights.indexWhere((h) => h > height + 0.5);
       if (next != -1) target = next;
     } else if (velocity < -_flingVelocity) {
-      // Siguiente snap hacia abajo.
       final previous = heights.lastIndexWhere((h) => h < height - 0.5);
       if (previous != -1) target = previous;
     }
@@ -187,7 +198,6 @@ class PanelState extends State<Panel> {
     setState(() => _afterHeight = height);
   }
 
-  /// Los children desde [start] hasta antes de [end].
   Widget _buildGroup(int start, int end, ValueChanged<double> onHeight) {
     return _MeasureHeight(
       onChange: onHeight,
@@ -282,7 +292,6 @@ class PanelState extends State<Panel> {
                   ),
                   Positioned.fill(
                     child: ClipRect(
-                      // box.maxHeight es la altura animada del panel.
                       child: LayoutBuilder(
                         builder: (context, box) => OverflowBox(
                           alignment: Alignment.topCenter,
@@ -336,7 +345,6 @@ class _RenderMeasureHeight extends RenderProxyBox {
     if (height == _lastHeight) return;
     _lastHeight = height;
 
-    // No se puede llamar a setState durante el layout.
     WidgetsBinding.instance.addPostFrameCallback((_) => onChange(height));
   }
 }

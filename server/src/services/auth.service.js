@@ -3,7 +3,6 @@ import crypto from "crypto";
 import { verifyHash } from "../utils/hash.js";
 
 async function login({ username, password }) {
-
   //validate user and password in the database
   const textQueryUsers = `SELECT user_id, username, password, role FROM users
                             WHERE username = $1`;
@@ -11,7 +10,7 @@ async function login({ username, password }) {
   const resultQueryUsers = await query(textQueryUsers, paramsQueryUsers);
   // If the user is not found or the password is invalid, throw an error
   if (resultQueryUsers.rows.length === 0) {
-     return false;
+    return false;
   }
 
   //verify the password using the verify function from hash.js
@@ -19,7 +18,7 @@ async function login({ username, password }) {
     resultQueryUsers.rows[0].password,
     password,
   );
-  
+
   if (!isValidPassword) {
     return false;
   }
@@ -28,10 +27,9 @@ async function login({ username, password }) {
   const token = crypto.randomBytes(32).toString("hex");
   const hashedToken = crypto.createHash("sha256").update(token).digest("hex");
   const expiresAt = new Date(Date.now() + 25 * 24 * 60 * 60 * 1000); // 8 hours from now
-  console.log('modificar hora de expiracion de token');
+  console.log("modificar hora de expiracion de token");
 
-  const textQuerySessions = `INSERT INTO sessions (user_id, token, expires_at)
-                                   VALUES ($1, $2, $3)`;
+  const textQuerySessions = `INSERT INTO sessions (user_id, token, expires_at) VALUES ($1, $2, $3)`;
   const paramsQuerySessions = [
     resultQueryUsers.rows[0].user_id,
     hashedToken,
@@ -41,16 +39,18 @@ async function login({ username, password }) {
   await query(textQuerySessions, paramsQuerySessions);
 
   let details = {};
-  if(resultQueryUsers.rows[0].role == "AMBULANCE"){
-    const detailsQuery = await query(`SELECT license_plate, ambulance_type, operational_base
-                                     FROM ambulances WHERE ambulance_id=$1`
-                                     , [resultQueryUsers.rows[0].user_id]);
+  if (resultQueryUsers.rows[0].role == "AMBULANCE") {
+    const detailsQuery = await query(
+      `SELECT license_plate, ambulance_type, operational_base FROM ambulances WHERE ambulance_id = $1`,
+      [resultQueryUsers.rows[0].user_id],
+    );
 
     details = detailsQuery.rows[0] ?? {};
-  }else if(resultQueryUsers.rows[0].role == "OPERATOR"){
-    const detailsQuery = await query(`SELECT full_name, headquarters 
-                                      FROM operators WHERE operator_id=$1`
-                                      , [resultQueryUsers.rows[0].user_id])
+  } else if (resultQueryUsers.rows[0].role == "OPERATOR") {
+    const detailsQuery = await query(
+      `SELECT full_name, headquarters FROM operators WHERE operator_id = $1`,
+      [resultQueryUsers.rows[0].user_id],
+    );
     details = detailsQuery.rows[0] ?? {};
   }
 
@@ -59,7 +59,7 @@ async function login({ username, password }) {
       id: resultQueryUsers.rows[0].user_id,
       username: resultQueryUsers.rows[0].username,
       role: resultQueryUsers.rows[0].role,
-      details
+      details,
     },
     session: { token, expiresAt },
   };
@@ -82,26 +82,29 @@ async function validateToken(token) {
   }
 
   let details = {};
-  if(resultQuery.rows[0].role == "AMBULANCE"){
-    const detailsQuery = await query(`SELECT license_plate, ambulance_type, operational_base
-                                     FROM ambulances WHERE ambulance_id=$1`
-                                     , [resultQuery.rows[0].user_id]);
+  if (resultQuery.rows[0].role == "AMBULANCE") {
+    const detailsQuery = await query(
+      `SELECT license_plate, ambulance_type, operational_base
+                                     FROM ambulances WHERE ambulance_id=$1`,
+      [resultQuery.rows[0].user_id],
+    );
 
     details = detailsQuery.rows[0] ?? {};
-  }else if(resultQuery.rows[0].role == "OPERATOR"){
-    const detailsQuery = await query(`SELECT full_name, headquarters 
-                                      FROM operators WHERE operator_id=$1`
-                                      , [resultQuery.rows[0].user_id])
+  } else if (resultQuery.rows[0].role == "OPERATOR") {
+    const detailsQuery = await query(
+      `SELECT full_name, headquarters 
+                                      FROM operators WHERE operator_id=$1`,
+      [resultQuery.rows[0].user_id],
+    );
     details = detailsQuery.rows[0] ?? {};
   }
-
 
   return {
     user: {
       id: resultQuery.rows[0].user_id,
       username: resultQuery.rows[0].username,
       role: resultQuery.rows[0].role,
-      details
+      details,
     },
     session: {
       token,
