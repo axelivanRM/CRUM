@@ -1,3 +1,3 @@
 class Config {
-  static const String apiUrl = 'http://192.168.1.160:3001';
+  static const String apiUrl = 'http://192.168.0.99:8080';
 }

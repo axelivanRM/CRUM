@@ -7,6 +7,8 @@ import UserPanel from "@/components/admin/dashboard/views/users/panel/UserPanel"
 import HospitalPanel from "@/components/admin/dashboard/views/hospitals/panel/HospitalPanel";
 import EmergencyPanel from "@/components/admin/dashboard/views/emergency/EmergencyPanel";
 import AssignmentPanel from "@/components/admin/dashboard/views/assignments/AssignmentPanel";
+import ParamsPanel from "@/components/admin/dashboard/views/params/ParamsPanel";
+
 export default function AdminDashboard() {
   const { activeSection } = useAdminContext();
 
@@ -19,7 +21,7 @@ export default function AdminDashboard() {
         {activeSection === "emergencies" && <EmergencyPanel/>}
         {activeSection === "assignments" && <AssignmentPanel/>}
         {activeSection === "hospitals" && <HospitalPanel/>}
-        {activeSection === "params" && <p>Parametros configurables</p>}
+        {activeSection === "params" && <ParamsPanel/>}
       </main>
     </div>
   );
